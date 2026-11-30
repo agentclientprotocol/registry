@@ -1,7 +1,7 @@
 {
   "id": "kiro",
   "name": "Kiro CLI",
-  "version": "3.7.1",
+  "version": "3.8.0",
   "description": "The Kiro coding agent",
   "repository": "https://github.com/kirodotdev/Kiro",
   "website": "https://kiro.dev/docs/cli/acp/",
@@ -13,48 +13,48 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-universal-darwin.tar.gz",
-        "sha256": "07482e0ccb57607520d488593bba192fdd5c6f3ba04da728f4397e61c6772a68",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-universal-darwin.tar.gz",
+        "sha256": "f606bbb90b9ecc8729f9914bbc85e177d6efe478f8098c5031252755c3b2eb87",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-universal-darwin.tar.gz",
-        "sha256": "07482e0ccb57607520d488593bba192fdd5c6f3ba04da728f4397e61c6772a68",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-universal-darwin.tar.gz",
+        "sha256": "f606bbb90b9ecc8729f9914bbc85e177d6efe478f8098c5031252755c3b2eb87",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
         ]
       },
       "linux-aarch64": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-aarch64-linux.tar.gz",
-        "sha256": "ac03b6419260aad544503e0b46c63e15ad6c6d9e5bcee816b9ac5f048f8d966c",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-aarch64-linux.tar.gz",
+        "sha256": "550f7c1558a2c07746e77d2a979434431c3e63cf1240e69efd6a22251503301b",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
         ]
       },
       "linux-x86_64": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-x86_64-linux.tar.gz",
-        "sha256": "bc0de1f17cfca1c623cfa76967e6b13e4248dc204074bc6b04baba7d05032bd4",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-x86_64-linux.tar.gz",
+        "sha256": "cc29d30feb327c05b87f92abdc71396125936e97a00c36f734e26252a3a5178c",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
         ]
       },
       "linux-aarch64-musl": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-aarch64-linux-musl.zip",
-        "sha256": "81ae299aa34b4679da76cd5bdce88a288bb4de03f9bc78efe245694298248cb3",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-aarch64-linux-musl.zip",
+        "sha256": "ae3ed53238f9f543933086ba5282da1220e537941a714de89b62f59d7eaa7259",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
         ]
       },
       "linux-x86_64-musl": {
-        "archive": "https://prod.download.cli.kiro.dev/stable/3.7.1/kirocli-x86_64-linux-musl.zip",
-        "sha256": "ecffd55770a075b40da9453b291d6904ca5adc581b04ca23e7ae513b0bee8bbd",
+        "archive": "https://prod.download.cli.kiro.dev/stable/3.8.0/kirocli-x86_64-linux-musl.zip",
+        "sha256": "af68cda7ffa6836b434fa69c9c2c208368ad25726e95610a54aeb06e8c07a7a4",
         "cmd": "./kirocli/bin/kiro-cli",
         "args": [
           "acp"
