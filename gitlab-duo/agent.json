@@ -1,0 +1,66 @@
+{
+  "id": "gitlab-duo",
+  "name": "GitLab Duo",
+  "version": "10.5.0",
+  "description": "GitLab Duo CLI coding agent (experimental)",
+  "repository": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
+  "website": "https://docs.gitlab.com/user/gitlab_duo_cli/use/#use-the-gitlab-duo-cli-in-an-acp-client",
+  "authors": [
+    "GitLab"
+  ],
+  "license": "MIT",
+  "license_url": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-darwin-arm64",
+        "cmd": "./duo-darwin-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "e333b290046fef511e275a833a450c3fe159da26a994306f97a1af068a4314bd"
+      },
+      "darwin-x86_64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-darwin-x64-baseline",
+        "cmd": "./duo-darwin-x64-baseline",
+        "args": [
+          "acp"
+        ],
+        "sha256": "28b9675c123e9ab21ad708cf123d02e06d3d68bed0a211b4616b01b06b0f7721"
+      },
+      "linux-aarch64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-linux-arm64",
+        "cmd": "./duo-linux-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "794b10ed6dec5b48a6f1d466a3aedbfea96efbd3bb3d0c943dcef42baa21e07b"
+      },
+      "linux-x86_64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-linux-x64",
+        "cmd": "./duo-linux-x64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "d5791bdd606ca816ce62145593cb54ad06460a322f28f3901b8ec3c9f27d5535"
+      },
+      "windows-aarch64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-windows-arm64.exe",
+        "cmd": "./duo-windows-arm64.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "105403778f93b6e95144018d3978aa3c28ea7ca526aad7d58b8b66b3ec879f22"
+      },
+      "windows-x86_64": {
+        "archive": "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-windows-x64-baseline.exe",
+        "cmd": "./duo-windows-x64-baseline.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "d03c3da882d1994a44d4a529a00ef9cf08756f8f4dde499269381ebb5596f207"
+      }
+    }
+  }
+}
