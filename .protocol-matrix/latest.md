@@ -1,6 +1,6 @@
-# ACP Protocol Adaptation Matrix — 2026-11-29
+# ACP Protocol Adaptation Matrix — 2026-11-30
 
-_Generated at 2026-11-29T14:17:55+00:00_
+_Generated at 2026-11-30T16:58:44+00:00_
 
 - Agents in report: **42**
 - Probed this run: **42**
@@ -20,7 +20,7 @@ autohand            0.9.12      binary  ok        terminal                  load
 bob                 2.1.0       npx     ok        agent                     loadSession, session/list, session/resume              
 claude-acp          0.113.0     npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
 cline               3.0.76      npx     ok        agent                     loadSession                                            
-codebuddy-code      2.187.0     npx     ok        agent                     loadSession                                            
+codebuddy-code      2.188.0     npx     ok        agent                     loadSession                                            
 codex-acp           2.12.1      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 cortex-code         1.0.73      binary  proc_err  -                         -                                                      
 corust-agent        0.6.0       binary  ok        agent                     -                                                      
@@ -35,11 +35,11 @@ github-copilot      1.575.0     npx     ok        agent                     load
 github-copilot-cli  1.0.117     npx     ok        terminal                  loadSession, session/list                              
 glm-acp-agent       1.19.0      npx     ok        agent, env_var            loadSession, session/list, session/fork, session/resume
 goose               1.61.1      binary  ok        agent                     loadSession, session/list                              
-grok-build          1.0.94      npx     ok        agent                     loadSession, session/list, session/resume              
+grok-build          1.0.96      npx     ok        agent                     loadSession, session/list, session/resume              
 harn                0.10.204    binary  ok        agent                     loadSession, session/list, session/resume              
 junie               4171.7.0    binary  ok        agent, terminal           loadSession, session/list, session/fork, session/resume
 kilo                7.8.32      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-kimchi              1.42.4      binary  ok        agent                     loadSession, session/list, session/fork, session/resume
+kimchi              1.42.5      binary  ok        agent                     loadSession, session/list, session/fork, session/resume
 kimi                1.52.0      binary  ok        terminal                  loadSession, session/list, session/resume              
 kimi-code           2.8.1       npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
 kiro                3.6.2       binary  ok        terminal                  -                                                      
@@ -47,12 +47,12 @@ minimax-code        0.8.0       npx     ok        env_var, terminal         load
 mistral-vibe        3.1.4       binary  ok        agent, terminal           loadSession, session/list, session/fork                
 muse-code           1.4.24      binary  ok        agent                     loadSession, session/list, session/resume              
 nova                1.1.69      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode            2.4.2       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode-v2         2.4.2       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode            2.4.3       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode-v2         2.4.3       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
 pi-acp              0.0.35      npx     ok        terminal                  loadSession, session/list                              
 poolside            1.0.16      binary  ok        terminal                  loadSession, session/list                              
 qoder               1.1.101     npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-qwen-code           0.29.0      npx     ok        agent                     loadSession, session/list, session/resume              
+qwen-code           0.29.1      npx     ok        agent                     loadSession, session/list, session/resume              
 sigit               1.7.11      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 stakpak             0.3.88      binary  ok        agent                     loadSession                                            
 ```
@@ -62,7 +62,7 @@ stakpak             0.3.88      binary  ok        agent                     load
 | Method | Supported | Auth Required | Method Not Found | Other |
 | --- | ---: | ---: | ---: | ---: |
 | `session/list` | 31 | 5 | 5 | 1 |
-| `session/fork` | 15 | 7 | 16 | 4 |
+| `session/fork` | 14 | 7 | 16 | 5 |
 | `session/resume` | 17 | 11 | 11 | 3 |
 | `session/stop` | 0 | 1 | 38 | 3 |
 | `session/set_model` | 17 | 4 | 17 | 4 |
