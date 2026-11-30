@@ -1,0 +1,46 @@
+{
+  "id": "linnex-agent",
+  "name": "Linnex Agent",
+  "version": "0.1.5",
+  "description": "AI coding agent for the IDE. It runs on the developer's machine and signs in through the browser.",
+  "repository": "https://github.com/zamb124/agent-lab",
+  "website": "https://linnex.io",
+  "authors": ["Linnex <info@linnex.io>"],
+  "license": "Elastic-2.0",
+  "license_url": "https://www.elastic.co/licensing/elastic-license",
+  "icon": "./icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-aarch64-apple-darwin.tar.gz",
+        "sha256": "32d426b5684ab257861e0f39c8a280a47efd0e9b3fadba952ec6b77415c1796f",
+        "cmd": "./linnex-agent"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-x86_64-apple-darwin.tar.gz",
+        "sha256": "c05ec798a1c3b9520206210999c5cdda75d81a47577ada8a3e468ce3e4ef9fd9",
+        "cmd": "./linnex-agent"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "aaa5bc4d1297c77210efdeb06576f254d6ed9f6eddf4317b50fa0f2b88538695",
+        "cmd": "./linnex-agent"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "5381ef5f406fec0676a1bc01d06357e99dfbaceabbca0ac9ef18be8cccdd2878",
+        "cmd": "./linnex-agent"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-aarch64-pc-windows-msvc.zip",
+        "sha256": "cb31781d6532e1ae60c1c502b72136a09bab91bfe46ec41bfcf8f9f715a1248d",
+        "cmd": "./linnex-agent.exe"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/zamb124/agent-lab/releases/download/agent-v0.1.5/linnex-agent-x86_64-pc-windows-msvc.zip",
+        "sha256": "3355db13982902b619f3a7130ab45f5ceb0f8a72167977c14f5155d7ae13ac64",
+        "cmd": "./linnex-agent.exe"
+      }
+    }
+  }
+}
