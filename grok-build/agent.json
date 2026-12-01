@@ -2,8 +2,8 @@
   "id": "grok-build",
   "name": "Grok Build",
   "version": "1.0.97",
-  "description": "xAI's coding agent and CLI",
-  "website": "https://x.ai/cli",
+  "description": "SpaceXSI's Grok Build terminal coding agent",
+  "website": "https://docs.grok.com/build/overview",
   "authors": [
     "xAI"
   ],
