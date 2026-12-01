@@ -1,8 +1,8 @@
 {
   "id": "cursor",
-  "name": "Cursor CLI (Legacy)",
+  "name": "Cursor",
   "version": "2026.11.22",
-  "description": "The legacy Cursor CLI, separate from the Grok Build terminal agent",
+  "description": "Legacy Cursor CLI coding agent, separate from the Grok Build CLI",
   "website": "https://cursor.com/docs/cli/acp",
   "authors": ["Cursor"],
   "license": "proprietary",

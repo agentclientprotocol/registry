@@ -2,8 +2,8 @@
   "id": "grok-build",
   "name": "Grok Build",
   "version": "1.0.97",
-  "description": "SpaceXSI's Grok Build terminal coding agent",
-  "website": "https://docs.grok.com/build/overview",
+  "description": "Grok Build coding agent from xAI's npm distribution",
+  "website": "https://docs.grok.com/build/cli/headless-scripting#acp",
   "authors": [
     "xAI"
   ],
