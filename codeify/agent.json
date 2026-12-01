@@ -1,7 +1,7 @@
 {
   "id": "codeify",
   "name": "Codeify",
-  "version": "0.83.63",
+  "version": "0.83.64",
   "description": "Codeify's coding agent: edits files, runs commands, and delegates to any model on codeify.cc",
   "repository": "https://github.com/whale9820/codeify-cli",
   "website": "https://codeify.cc",
@@ -13,48 +13,48 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-darwin-arm64.tar.gz",
-        "sha256": "d5227b7a76d08dc8bf0481f59ee1ce87aec98fe891e48e00f07b1c4614d00cbf",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-darwin-arm64.tar.gz",
+        "sha256": "a1b7c0e5c4ffeb69b1bd1cba191816768a060b88453c7c9538a335ee20e99e6e",
         "cmd": "./codeify/codeify",
         "args": [
           "--acp"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-darwin-x64.tar.gz",
-        "sha256": "17ac05edf54e5efb8f55e3090520bf5affdea3ddd237f65ac8590f7927063edb",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-darwin-x64.tar.gz",
+        "sha256": "73bccfdc75f86370330b0a08c3c9b725e92e1afc9520dba4b8974d23126a6bdb",
         "cmd": "./codeify/codeify",
         "args": [
           "--acp"
         ]
       },
       "linux-aarch64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-linux-arm64.tar.gz",
-        "sha256": "ba6407cfaf448eee43a997086cfda92f7d06c7ba1d6bf8fb7a8c69ac4e0e6925",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-linux-arm64.tar.gz",
+        "sha256": "15671f7d44b4b80a8853be7b2a692cfb279694c4ef8b6a3abdba1ddc1e06e36a",
         "cmd": "./codeify/codeify",
         "args": [
           "--acp"
         ]
       },
       "linux-x86_64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-linux-x64.tar.gz",
-        "sha256": "8a9ba54c8cf5768ab157a82c5c86c214b60a7e114b07207437292ad95a7b457d",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-linux-x64.tar.gz",
+        "sha256": "57ecf75743407e51640c75e3eafd8f3c9c31fb0659a0580c4f483e836ff83008",
         "cmd": "./codeify/codeify",
         "args": [
           "--acp"
         ]
       },
       "windows-aarch64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-windows-arm64.zip",
-        "sha256": "53db4524c6b7cf0996e44041eca7dc2f76b27920eefdf575f01c2ffe54d15d9a",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-windows-arm64.zip",
+        "sha256": "2c71fdfbb7481e3df048a2017cd2995a30bf0e40d3dc747529b7a72ee2b59b8c",
         "cmd": "./codeify.exe",
         "args": [
           "--acp"
         ]
       },
       "windows-x86_64": {
-        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.63/codeify-windows-x64.zip",
-        "sha256": "f96268ee98104e15beb981eec585a72c5c19313819d01ae3cf0f2e18201511b8",
+        "archive": "https://github.com/whale9820/codeify-cli/releases/download/v0.83.64/codeify-windows-x64.zip",
+        "sha256": "7c8a10296965024e131cfa68f3b6a43656f7e39ebece8eb38f7c15dd79865166",
         "cmd": "./codeify.exe",
         "args": [
           "--acp"
