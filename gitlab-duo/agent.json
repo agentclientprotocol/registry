@@ -2,7 +2,7 @@
   "id": "gitlab-duo",
   "name": "GitLab Duo",
   "version": "10.5.0",
-  "description": "GitLab Duo CLI coding agent (experimental)",
+  "description": "Use the GitLab Duo CLI as a coding agent in your editor (experimental)",
   "repository": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
   "website": "https://docs.gitlab.com/user/gitlab_duo_cli/use/#use-the-gitlab-duo-cli-in-an-acp-client",
   "authors": [
