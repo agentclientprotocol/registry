@@ -1,0 +1,16 @@
+{
+  "id": "almyty",
+  "name": "almyty",
+  "version": "1.5.18",
+  "description": "Your almyty agents in the editor: agents built on almyty, on any model, with your APIs as their tools",
+  "repository": "https://github.com/almyty-inc/almyty",
+  "website": "https://docs.almyty.com/cli/acp-server",
+  "authors": ["Almyty Inc."],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/almyty-inc/almyty/blob/master/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "@almyty/acp-server@1.5.18"
+    }
+  }
+}
