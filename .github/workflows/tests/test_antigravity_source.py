@@ -9,7 +9,7 @@ import pytest
 
 import strict_http
 from custom_agent_sources import antigravity
-from update_versions import check_agent_version
+from update_versions import apply_update, check_agent_version
 
 BASE = antigravity.FEED_BASE
 _FILES = {
@@ -342,3 +342,337 @@ class TestRegistration:
         assert error is None
         assert update.latest_version == "1.4.0"
         assert update.resolved_assets["darwin-aarch64"].sha256 == "a" * 64
+
+
+_CLI_FILES = {
+    "darwin-aarch64": ("darwin-arm", "cli_mac_arm64.tar.gz", "./antigravity", "application/x-tar"),
+    "darwin-x86_64": ("darwin-x64", "cli_mac_x64.tar.gz", "./antigravity", "application/x-tar"),
+    "linux-aarch64": ("linux-arm", "cli_linux_arm64.tar.gz", "./antigravity", "application/x-tar"),
+    "linux-x86_64": ("linux-x64", "cli_linux_x64.tar.gz", "./antigravity", "application/x-tar"),
+    "windows-aarch64": (
+        "windows-arm",
+        "cli_windows_arm64.exe",
+        "./cli_windows_arm64.exe",
+        "application/x-msdos-program",
+    ),
+    "windows-x86_64": (
+        "windows-x64",
+        "cli_windows_x64.exe",
+        "./cli_windows_x64.exe",
+        "application/x-msdos-program",
+    ),
+}
+
+
+def _cli_archive(version: str, platform: str, build_id: str = "6662629461196800") -> str:
+    subdir, filename, _, _ = _CLI_FILES[platform]
+    return f"{antigravity.CLI_ARCHIVE_PREFIX}{version}-{build_id}/{subdir}/{filename}"
+
+
+def _cli_heads(version: str, build_id: str = "6662629461196800", size: int = 100) -> dict:
+    return {
+        _cli_archive(version, p, build_id): (200, content_type, size)
+        for p, (_, _, _, content_type) in _CLI_FILES.items()
+    }
+
+
+def _cli_link(version: str, build_id: str = "6662629461196800", **overrides) -> bytes:
+    platforms = {
+        p: {
+            "archive": _cli_archive(version, p, build_id),
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": cmd,
+            "args": ["acp", "--process-per-session"],
+        }
+        for p, (_, _, cmd, _) in _CLI_FILES.items()
+    }
+    for platform, entry in overrides.pop("platforms", {}).items():
+        if entry is None:
+            platforms.pop(platform)
+        else:
+            platforms[platform] = entry
+    return json.dumps({"version": version, "platforms": platforms, **overrides}).encode()
+
+
+class TestCliReleases:
+    def test_cli_link_resolves_gcs_assets_with_cmd_and_args(self, feed):
+        feed(links={"1.5.2": _cli_link("1.5.25")}, heads=_cli_heads("1.5.25"))
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert error is None
+        assert release.version == "1.5.25"
+        assert set(release.resolved_assets) == set(_CLI_FILES)
+        linux = release.resolved_assets["linux-x86_64"]
+        assert linux.archive_url == _cli_archive("1.5.25", "linux-x86_64")
+        assert linux.cmd == "./antigravity"
+        assert linux.args == ("acp", "--process-per-session")
+        win = release.resolved_assets["windows-x86_64"]
+        assert win.archive_url == _cli_archive("1.5.25", "windows-x86_64")
+        assert win.cmd == "./cli_windows_x64.exe"
+        assert win.args == ("acp", "--process-per-session")
+
+    def test_chain_transitions_from_legacy_python_to_cli(self, feed):
+        feed(
+            links={"1.5.1": _link("1.5.2"), "1.5.2": _cli_link("1.5.25")},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.1"))
+
+        assert error is None
+        assert release.version == "1.5.25"
+        assert release.resolved_assets["darwin-aarch64"].cmd == "./antigravity"
+
+    @pytest.mark.parametrize(
+        ("platform", "content_type"),
+        [
+            ("darwin-aarch64", "application/gzip"),
+            ("linux-x86_64", "application/octet-stream"),
+            ("windows-x86_64", "application/vnd.microsoft.portable-executable"),
+            ("windows-aarch64", "application/octet-stream"),
+        ],
+    )
+    def test_accepts_alternate_valid_cli_content_types(self, feed, platform, content_type):
+        heads = _cli_heads("1.5.25")
+        heads[_cli_archive("1.5.25", platform)] = (200, content_type, 100)
+        feed(links={"1.5.2": _cli_link("1.5.25")}, heads=heads)
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert error is None
+        assert release.version == "1.5.25"
+
+    @pytest.mark.parametrize(
+        ("platform", "head"),
+        [
+            ("linux-x86_64", (200, "application/zip", 100)),
+            ("linux-x86_64", (200, "text/html", 100)),
+            ("windows-x86_64", (200, "application/x-tar", 100)),
+            ("windows-x86_64", (200, "application/msdos-program", 100)),
+            ("windows-x86_64", (200, "application/x-msdos-program", 99)),
+        ],
+    )
+    def test_rejects_unexpected_cli_content_type_or_size(self, feed, platform, head):
+        heads = _cli_heads("1.5.25")
+        heads[_cli_archive("1.5.25", platform)] = head
+        feed(links={"1.5.2": _cli_link("1.5.25")}, heads=heads)
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert platform in error.error
+
+    def test_rejects_cli_entry_missing_cmd(self, feed):
+        entry = {
+            "archive": _cli_archive("1.5.25", "linux-x86_64"),
+            "sha256": "b" * 64,
+            "size": 100,
+            "args": ["acp", "--process-per-session"],
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "cmd" in error.error
+
+    def test_rejects_cli_entry_missing_args(self, feed):
+        entry = {
+            "archive": _cli_archive("1.5.25", "linux-x86_64"),
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": "./antigravity",
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "missing required args" in error.error
+
+    @pytest.mark.parametrize(
+        ("platform", "bad_cmd"),
+        [
+            ("linux-x86_64", "./agy_acp_server.par"),
+            ("linux-x86_64", "/bin/sh"),
+            ("windows-aarch64", "./cli_windows_x64.exe"),
+            ("windows-x86_64", "./agy_acp_server.exe"),
+        ],
+    )
+    def test_rejects_disallowed_cli_cmd(self, feed, platform, bad_cmd):
+        entry = {
+            "archive": _cli_archive("1.5.25", platform),
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": bad_cmd,
+            "args": ["acp", "--process-per-session"],
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={platform: entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "cmd" in error.error
+
+    @pytest.mark.parametrize(
+        "bad_args",
+        [
+            [],
+            ["--uid="],
+            ["acp", "--evil"],
+            "acp",
+            ["acp", 123],
+        ],
+    )
+    def test_rejects_disallowed_cli_args(self, feed, bad_args):
+        entry = {
+            "archive": _cli_archive("1.5.25", "linux-x86_64"),
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": "./antigravity",
+            "args": bad_args,
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "args" in error.error
+
+    @pytest.mark.parametrize(
+        "bad_url",
+        [
+            f"{antigravity.CLI_ARCHIVE_PREFIX}1.5.24-6662629461196800/linux-x64/cli_linux_x64.tar.gz",
+            f"{antigravity.CLI_ARCHIVE_PREFIX}1.5.25-6662629461196800/darwin-arm/cli_mac_arm64.tar.gz",
+            f"{antigravity.CLI_ARCHIVE_PREFIX}1.5.25-6662629461196800/linux-x64/cli_linux_x64.tar.gz?foo=1",
+            f"{antigravity.CLI_ARCHIVE_PREFIX}../evil/cli_linux_x64.tar.gz",
+        ],
+    )
+    def test_rejects_mismatched_or_unsafe_cli_url(self, feed, bad_url):
+        entry = {
+            "archive": bad_url,
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": "./antigravity",
+            "args": ["acp", "--process-per-session"],
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "allowlist" in error.error
+
+    def test_rejects_mixed_legacy_and_cli_platforms(self, feed):
+        legacy_entry = {
+            "archive": _archive("1.5.25", "linux-x86_64"),
+            "sha256": "a" * 64,
+            "size": 100,
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": legacy_entry})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "mixed archive sources" in error.error
+
+    def test_rejects_mixed_cli_build_ids(self, feed):
+        other = {
+            "archive": _cli_archive("1.5.25", "linux-x86_64", build_id="9999999999999999"),
+            "sha256": "b" * 64,
+            "size": 100,
+            "cmd": "./antigravity",
+            "args": ["acp", "--process-per-session"],
+        }
+        feed(
+            links={"1.5.2": _cli_link("1.5.25", platforms={"linux-x86_64": other})},
+            heads=_cli_heads("1.5.25"),
+        )
+
+        release, error = antigravity.get_stable_release(_agent("1.5.2"))
+
+        assert release is None
+        assert "mixed CLI build IDs" in error.error
+
+    def test_apply_update_switches_manifest_from_python_to_cli(self, feed, tmp_path: Path):
+        feed(links={"1.5.2": _cli_link("1.5.25")}, heads=_cli_heads("1.5.25"))
+        agent_data = {
+            "id": "antigravity-acp",
+            "name": "Google Antigravity",
+            "version": "1.5.2",
+            "description": "Google's AI coding agent",
+            "license_url": "https://antigravity.google/terms",
+            "distribution": {
+                "binary": {
+                    "darwin-aarch64": {
+                        "archive": _archive("1.5.2", "darwin-aarch64"),
+                        "cmd": "./agy_acp_server.par",
+                        "sha256": "0" * 64,
+                    },
+                    "darwin-x86_64": {
+                        "archive": _archive("1.5.2", "darwin-x86_64"),
+                        "cmd": "./agy_acp_server.par",
+                        "sha256": "0" * 64,
+                    },
+                    "linux-x86_64": {
+                        "archive": _archive("1.5.2", "linux-x86_64"),
+                        "cmd": "./agy_acp_server.par",
+                        "args": ["--uid="],
+                        "sha256": "0" * 64,
+                    },
+                    "linux-aarch64": {
+                        "archive": _archive("1.5.2", "linux-aarch64"),
+                        "cmd": "./agy_acp_server.par",
+                        "args": ["--uid="],
+                        "sha256": "0" * 64,
+                    },
+                    "windows-x86_64": {
+                        "archive": _archive("1.5.2", "windows-x86_64"),
+                        "cmd": "./agy_acp_server.exe",
+                        "sha256": "0" * 64,
+                    },
+                    "windows-aarch64": {
+                        "archive": _archive("1.5.2", "windows-aarch64"),
+                        "cmd": "./agy_acp_server.exe",
+                        "sha256": "0" * 64,
+                    },
+                }
+            },
+        }
+        agent_path = tmp_path / "agent.json"
+        agent_path.write_text(json.dumps(agent_data, indent=2) + "\n")
+
+        update, error = check_agent_version(agent_path, agent_data)
+        assert error is None
+        assert update is not None
+        assert apply_update(update) is True
+
+        updated = json.loads(agent_path.read_text())
+        assert updated["version"] == "1.5.25"
+        binary = updated["distribution"]["binary"]
+        for platform, (_, _, expected_cmd, _) in _CLI_FILES.items():
+            target = binary[platform]
+            assert target["archive"] == _cli_archive("1.5.25", platform)
+            assert target["cmd"] == expected_cmd
+            assert target["args"] == ["acp", "--process-per-session"]
+            assert target["sha256"] == "b" * 64
