@@ -7,7 +7,7 @@ version, follow links until a 404. A version with a `yanked/<v>/acp_yanked.json`
 marker is skipped; the newest version reached that isn't yanked wins.
 
 Legacy Python server links reference `.zip` archives on `dl.google.com` and
-keep the manifest's existing `cmd`/`args`:
+always set the legacy per-platform `cmd`/`args`:
 
     {"version": "1.5.2",
      "platforms": {"darwin-aarch64": {"archive": "https://dl.google.com/...",
@@ -72,45 +72,43 @@ _EXE_CONTENT_TYPES = frozenset(
     }
 )
 
-_LEGACY_CMDS: dict[str, str] = {
-    "darwin-aarch64": "./agy_acp_server.par",
-    "darwin-x86_64": "./agy_acp_server.par",
-    "linux-aarch64": "./agy_acp_server.par",
-    "linux-x86_64": "./agy_acp_server.par",
-    "windows-aarch64": "./agy_acp_server.exe",
-    "windows-x86_64": "./agy_acp_server.exe",
+_LEGACY_LAUNCH: dict[str, tuple[str, tuple[str, ...]]] = {
+    "darwin-aarch64": ("./agy_acp_server.par", ()),
+    "darwin-x86_64": ("./agy_acp_server.par", ()),
+    "linux-aarch64": ("./agy_acp_server.par", ("--uid=",)),
+    "linux-x86_64": ("./agy_acp_server.par", ("--uid=",)),
+    "windows-aarch64": ("./agy_acp_server.exe", ()),
+    "windows-x86_64": ("./agy_acp_server.exe", ()),
 }
-_LEGACY_ALLOWED_ARGS = frozenset({(), ("--uid=",)})
 
-# Registry platform -> (GCS subdir, filename, expected cmd, allowed Content-Types).
+
+class _CliSpec(NamedTuple):
+    subdir: str
+    filename: str
+    cmd: str
+    content_types: frozenset[str]
+
+
 # Windows raw .exe `cmd` must match the exact URL filename so clients that save
 # raw binaries under their download filename (such as Zed) find the executable.
-_CLI_PLATFORM_SPECS: dict[str, tuple[str, str, str, frozenset[str]]] = {
-    "darwin-aarch64": (
-        "darwin-arm",
-        "cli_mac_arm64.tar.gz",
-        "./antigravity",
-        _TAR_GZ_CONTENT_TYPES,
+_CLI_PLATFORM_SPECS: dict[str, _CliSpec] = {
+    "darwin-aarch64": _CliSpec(
+        "darwin-arm", "cli_mac_arm64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES
     ),
-    "darwin-x86_64": ("darwin-x64", "cli_mac_x64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES),
-    "linux-aarch64": (
-        "linux-arm",
-        "cli_linux_arm64.tar.gz",
-        "./antigravity",
-        _TAR_GZ_CONTENT_TYPES,
+    "darwin-x86_64": _CliSpec(
+        "darwin-x64", "cli_mac_x64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES
     ),
-    "linux-x86_64": ("linux-x64", "cli_linux_x64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES),
-    "windows-aarch64": (
-        "windows-arm",
-        "cli_windows_arm64.exe",
-        "./cli_windows_arm64.exe",
-        _EXE_CONTENT_TYPES,
+    "linux-aarch64": _CliSpec(
+        "linux-arm", "cli_linux_arm64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES
     ),
-    "windows-x86_64": (
-        "windows-x64",
-        "cli_windows_x64.exe",
-        "./cli_windows_x64.exe",
-        _EXE_CONTENT_TYPES,
+    "linux-x86_64": _CliSpec(
+        "linux-x64", "cli_linux_x64.tar.gz", "./antigravity", _TAR_GZ_CONTENT_TYPES
+    ),
+    "windows-aarch64": _CliSpec(
+        "windows-arm", "cli_windows_arm64.exe", "./cli_windows_arm64.exe", _EXE_CONTENT_TYPES
+    ),
+    "windows-x86_64": _CliSpec(
+        "windows-x64", "cli_windows_x64.exe", "./cli_windows_x64.exe", _EXE_CONTENT_TYPES
     ),
 }
 _CLI_ALLOWED_ARGS = frozenset({("acp", "--process-per-session")})
@@ -120,11 +118,16 @@ class _FeedError(Exception):
     """dl.google.com or storage.googleapis.com is unreachable, or the feed is wrong."""
 
 
+class _Artifact(NamedTuple):
+    asset: ResolvedAsset
+    size: int
+    content_types: frozenset[str]
+    build_id: str | None  # None for legacy .zip releases
+
+
 class _Hop(NamedTuple):
     version: str
-    assets: dict[str, ResolvedAsset]
-    sizes: dict[str, int]
-    content_types: dict[str, frozenset[str]]
+    artifacts: dict[str, _Artifact]
     link_url: str
     yanked: bool
 
@@ -185,19 +188,17 @@ def _is_clean_url(url: str) -> bool:
     )
 
 
-def _parse_args(raw: object, where: str, allowed: frozenset[tuple[str, ...]]) -> tuple[str, ...]:
+def _parse_cli_args(raw: object, where: str) -> tuple[str, ...]:
     if not isinstance(raw, list) or not all(isinstance(arg, str) for arg in raw):
         raise _FeedError(f"{where} args must be a list of strings")
     parsed = tuple(raw)
-    if parsed not in allowed:
+    if parsed not in _CLI_ALLOWED_ARGS:
         raise _FeedError(f"{where} args {raw!r} outside allowlist")
     return parsed
 
 
-def _parse_platform_entry(
-    from_version: str, version: str, platform: str, entry: dict
-) -> tuple[ResolvedAsset, int, frozenset[str], str, str | None]:
-    """Validates one platform entry and returns (asset, size, content_types, kind, build_id)."""
+def _parse_platform_entry(from_version: str, version: str, platform: str, entry: dict) -> _Artifact:
+    """Validates one platform entry and returns its parsed artifact."""
     where = f"next/{from_version}: {platform}"
     archive, sha256, size = entry.get("archive"), entry.get("sha256"), entry.get("size")
     if not isinstance(archive, str) or not _is_clean_url(archive):
@@ -208,46 +209,34 @@ def _parse_platform_entry(
         raise _FeedError(f"{where} size must be a positive int")
 
     if archive.startswith(CLI_ARCHIVE_PREFIX):
-        subdir, filename, expected_cmd, content_types = _CLI_PLATFORM_SPECS[platform]
+        spec = _CLI_PLATFORM_SPECS[platform]
         match = re.fullmatch(
             rf"{re.escape(CLI_ARCHIVE_PREFIX)}{re.escape(version)}-([0-9]+)/"
-            rf"{re.escape(subdir)}/{re.escape(filename)}",
+            rf"{re.escape(spec.subdir)}/{re.escape(spec.filename)}",
             archive,
         )
         if not match:
             raise _FeedError(f"{where} archive outside allowlist")
         cmd = entry.get("cmd")
-        if cmd != expected_cmd:
-            raise _FeedError(f"{where} cmd {cmd!r} outside allowlist (expected {expected_cmd!r})")
+        if cmd != spec.cmd:
+            raise _FeedError(f"{where} cmd {cmd!r} outside allowlist (expected {spec.cmd!r})")
         if "args" not in entry:
             raise _FeedError(f"{where} missing required args for CLI release")
-        args = _parse_args(entry["args"], where, _CLI_ALLOWED_ARGS)
-        return (
-            ResolvedAsset(archive_url=archive, sha256=sha256, cmd=cmd, args=args),
-            size,
-            content_types,
-            "cli",
-            match.group(1),
+        args = _parse_cli_args(entry["args"], where)
+        return _Artifact(
+            asset=ResolvedAsset(archive_url=archive, sha256=sha256, cmd=spec.cmd, args=args),
+            size=size,
+            content_types=spec.content_types,
+            build_id=match.group(1),
         )
 
     if archive.startswith(LEGACY_ARCHIVE_PREFIXES) and archive.endswith(".zip"):
-        raw_cmd = entry.get("cmd")
-        cmd: str | None = None
-        if raw_cmd is not None:
-            expected_cmd = _LEGACY_CMDS[platform]
-            if raw_cmd != expected_cmd:
-                raise _FeedError(
-                    f"{where} cmd {raw_cmd!r} outside allowlist (expected {expected_cmd!r})"
-                )
-            cmd = raw_cmd
-        raw_args = entry.get("args")
-        args = _parse_args(raw_args, where, _LEGACY_ALLOWED_ARGS) if raw_args is not None else None
-        return (
-            ResolvedAsset(archive_url=archive, sha256=sha256, cmd=cmd, args=args),
-            size,
-            _ZIP_CONTENT_TYPES,
-            "legacy",
-            None,
+        cmd, args = _LEGACY_LAUNCH[platform]
+        return _Artifact(
+            asset=ResolvedAsset(archive_url=archive, sha256=sha256, cmd=cmd, args=args),
+            size=size,
+            content_types=_ZIP_CONTENT_TYPES,
+            build_id=None,
         )
 
     raise _FeedError(f"{where} archive outside allowlist")
@@ -264,26 +253,18 @@ def _parse_link(from_version: str, body: bytes, link_url: str) -> _Hop:
         raise _FeedError(f"next/{from_version}: malformed link: {e}") from e
     if not isinstance(platforms, dict) or set(platforms) != PLATFORMS:
         raise _FeedError(f"next/{from_version}: expected platforms {sorted(PLATFORMS)}")
-    assets: dict[str, ResolvedAsset] = {}
-    sizes: dict[str, int] = {}
-    content_types: dict[str, frozenset[str]] = {}
-    kinds: set[str] = set()
-    build_ids: set[str] = set()
-    for platform, entry in platforms.items():
-        asset, size, expected_types, kind, build_id = _parse_platform_entry(
+    artifacts = {
+        platform: _parse_platform_entry(
             from_version, version, platform, entry if isinstance(entry, dict) else {}
         )
-        assets[platform] = asset
-        sizes[platform] = size
-        content_types[platform] = expected_types
-        kinds.add(kind)
-        if build_id is not None:
-            build_ids.add(build_id)
-    if len(kinds) != 1:
+        for platform, entry in platforms.items()
+    }
+    build_ids = {artifact.build_id for artifact in artifacts.values()}
+    if None in build_ids and len(build_ids) > 1:
         raise _FeedError(f"next/{from_version}: mixed archive sources across platforms")
     if len(build_ids) > 1:
         raise _FeedError(f"next/{from_version}: mixed CLI build IDs across platforms")
-    return _Hop(version, assets, sizes, content_types, link_url, yanked=False)
+    return _Hop(version, artifacts, link_url, yanked=False)
 
 
 def _walk(start: str) -> list[_Hop]:
@@ -304,16 +285,16 @@ def _walk(start: str) -> list[_Hop]:
 
 def _check_archives(hop: _Hop) -> None:
     """Confirms each artifact matches its expected MIME type and advertised size."""
-    for platform, asset in sorted(hop.assets.items()):
-        status, content_type, length = _head(asset.archive_url)
+    for platform, artifact in sorted(hop.artifacts.items()):
+        url = artifact.asset.archive_url
+        status, content_type, length = _head(url)
         if status != 200:
-            raise _FeedError(f"{hop.version} {platform}: HTTP {status} for {asset.archive_url}")
-        expected_types = hop.content_types[platform]
-        if content_type not in expected_types or length != hop.sizes[platform]:
-            allowed = ", ".join(sorted(expected_types))
+            raise _FeedError(f"{hop.version} {platform}: HTTP {status} for {url}")
+        if content_type not in artifact.content_types or length != artifact.size:
+            allowed = ", ".join(sorted(artifact.content_types))
             raise _FeedError(
                 f"{hop.version} {platform}: got {content_type}, {length} bytes; "
-                f"expected one of [{allowed}], {hop.sizes[platform]} bytes"
+                f"expected one of [{allowed}], {artifact.size} bytes"
             )
 
 
@@ -334,5 +315,5 @@ def get_stable_release(agent_data: dict) -> tuple[LatestRelease | None, UpdateEr
         distribution_type="binary",
         source_url=newest.link_url,
         repository="",
-        resolved_assets=newest.assets,
+        resolved_assets={p: a.asset for p, a in newest.artifacts.items()},
     ), None

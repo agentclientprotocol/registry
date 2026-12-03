@@ -638,42 +638,31 @@ class TestApplyResolvedAssetsCmdAndArgs:
             resolved_assets={"linux-x86_64": asset},
         )
 
-    def test_preserves_cmd_and_args_when_unspecified(self, tmp_path: Path):
+    @pytest.mark.parametrize(
+        ("asset_kwargs", "expected_cmd", "expected_args"),
+        [
+            ({}, "./old", ["--legacy"]),
+            (
+                {"cmd": "./new", "args": ("acp", "--process-per-session")},
+                "./new",
+                ["acp", "--process-per-session"],
+            ),
+            ({"args": ()}, "./old", None),
+        ],
+    )
+    def test_updates_cmd_and_args(self, tmp_path: Path, asset_kwargs, expected_cmd, expected_args):
         agent_path = self._write_agent(tmp_path, args=["--legacy"])
-        asset = ResolvedAsset(archive_url="https://example.com/new.zip", sha256="a" * 64)
+        asset = ResolvedAsset(
+            archive_url="https://example.com/new.tar.gz", sha256="a" * 64, **asset_kwargs
+        )
 
         assert apply_update(self._update(agent_path, asset)) is True
 
         target = json.loads(agent_path.read_text())["distribution"]["binary"]["linux-x86_64"]
-        assert target["archive"] == "https://example.com/new.zip"
+        assert target["archive"] == "https://example.com/new.tar.gz"
         assert target["sha256"] == "a" * 64
-        assert target["cmd"] == "./old"
-        assert target["args"] == ["--legacy"]
-
-    def test_overrides_cmd_and_args_when_provided(self, tmp_path: Path):
-        agent_path = self._write_agent(tmp_path, args=["--legacy"])
-        asset = ResolvedAsset(
-            archive_url="https://example.com/new.tar.gz",
-            sha256="b" * 64,
-            cmd="./new",
-            args=("acp", "--process-per-session"),
-        )
-
-        assert apply_update(self._update(agent_path, asset)) is True
-
-        target = json.loads(agent_path.read_text())["distribution"]["binary"]["linux-x86_64"]
-        assert target["cmd"] == "./new"
-        assert target["args"] == ["acp", "--process-per-session"]
-
-    def test_empty_args_tuple_removes_previous_args(self, tmp_path: Path):
-        agent_path = self._write_agent(tmp_path, args=["--legacy"])
-        asset = ResolvedAsset(
-            archive_url="https://example.com/new.zip",
-            sha256="c" * 64,
-            args=(),
-        )
-
-        assert apply_update(self._update(agent_path, asset)) is True
-
-        target = json.loads(agent_path.read_text())["distribution"]["binary"]["linux-x86_64"]
-        assert "args" not in target
+        assert target["cmd"] == expected_cmd
+        if expected_args is None:
+            assert "args" not in target
+        else:
+            assert target["args"] == expected_args
