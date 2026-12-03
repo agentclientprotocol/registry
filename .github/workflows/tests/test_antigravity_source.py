@@ -451,18 +451,6 @@ class TestCliReleases:
         assert win.cmd == "./cli_windows_x64.exe"
         assert win.args == ("acp", "--process-per-session")
 
-    def test_chain_transitions_from_legacy_python_to_cli(self, feed):
-        feed(
-            links={"1.5.1": _link("1.5.2"), "1.5.2": _cli_link("1.5.25")},
-            heads=_cli_heads("1.5.25"),
-        )
-
-        release, error = antigravity.get_stable_release(_agent("1.5.1"))
-
-        assert error is None
-        assert release.version == "1.5.25"
-        assert release.resolved_assets["darwin-aarch64"].cmd == "./antigravity"
-
     @pytest.mark.parametrize(
         ("platform", "content_type"),
         [
@@ -560,15 +548,35 @@ class TestCliReleases:
         assert release is None
         assert expected_error in error.error
 
-    def test_apply_update_switches_manifest_from_python_to_cli(self, feed, tmp_path: Path):
-        feed(links={"1.5.2": _cli_link("1.5.25")}, heads=_cli_heads("1.5.25"))
+    @pytest.mark.parametrize(
+        ("start", "binary", "links", "heads", "expected_version", "expected_binary"),
+        [
+            (
+                "1.5.1",
+                _legacy_binary_block("1.5.1"),
+                {"1.5.1": _link("1.5.2"), "1.5.2": _cli_link("1.5.25")},
+                _cli_heads("1.5.25"),
+                "1.5.25",
+                _cli_binary_block("1.5.25"),
+            ),
+            (
+                "1.5.25",
+                _cli_binary_block("1.5.25"),
+                {"1.5.25": _link("1.5.26")},
+                None,
+                "1.5.26",
+                _legacy_binary_block("1.5.26", sha256="a" * 64),
+            ),
+        ],
+    )
+    def test_apply_update_switches_manifest_between_legacy_and_cli(
+        self, feed, tmp_path: Path, start, binary, links, heads, expected_version, expected_binary
+    ):
+        feed(links=links, heads=heads)
         agent_data = {
             "id": "antigravity-acp",
-            "name": "Google Antigravity",
-            "version": "1.5.2",
-            "description": "Google's AI coding agent",
-            "license_url": "https://antigravity.google/terms",
-            "distribution": {"binary": _legacy_binary_block("1.5.2")},
+            "version": start,
+            "distribution": {"binary": binary},
         }
         agent_path = tmp_path / "agent.json"
         agent_path.write_text(json.dumps(agent_data, indent=2) + "\n")
@@ -579,34 +587,5 @@ class TestCliReleases:
         assert apply_update(update) is True
 
         updated = json.loads(agent_path.read_text())
-        assert updated["version"] == "1.5.25"
-        assert updated["distribution"]["binary"] == _cli_binary_block("1.5.25")
-
-    def test_apply_update_switches_manifest_from_cli_back_to_legacy(self, feed, tmp_path: Path):
-        feed(links={"1.5.25": _link("1.5.26")})
-        agent_data = {
-            "id": "antigravity-acp",
-            "name": "Google Antigravity",
-            "version": "1.5.25",
-            "description": "Google's AI coding agent",
-            "license_url": "https://antigravity.google/terms",
-            "distribution": {"binary": _cli_binary_block("1.5.25")},
-        }
-        agent_path = tmp_path / "agent.json"
-        agent_path.write_text(json.dumps(agent_data, indent=2) + "\n")
-
-        update, error = check_agent_version(agent_path, agent_data)
-        assert error is None
-        assert update is not None
-        assert apply_update(update) is True
-
-        updated = json.loads(agent_path.read_text())
-        assert updated["version"] == "1.5.26"
-        binary = updated["distribution"]["binary"]
-        assert binary == _legacy_binary_block("1.5.26", sha256="a" * 64)
-        assert binary["darwin-aarch64"]["cmd"] == "./agy_acp_server.par"
-        assert "args" not in binary["darwin-aarch64"]
-        assert binary["linux-x86_64"]["cmd"] == "./agy_acp_server.par"
-        assert binary["linux-x86_64"]["args"] == ["--uid="]
-        assert binary["windows-x86_64"]["cmd"] == "./agy_acp_server.exe"
-        assert "args" not in binary["windows-x86_64"]
+        assert updated["version"] == expected_version
+        assert updated["distribution"]["binary"] == expected_binary

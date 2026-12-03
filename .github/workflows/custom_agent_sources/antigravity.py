@@ -46,7 +46,6 @@ LEGACY_ARCHIVE_PREFIXES = tuple(
     for os_dir in ("macos", "linux", "windows")
 )
 CLI_ARCHIVE_PREFIX = "https://storage.googleapis.com/antigravity-public/antigravity-cli/"
-ARCHIVE_PREFIXES = (*LEGACY_ARCHIVE_PREFIXES, CLI_ARCHIVE_PREFIX)
 PLATFORMS = frozenset(
     {
         "darwin-aarch64",
