@@ -2,10 +2,12 @@
   "id": "almyty",
   "name": "almyty",
   "version": "1.5.18",
-  "description": "Your almyty agents in the editor: agents built on almyty, on any model, with your APIs as their tools",
+  "description": "Use the agents you build in almyty from an ACP-compatible editor, with your choice of models and tools.",
   "repository": "https://github.com/almyty-inc/almyty",
   "website": "https://docs.almyty.com/cli/acp-server",
-  "authors": ["Almyty Inc."],
+  "authors": [
+    "Almyty Inc."
+  ],
   "license": "Apache-2.0",
   "license_url": "https://github.com/almyty-inc/almyty/blob/master/LICENSE",
   "distribution": {
