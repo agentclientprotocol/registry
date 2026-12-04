@@ -1,6 +1,6 @@
-# ACP Protocol Adaptation Matrix — 2026-12-03
+# ACP Protocol Adaptation Matrix — 2026-12-04
 
-_Generated at 2026-12-03T05:05:55+00:00_
+_Generated at 2026-12-04T05:59:18+00:00_
 
 - Agents in report: **42**
 - Probed this run: **42**
@@ -29,30 +29,30 @@ cursor              2026.12.02  binary  ok        agent                     load
 devin               3000.16.11  binary  ok        agent, terminal           loadSession, session/list                              
 dimcode             0.5.36      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
 dirac               0.6.3       npx     ok        agent, env_var, terminal  loadSession, session/list, session/fork, session/resume
-factory-droid       1.25.0      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
+factory-droid       1.26.0      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 gemini              0.72.0      npx     ok        agent                     loadSession                                            
 github-copilot      1.576.0     npx     ok        agent                     loadSession, session/list                              
-github-copilot-cli  1.0.118     npx     ok        terminal                  loadSession, session/list                              
+github-copilot-cli  1.0.119     npx     ok        terminal                  loadSession, session/list                              
 glm-acp-agent       1.19.0      npx     ok        agent, env_var            loadSession, session/list, session/fork, session/resume
 goose               1.61.1      binary  ok        agent                     loadSession, session/list                              
-grok-build          1.0.100     npx     ok        agent                     loadSession, session/list, session/resume              
+grok-build          1.0.103     npx     ok        agent                     loadSession, session/list, session/resume              
 harn                0.10.204    binary  ok        agent                     loadSession, session/list, session/resume              
-junie               4231.3.0    binary  ok        agent, terminal           loadSession, session/list, session/fork, session/resume
+junie               4231.4.0    binary  ok        agent, terminal           loadSession, session/list, session/fork, session/resume
 kilo                7.8.32      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-kimchi              1.43.4      binary  ok        agent                     loadSession, session/list, session/fork, session/resume
+kimchi              1.45.0      binary  ok        agent                     loadSession, session/list, session/fork, session/resume
 kimi                1.52.0      binary  ok        terminal                  loadSession, session/list, session/resume              
-kimi-code           2.8.1       npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
+kimi-code           2.9.0       npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
 kiro                3.8.1       binary  ok        terminal                  -                                                      
-minimax-code        0.8.1       npx     ok        env_var, terminal         loadSession, session/list, session/fork, session/resume
+minimax-code        0.8.2       npx     ok        env_var, terminal         loadSession, session/list, session/fork, session/resume
 mistral-vibe        3.2.0       binary  ok        agent, terminal           loadSession, session/list, session/fork                
 muse-code           1.4.25      binary  ok        agent                     loadSession, session/list, session/resume              
-nova                1.1.69      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode            2.4.3       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode-v2         2.4.3       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+nova                1.1.70      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode            2.4.4       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode-v2         2.4.4       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
 pi-acp              0.0.35      npx     ok        terminal                  loadSession, session/list                              
 poolside            1.0.16      binary  ok        terminal                  loadSession, session/list                              
-qoder               1.1.104     npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-qwen-code           0.29.2      npx     ok        agent                     loadSession, session/list, session/resume              
+qoder               1.1.105     npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
+qwen-code           0.29.3      npx     ok        agent                     loadSession, session/list, session/resume              
 sigit               1.7.11      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 stakpak             0.3.88      binary  ok        agent                     loadSession                                            
 ```
@@ -62,7 +62,7 @@ stakpak             0.3.88      binary  ok        agent                     load
 | Method | Supported | Auth Required | Method Not Found | Other |
 | --- | ---: | ---: | ---: | ---: |
 | `session/list` | 31 | 5 | 5 | 1 |
-| `session/fork` | 14 | 7 | 16 | 5 |
+| `session/fork` | 15 | 7 | 16 | 4 |
 | `session/resume` | 17 | 11 | 11 | 3 |
 | `session/stop` | 0 | 1 | 38 | 3 |
 | `session/set_model` | 18 | 4 | 16 | 4 |
