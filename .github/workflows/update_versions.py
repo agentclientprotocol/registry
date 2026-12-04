@@ -33,7 +33,7 @@ from common import (
     UpdateError,
     VersionUpdate,
 )
-from custom_agent_sources import CustomSourceFn, antigravity, junie
+from custom_agent_sources import CustomSourceFn, antigravity, junie, muse_code
 from github_api import (
     get_github_release_digests,
     get_github_release_versions,
@@ -64,6 +64,7 @@ AGENT_DIRS = [
 CUSTOM_AGENT_SOURCES: dict[tuple[str, str], CustomSourceFn] = {
     ("junie", "preview"): junie.get_preview_release,
     ("antigravity-acp", "stable"): antigravity.get_stable_release,
+    ("muse-code", "stable"): muse_code.get_stable_release,
 }
 
 
@@ -451,10 +452,12 @@ def update_package_specs(distribution: dict, new_version: str) -> None:
 def _apply_resolved_assets(
     binary_block: dict, resolved_assets: dict[str, ResolvedAsset], agent_id: str
 ) -> None:
-    """Write pre-resolved archive URL + sha256 into existing binary targets.
+    """Write pre-resolved archive metadata into existing binary targets.
 
-    Only fills platforms that already have an entry, preserving their
-    existing `cmd`/`args`. Skips (with a warning) any platform with no entry.
+    Only fills platforms that already have an entry. Preserves existing
+    `cmd`/`args` unless the resolved asset overrides them (an empty `args`
+    tuple removes any previous `args` field). Skips (with a warning) any
+    platform with no entry.
     """
     for platform, asset in resolved_assets.items():
         target = binary_block.get(platform)
@@ -466,6 +469,13 @@ def _apply_resolved_assets(
             continue
         target["archive"] = asset.archive_url
         target["sha256"] = asset.sha256
+        if asset.cmd is not None:
+            target["cmd"] = asset.cmd
+        if asset.args is not None:
+            if asset.args:
+                target["args"] = list(asset.args)
+            else:
+                target.pop("args", None)
 
 
 def apply_update(update: VersionUpdate) -> bool:
