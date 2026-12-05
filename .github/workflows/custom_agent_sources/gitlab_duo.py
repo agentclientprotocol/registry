@@ -1,0 +1,115 @@
+"""GitLab Duo CLI's stable channel: the `duo-cli` generic package in the gitlab-lsp project.
+
+Each release is a package version holding one raw binary per platform, plus `.map` files and
+`-modern` variants that the registry does not ship. The newest stable version whose package
+lists every registry binary with a SHA-256 wins; a version still uploading is skipped.
+"""
+
+import json
+import re
+import urllib.error
+
+import strict_http
+from common import LatestRelease, ResolvedAsset, UpdateError
+from registry_utils import version_tuple
+
+AGENT_ID = "gitlab-duo"
+API_BASE = "https://gitlab.com/api/v4/projects/46519181/packages"
+PACKAGES_URL = (
+    f"{API_BASE}?package_type=generic&package_name=duo-cli"
+    "&per_page=100&order_by=created_at&sort=desc"
+)
+DOWNLOAD_PREFIX = f"{API_BASE}/generic/duo-cli"
+
+# Registry platform -> package file name.
+PLATFORMS = {
+    "darwin-aarch64": "duo-darwin-arm64",
+    "darwin-x86_64": "duo-darwin-x64-baseline",
+    "linux-aarch64": "duo-linux-arm64",
+    "linux-x86_64": "duo-linux-x64",
+    "windows-aarch64": "duo-windows-arm64.exe",
+    "windows-x86_64": "duo-windows-x64-baseline.exe",
+}
+
+_STABLE = re.compile(r"\d+\.\d+\.\d+")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+
+
+class _FeedError(Exception):
+    """The packages API is unreachable or returned malformed data."""
+
+
+def files_url(package_id: int) -> str:
+    return f"{API_BASE}/{package_id}/package_files?per_page=100&order_by=id&sort=asc"
+
+
+def _fetch_list(url: str) -> list[dict]:
+    try:
+        with strict_http.open_url(url) as response:
+            body = response.read()
+    except urllib.error.HTTPError as e:
+        raise _FeedError(f"HTTP {e.code} for {url}") from e
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise _FeedError(f"{url}: {e}") from e
+    try:
+        data = json.loads(body)
+    except ValueError as e:
+        raise _FeedError(f"{url}: not JSON") from e
+    if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
+        raise _FeedError(f"{url}: expected a JSON array of objects")
+    return data
+
+
+def _assets(version: str, files: list[dict], platforms) -> dict[str, ResolvedAsset] | None:
+    """Returns the version's assets, or None if a binary or its digest is not there yet."""
+    # Files come oldest first, so a re-uploaded file name keeps its newest (served) digest.
+    digests = {f.get("file_name"): f.get("file_sha256") for f in files}
+    assets: dict[str, ResolvedAsset] = {}
+    for platform in platforms:
+        file_name = PLATFORMS[platform]
+        digest = digests.get(file_name)
+        if not isinstance(digest, str) or not _SHA256.fullmatch(digest):
+            return None
+        assets[platform] = ResolvedAsset(
+            archive_url=f"{DOWNLOAD_PREFIX}/{version}/{file_name}", sha256=digest
+        )
+    return assets
+
+
+def _resolve(agent_data: dict) -> LatestRelease:
+    platforms = agent_data.get("distribution", {}).get("binary", {})
+    if not platforms:
+        raise _FeedError("agent.json has no binary platforms")
+    for platform in platforms:
+        if platform not in PLATFORMS:
+            raise _FeedError(f"no GitLab Duo CLI build is known for {platform}")
+
+    stable = []
+    for package in _fetch_list(PACKAGES_URL):
+        version, package_id = package.get("version"), package.get("id")
+        if not isinstance(version, str) or not _STABLE.fullmatch(version):
+            continue
+        if not isinstance(package_id, int) or isinstance(package_id, bool):
+            raise _FeedError(f"package {version} has no integer id")
+        if package.get("status") == "default":
+            stable.append((version, package_id))
+
+    for version, package_id in sorted(stable, key=lambda p: version_tuple(p[0]), reverse=True):
+        url = files_url(package_id)
+        assets = _assets(version, _fetch_list(url), platforms)
+        if assets is not None:
+            return LatestRelease(
+                version=version,
+                distribution_type="binary",
+                source_url=url,
+                repository=agent_data.get("repository", ""),
+                resolved_assets=assets,
+            )
+    raise _FeedError("no stable duo-cli package has every platform binary")
+
+
+def get_stable_release(agent_data: dict) -> tuple[LatestRelease | None, UpdateError | None]:
+    try:
+        return _resolve(agent_data), None
+    except _FeedError as e:
+        return None, UpdateError(agent_data.get("id", AGENT_ID), f"duo-cli packages: {e}")
