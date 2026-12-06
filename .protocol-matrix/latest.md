@@ -1,6 +1,6 @@
-# ACP Protocol Adaptation Matrix — 2026-12-05
+# ACP Protocol Adaptation Matrix — 2026-12-06
 
-_Generated at 2026-12-05T14:25:10+00:00_
+_Generated at 2026-12-06T14:27:36+00:00_
 
 - Agents in report: **42**
 - Probed this run: **42**
@@ -61,8 +61,8 @@ stakpak             0.3.88      binary  ok        agent                     load
 
 | Method | Supported | Auth Required | Method Not Found | Other |
 | --- | ---: | ---: | ---: | ---: |
-| `session/list` | 30 | 5 | 5 | 2 |
-| `session/fork` | 14 | 7 | 16 | 5 |
+| `session/list` | 31 | 5 | 5 | 1 |
+| `session/fork` | 15 | 7 | 16 | 4 |
 | `session/resume` | 16 | 11 | 11 | 4 |
 | `session/stop` | 0 | 1 | 38 | 3 |
 | `session/set_model` | 19 | 4 | 15 | 4 |
