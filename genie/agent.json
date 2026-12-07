@@ -1,0 +1,62 @@
+{
+  "authors": [
+    "StackGen (github.com/stackgenhq)"
+  ],
+  "description": "Enterprise agentic platform: plan-approval modes, HITL approvals, cross-restart session resume/list, and multi-model routing (OpenAI, Anthropic, Gemini, Ollama) as an ACP v1 agent.",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_darwin_arm64.tar.gz",
+        "args": [
+          "acp"
+        ],
+        "cmd": "./genie",
+        "env": {},
+        "sha256": "6d21ce888ce45d5c84a2cd3bf48078b9a57fa73cdf4782469cc8b48286cc9060"
+      },
+      "darwin-x86_64": {
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_darwin_amd64.tar.gz",
+        "args": [
+          "acp"
+        ],
+        "cmd": "./genie",
+        "env": {},
+        "sha256": "bba9e761405ebf868c495f1f1267699ca361d4fae91aa738c17b518c2190d7b5"
+      },
+      "linux-aarch64": {
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_linux_arm64.tar.gz",
+        "args": [
+          "acp"
+        ],
+        "cmd": "./genie",
+        "env": {},
+        "sha256": "c1e3810989ec16abdca1e3bb4c2126446d605f8dd2ace4a8ad8b7de90dde69c0"
+      },
+      "linux-x86_64": {
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_linux_amd64.tar.gz",
+        "args": [
+          "acp"
+        ],
+        "cmd": "./genie",
+        "env": {},
+        "sha256": "298d76480e48d0b358ec234ec14ac3c500eacbcaba2785660105ff27376eb5fb"
+      },
+      "windows-x86_64": {
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_windows_amd64.zip",
+        "args": [
+          "acp"
+        ],
+        "cmd": "./genie.exe",
+        "env": {},
+        "sha256": "38b9af4063a4073874802afc39fbb6c759406d2abca8a3e94da02bb1ac8aca9d"
+      }
+    }
+  },
+  "id": "genie",
+  "license": "Apache-2.0 AND BUSL-1.1",
+  "license_url": "https://github.com/stackgenhq/homebrew-stackgen/blob/main/genie/LICENSING.md",
+  "name": "Genie",
+  "repository": "https://github.com/stackgenhq/homebrew-stackgen",
+  "version": "0.1.23",
+  "website": "https://stackgen.com"
+}
