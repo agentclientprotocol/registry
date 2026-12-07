@@ -1,11 +1,11 @@
 """GitLab Duo CLI's stable channel: the `duo-cli` generic package in the gitlab-lsp project.
 
 Each release is a package version holding one raw binary per platform, plus `.map` files and
-`-modern` variants that the registry does not ship. The newest stable version whose package
-lists every registry binary with a SHA-256 wins. Only the newest version can still be uploading,
-so it is skipped when incomplete; an incomplete older version, or any problem with the version
-already in agent.json, is a feed error. The scan never goes below the pinned version, so a
-broken pin cannot cause a silent downgrade.
+`-modern` variants that the registry does not ship. Versions are scanned from the highest down
+to the pinned one, and the first complete one wins. The highest version is skipped while it is
+incomplete, on the assumption that it is still uploading. Any other incomplete version the scan
+reaches is a feed error, and so is a pinned version that lacks a binary or whose digests differ
+from agent.json. Versions below the pin are never returned, so the updater never downgrades.
 """
 
 import json
@@ -39,7 +39,7 @@ _SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 class _FeedError(Exception):
-    """The packages API is unreachable or returned malformed data."""
+    """Why no release can be reported; becomes the UpdateError in the run summary."""
 
 
 def files_url(package_id: int) -> str:
@@ -126,7 +126,7 @@ def _resolve(agent_data: dict) -> LatestRelease:
                     "update by hand"
                 )
         elif missing:
-            # Only the newest version can still be uploading.
+            # Only the highest version can still be uploading.
             if index == 0:
                 continue
             raise _FeedError(f"version {version} lacks {', '.join(missing)}")
