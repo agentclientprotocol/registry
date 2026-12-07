@@ -2,7 +2,10 @@
 
 Each release is a package version holding one raw binary per platform, plus `.map` files and
 `-modern` variants that the registry does not ship. The newest stable version whose package
-lists every registry binary with a SHA-256 wins; a version still uploading is skipped.
+lists every registry binary with a SHA-256 wins. Only the newest version can still be uploading,
+so it is skipped when incomplete; an incomplete older version, or any problem with the version
+already in agent.json, is a feed error. The scan never goes below the pinned version, so a
+broken pin cannot cause a silent downgrade.
 """
 
 import json
@@ -60,20 +63,24 @@ def _fetch_list(url: str) -> list[dict]:
     return data
 
 
-def _assets(version: str, files: list[dict], platforms) -> dict[str, ResolvedAsset] | None:
-    """Returns the version's assets, or None if a binary or its digest is not there yet."""
+def _assets(
+    version: str, files: list[dict], platforms
+) -> tuple[dict[str, ResolvedAsset], list[str]]:
+    """Returns the version's assets and the names of binaries without a valid digest."""
     # Files come oldest first, so a re-uploaded file name keeps its newest (served) digest.
     digests = {f.get("file_name"): f.get("file_sha256") for f in files}
     assets: dict[str, ResolvedAsset] = {}
+    missing: list[str] = []
     for platform in platforms:
         file_name = PLATFORMS[platform]
         digest = digests.get(file_name)
         if not isinstance(digest, str) or not _SHA256.fullmatch(digest):
-            return None
+            missing.append(file_name)
+            continue
         assets[platform] = ResolvedAsset(
             archive_url=f"{DOWNLOAD_PREFIX}/{version}/{file_name}", sha256=digest
         )
-    return assets
+    return assets, missing
 
 
 def _resolve(agent_data: dict) -> LatestRelease:
@@ -94,18 +101,42 @@ def _resolve(agent_data: dict) -> LatestRelease:
         if package.get("status") == "default":
             stable.append((version, package_id))
 
-    for version, package_id in sorted(stable, key=lambda p: version_tuple(p[0]), reverse=True):
+    current = agent_data.get("version", "")
+    candidates = sorted(
+        (p for p in stable if version_tuple(p[0]) >= version_tuple(current)),
+        key=lambda p: version_tuple(p[0]),
+        reverse=True,
+    )
+    for index, (version, package_id) in enumerate(candidates):
         url = files_url(package_id)
-        assets = _assets(version, _fetch_list(url), platforms)
-        if assets is not None:
-            return LatestRelease(
-                version=version,
-                distribution_type="binary",
-                source_url=url,
-                repository=agent_data.get("repository", ""),
-                resolved_assets=assets,
-            )
-    raise _FeedError("no stable duo-cli package has every platform binary")
+        assets, missing = _assets(version, _fetch_list(url), platforms)
+        if version == current:
+            if missing:
+                raise _FeedError(
+                    f"current version {version} lacks {', '.join(missing)}; update by hand"
+                )
+            # A re-uploaded file of the current version leaves agent.json pinned to a stale digest.
+            changed = [
+                PLATFORMS[p] for p, a in assets.items() if a.sha256 != platforms[p].get("sha256")
+            ]
+            if changed:
+                names = ", ".join(changed)
+                raise _FeedError(
+                    f"current version {version} has new digests for {names}; update by hand"
+                )
+        elif missing:
+            # Only the newest version can still be uploading.
+            if index == 0:
+                continue
+            raise _FeedError(f"version {version} lacks {', '.join(missing)}")
+        return LatestRelease(
+            version=version,
+            distribution_type="binary",
+            source_url=url,
+            repository=agent_data.get("repository", ""),
+            resolved_assets=assets,
+        )
+    raise _FeedError(f"no complete stable duo-cli package at or above {current}")
 
 
 def get_stable_release(agent_data: dict) -> tuple[LatestRelease | None, UpdateError | None]:

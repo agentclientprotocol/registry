@@ -58,8 +58,10 @@ def feed():
 
 def serve(feed, statuses=None):
     statuses = statuses or {}
+    # The real API lists newest upload first (sort=desc by created_at, i.e. by id).
     packages = [
-        {"id": i, "version": v, "status": statuses.get(i, "default")} for i, (v, _) in feed.items()
+        {"id": i, "version": v, "status": statuses.get(i, "default")}
+        for i, (v, _) in sorted(feed.items(), key=lambda kv: int(kv[0]), reverse=True)
     ]
 
     def fetch_list(url):
@@ -124,7 +126,7 @@ def test_reupload_uses_newest_file(entry, feed, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "fault", ["missing_file", "only_modern_variant", "no_digest", "bad_digest", "processing"]
+    "fault", ["missing_file", "only_modern_variant", "no_digest", "bad_digest", "hidden"]
 )
 def test_incomplete_newest_version_is_skipped(entry, feed, tmp_path, fault):
     files = feed[2][1]
@@ -138,10 +140,10 @@ def test_incomplete_newest_version_is_skipped(entry, feed, tmp_path, fault):
             files[0]["file_sha256"] = None
         case "bad_digest":
             files[0]["file_sha256"] = "A" * 64
-        case "processing":
-            statuses[2] = "processing"
+        case "hidden":
+            statuses[2] = "hidden"
     _, update, error = check(entry, feed, tmp_path, statuses=statuses)
-    # 10.5.0 is the newest complete version, which matches agent.json.
+    # 10.6.0 is skipped (still uploading, or hidden); 10.5.0 matches agent.json.
     assert (update, error) == (None, None)
 
 
@@ -157,7 +159,7 @@ def test_ignores_unregistered_platforms(entry, feed, tmp_path):
 @pytest.mark.parametrize(
     ("fault", "message"),
     [
-        ("no_complete_version", "no stable duo-cli package has every platform binary"),
+        ("no_complete_version", "current version 10.5.0 lacks duo-darwin-arm64"),
         ("string_id", "package 10.6.0 has no integer id"),
         ("unknown_platform", "no GitLab Duo CLI build is known for linux-x86_64-musl"),
         ("no_platforms", "agent.json has no binary platforms"),
@@ -181,6 +183,53 @@ def test_rejects_unusable_feed(entry, feed, tmp_path, fault, message):
     assert update is None
     assert error.agent_id == "gitlab-duo"
     assert message in error.error
+
+
+def test_never_downgrades_below_the_current_version(entry, feed, tmp_path):
+    feed[0] = ("10.4.0", make_files())
+    _, update, error = check(entry, feed, tmp_path, statuses={1: "hidden", 2: "hidden"})
+    assert update is None
+    assert "no complete stable duo-cli package at or above 10.5.0" in error.error
+
+
+def test_newer_release_wins_when_current_is_hidden(entry, feed, tmp_path):
+    _, update, error = check(entry, feed, tmp_path, statuses={1: "hidden"})
+    assert error is None
+    assert update.latest_version == "10.6.0"
+
+
+def test_current_version_with_a_changed_digest_needs_a_manual_update(entry, feed, tmp_path):
+    feed[1] = ("10.5.0", make_files("e" * 64))
+    del feed[2]
+    _, update, error = check(entry, feed, tmp_path)
+    assert update is None
+    assert "current version 10.5.0 has new digests for" in error.error
+    assert "update by hand" in error.error
+
+
+def test_incomplete_older_release_is_a_feed_error(entry, feed, tmp_path):
+    feed[4] = ("10.7.0", [])
+    feed[2][1][:] = [f for f in feed[2][1] if f["file_name"] != "duo-darwin-x64-baseline"]
+    _, update, error = check(entry, feed, tmp_path)
+    assert update is None
+    assert "version 10.6.0 lacks duo-darwin-x64-baseline" in error.error
+
+
+def test_complete_newest_wins_over_incomplete_older_release(entry, feed, tmp_path):
+    feed[4] = ("10.7.0", make_files("c" * 64))
+    feed[2][1][:] = []
+    _, update, error = check(entry, feed, tmp_path)
+    assert error is None
+    assert update.latest_version == "10.7.0"
+
+
+def test_network_error_is_a_feed_error(entry, tmp_path):
+    path = tmp_path / "agent.json"
+    path.write_text(json.dumps(entry))
+    with patch.object(strict_http._OPENER, "open", side_effect=urllib.error.URLError("refused")):
+        update, error = check_agent_version(path, entry)
+    assert update is None
+    assert f"duo-cli packages: {gitlab_duo.PACKAGES_URL}: <urlopen error refused>" in error.error
 
 
 @pytest.mark.parametrize("code", [302, 500])
