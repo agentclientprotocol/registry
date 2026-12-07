@@ -102,8 +102,9 @@ def _resolve(agent_data: dict) -> LatestRelease:
             stable.append((version, package_id))
 
     current = agent_data.get("version", "")
+    floor = version_tuple(current)
     candidates = sorted(
-        (p for p in stable if version_tuple(p[0]) >= version_tuple(current)),
+        (p for p in stable if version_tuple(p[0]) >= floor),
         key=lambda p: version_tuple(p[0]),
         reverse=True,
     )
@@ -120,9 +121,9 @@ def _resolve(agent_data: dict) -> LatestRelease:
                 PLATFORMS[p] for p, a in assets.items() if a.sha256 != platforms[p].get("sha256")
             ]
             if changed:
-                names = ", ".join(changed)
                 raise _FeedError(
-                    f"current version {version} has new digests for {names}; update by hand"
+                    f"current version {version} has new digests for {', '.join(changed)}; "
+                    "update by hand"
                 )
         elif missing:
             # Only the newest version can still be uploading.
