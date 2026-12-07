@@ -192,10 +192,12 @@ def test_never_downgrades_below_the_current_version(entry, feed, tmp_path):
     assert "no complete stable duo-cli package at or above 10.5.0" in error.error
 
 
-def test_newer_release_wins_when_current_is_hidden(entry, feed, tmp_path):
+def test_hidden_current_with_an_uploading_newest_is_a_feed_error(entry, feed, tmp_path):
+    del feed[2]
+    feed[4] = ("10.6.0", [])
     _, update, error = check(entry, feed, tmp_path, statuses={1: "hidden"})
-    assert error is None
-    assert update.latest_version == "10.6.0"
+    assert update is None
+    assert "no complete stable duo-cli package at or above 10.5.0" in error.error
 
 
 def test_current_version_with_a_changed_digest_needs_a_manual_update(entry, feed, tmp_path):
@@ -215,12 +217,11 @@ def test_incomplete_older_release_is_a_feed_error(entry, feed, tmp_path):
     assert "version 10.6.0 lacks duo-darwin-x64-baseline" in error.error
 
 
-def test_complete_newest_wins_over_incomplete_older_release(entry, feed, tmp_path):
-    feed[4] = ("10.7.0", make_files("c" * 64))
-    feed[2][1][:] = []
+def test_skips_uploading_newest_for_a_complete_older_release(entry, feed, tmp_path):
+    feed[4] = ("10.7.0", [])
     _, update, error = check(entry, feed, tmp_path)
     assert error is None
-    assert update.latest_version == "10.7.0"
+    assert update.latest_version == "10.6.0"
 
 
 def test_network_error_is_a_feed_error(entry, tmp_path):
