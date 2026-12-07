@@ -11,32 +11,38 @@
       "darwin-aarch64": {
         "archive": "https://github.com/sprout-foundry/sprout/releases/download/v0.47.0/sprout-darwin-arm64.tar.gz",
         "cmd": "./sprout-darwin-arm64",
-        "args": ["agent", "--acp"],
+        "args": [
+          "agent",
+          "--acp"
+        ],
         "sha256": "8d6a37f61aeaf8d3ed8b6f541e4af976826b6b58aea7cab3bd034afa222d776e"
       },
       "darwin-x86_64": {
         "archive": "https://github.com/sprout-foundry/sprout/releases/download/v0.47.0/sprout-darwin-amd64.tar.gz",
         "cmd": "./sprout-darwin-amd64",
-        "args": ["agent", "--acp"],
+        "args": [
+          "agent",
+          "--acp"
+        ],
         "sha256": "90b372d65d7a1d49d8f445e06031d34b0ee7c9e3d381a8e0c5077586d4fcbcbe"
       },
       "linux-aarch64": {
         "archive": "https://github.com/sprout-foundry/sprout/releases/download/v0.47.0/sprout-linux-arm64.tar.gz",
         "cmd": "./sprout-linux-arm64",
-        "args": ["agent", "--acp"],
+        "args": [
+          "agent",
+          "--acp"
+        ],
         "sha256": "249840c5f997baede4128c903af7d1b42b49299ae88d261dc7af3a12cf8fb850"
       },
       "linux-x86_64": {
         "archive": "https://github.com/sprout-foundry/sprout/releases/download/v0.47.0/sprout-linux-amd64.tar.gz",
         "cmd": "./sprout-linux-amd64",
-        "args": ["agent", "--acp"],
+        "args": [
+          "agent",
+          "--acp"
+        ],
         "sha256": "6a8545227aad48c815a399a90baca3f42e08138549388e7957f50d0ff909d277"
-      },
-      "windows-x86_64": {
-        "archive": "https://github.com/sprout-foundry/sprout/releases/download/v0.47.0/sprout-windows-amd64.zip",
-        "cmd": "./sprout-windows-amd64.exe",
-        "args": ["agent", "--acp"],
-        "sha256": "3bc9f056d3119cfe83cce4969621486a15c1f6b79ead411d1ad6931e0707573f"
       }
     }
   }
