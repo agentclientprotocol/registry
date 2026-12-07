@@ -1,0 +1,19 @@
+{
+  "id": "codebuff-acp",
+  "name": "Codebuff",
+  "version": "0.1.1",
+  "description": "Codebuff coding agent, served to ACP clients by the community adapter for the official @codebuff/sdk",
+  "repository": "https://github.com/dvaJi/codebuff-agent-acp",
+  "website": "https://github.com/dvaJi/codebuff-agent-acp#readme",
+  "authors": [
+    "dvaJi"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/dvaJi/codebuff-agent-acp/blob/master/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "npx": {
+      "package": "codebuff-agent-acp@0.1.1"
+    }
+  }
+}
