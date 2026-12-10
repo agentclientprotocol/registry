@@ -17,9 +17,7 @@ from verify_agents import load_registry
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRIES = (
     "registry.json",
-    "registry-for-jetbrains.json",
     "registry-for-jetbrains-preview.json",
-    "registry-for-jetbrains-air.json",
 )
 
 

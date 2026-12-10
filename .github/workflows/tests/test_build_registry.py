@@ -477,13 +477,9 @@ def write_registry(root: Path, manifests: list[dict]) -> Path:
 
 def read_registries(root: Path) -> dict[str, dict]:
     return {
-        name: json.loads((root / "dist" / f"{name}.json").read_text())
-        for name in (
-            "registry",
-            "registry-for-jetbrains",
-            "registry-for-jetbrains-preview",
-            "registry-for-jetbrains-air",
-        )
+        path.stem: json.loads(path.read_text())
+        for path in (root / "dist").glob("registry*.json")
+        if path.name != "registry.schema.json"
     }
 
 
@@ -591,7 +587,7 @@ class TestValidatePreview:
 
 
 class TestPreviewRegistryOutputs:
-    def test_writes_four_registries(self, tmp_path):
+    def test_writes_only_public_and_preview_registries(self, tmp_path):
         write_registry(
             tmp_path,
             [
@@ -602,51 +598,20 @@ class TestPreviewRegistryOutputs:
 
         build_registry(registry_dir=tmp_path)
 
-        registries = read_registries(tmp_path)
-        assert set(registries) == {
-            "registry",
-            "registry-for-jetbrains",
-            "registry-for-jetbrains-preview",
-            "registry-for-jetbrains-air",
-        }
+        assert set(read_registries(tmp_path)) == {"registry", "registry-for-jetbrains-preview"}
 
-    def test_only_jetbrains_registries_carry_the_environments(self, tmp_path):
+    def test_only_preview_registry_carries_the_environments(self, tmp_path):
         write_registry(tmp_path, [agent_manifest("agent-a", "1.8.0")])
 
         build_registry(registry_dir=tmp_path)
 
         registries = read_registries(tmp_path)
         assert "environments" not in registries["registry"]
-        for name in (
-            "registry-for-jetbrains",
-            "registry-for-jetbrains-preview",
-            "registry-for-jetbrains-air",
-        ):
-            assert registries[name]["environments"] == JETBRAINS_ENVIRONMENTS
-
-    def test_air_registry_excludes_only_gemini(self, tmp_path):
-        write_registry(
-            tmp_path,
-            [
-                agent_manifest("gemini", "1.0.0"),
-                agent_manifest("gemini-custom", "1.0.0"),
-                agent_manifest("antigravity-acp", "1.4.1"),
-            ],
+        assert (
+            registries["registry-for-jetbrains-preview"]["environments"] == JETBRAINS_ENVIRONMENTS
         )
 
-        build_registry(registry_dir=tmp_path)
-
-        registries = read_registries(tmp_path)
-        jetbrains_agents = by_id(registries["registry-for-jetbrains"])
-        assert registries["registry-for-jetbrains-air"] == {
-            "version": registries["registry-for-jetbrains"]["version"],
-            "agents": [jetbrains_agents["antigravity-acp"], jetbrains_agents["gemini-custom"]],
-            "environments": JETBRAINS_ENVIRONMENTS,
-        }
-        for name in ("registry", "registry-for-jetbrains", "registry-for-jetbrains-preview"):
-            assert "gemini" in by_id(registries[name])
-
-    def test_public_registries_hide_the_preview_channel(self, tmp_path):
+    def test_public_registry_hides_the_preview_channel(self, tmp_path):
         write_registry(
             tmp_path,
             [agent_manifest("agent-a", "1.8.0", npx_preview("agent-a", "1.9.0-preview.2"))],
@@ -655,11 +620,10 @@ class TestPreviewRegistryOutputs:
         build_registry(registry_dir=tmp_path)
         registries = read_registries(tmp_path)
 
-        for name in ("registry", "registry-for-jetbrains", "registry-for-jetbrains-air"):
-            entry = by_id(registries[name])["agent-a"]
-            assert "preview" not in entry
-            assert entry["version"] == "1.8.0"
-            assert entry["distribution"]["npx"]["package"] == "@acp/agent-a@1.8.0"
+        entry = by_id(registries["registry"])["agent-a"]
+        assert "preview" not in entry
+        assert entry["version"] == "1.8.0"
+        assert entry["distribution"]["npx"]["package"] == "@acp/agent-a@1.8.0"
 
     def test_preview_registry_substitutes_version_and_distribution(self, tmp_path):
         write_registry(
@@ -679,7 +643,7 @@ class TestPreviewRegistryOutputs:
         build_registry(registry_dir=tmp_path)
         registries = read_registries(tmp_path)
 
-        stable = by_id(registries["registry-for-jetbrains"])["agent-a"]
+        stable = by_id(registries["registry"])["agent-a"]
         preview = by_id(registries["registry-for-jetbrains-preview"])["agent-a"]
 
         assert "preview" not in preview
@@ -696,7 +660,7 @@ class TestPreviewRegistryOutputs:
 
         assert (
             by_id(registries["registry-for-jetbrains-preview"])["agent-b"]
-            == by_id(registries["registry-for-jetbrains"])["agent-b"]
+            == by_id(registries["registry"])["agent-b"]
         )
 
     def test_stable_ahead_of_preview_line_serves_stable(self, tmp_path):
@@ -727,7 +691,7 @@ class TestPreviewRegistryOutputs:
         build_registry(registry_dir=tmp_path)
         registries = read_registries(tmp_path)
 
-        stable = by_id(registries["registry-for-jetbrains"])
+        stable = by_id(registries["registry"])
         preview = by_id(registries["registry-for-jetbrains-preview"])
         assert set(stable) == set(preview)
         for agent_id, entry in preview.items():
@@ -791,24 +755,19 @@ class TestPreviewRegistryOutputs:
         expected_args = list(existing_args or [])
         if "--hide-claude-auth" not in expected_args:
             expected_args.append("--hide-claude-auth")
-        for name in (
-            "registry-for-jetbrains",
-            "registry-for-jetbrains-preview",
-            "registry-for-jetbrains-air",
-        ):
-            entries = by_id(registries[name])
-            claude = entries["claude-acp"]
-            assert claude["bundled"] is True
-            assert claude["distribution"]["npx"]["args"] == expected_args
-            assert "binary" not in claude["distribution"]
-            if name == "registry-for-jetbrains-preview" and preview_version != "1.0.0":
-                assert claude["version"] == preview_version
-                preview_package = preview["distribution"]["npx"]["package"]
-                assert claude["distribution"]["npx"]["package"] == preview_package
-            else:
-                assert claude["version"] == "1.0.0"
-                assert claude["distribution"]["npx"]["package"] == "@acp/claude-acp@1.0.0"
-            assert entries["agent-a"]["distribution"] == distribution
+        entries = by_id(registries["registry-for-jetbrains-preview"])
+        claude = entries["claude-acp"]
+        assert claude["bundled"] is True
+        assert claude["distribution"]["npx"]["args"] == expected_args
+        assert "binary" not in claude["distribution"]
+        if preview_version != "1.0.0":
+            assert claude["version"] == preview_version
+            preview_package = preview["distribution"]["npx"]["package"]
+            assert claude["distribution"]["npx"]["package"] == preview_package
+        else:
+            assert claude["version"] == "1.0.0"
+            assert claude["distribution"]["npx"]["package"] == "@acp/claude-acp@1.0.0"
+        assert entries["agent-a"]["distribution"] == distribution
         assert json.loads((tmp_path / "claude-acp" / "agent.json").read_text()) == manifest
 
     def test_preview_may_declare_a_distribution_type_the_base_entry_lacks(self, tmp_path):

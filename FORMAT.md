@@ -96,7 +96,7 @@ A stale preview block therefore self-heals on the next hourly run instead of fai
 
 ### Published preview entries
 
-The `preview` key never appears in any published registry. It is stripped from `registry.json`, `registry-for-jetbrains.json` and `registry-for-jetbrains-air.json`, and in `registry-for-jetbrains-preview.json` the previewed agent appears as an **ordinary agent entry** with `version` and `distribution` substituted wholesale by the preview values:
+`registry.json` contains the stable entries. In `registry-for-jetbrains-preview.json`, a newer preview replaces the agent's `version` and entire `distribution`. Both indexes omit the `preview` key.
 
 ```json
 {
@@ -111,7 +111,7 @@ The `preview` key never appears in any published registry. It is stripped from `
 }
 ```
 
-`registry-for-jetbrains-preview.json` is a complete, drop-in replacement for `registry-for-jetbrains.json`: agents without a `preview` block appear at their stable version, so a client points at one URL and never merges two files.
+The preview index includes agents without a `preview` block at their stable version. Clients can read the entire index from one URL.
 
 ### The preview channel is unverified
 

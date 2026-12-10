@@ -738,7 +738,7 @@ def check_license_urls(
     print("All license URLs returned 200")
 
 
-# The managed runtimes that only the JetBrains registries carry. JetBrains IDEs download
+# The managed runtimes for the JetBrains preview registry. JetBrains IDEs download
 # the Node.js archive of `node.version` and verify it against `node.sha256`. Update both
 # together, with the hashes from https://nodejs.org/dist/v<version>/SHASUMS256.txt.
 JETBRAINS_ENVIRONMENTS = {
@@ -832,11 +832,8 @@ def build_registry(
     DEFAULT_EXCLUDE_IDS = {"github-copilot"}
     default_agents = [strip_preview(a) for a in agents if a["id"] not in DEFAULT_EXCLUDE_IDS]
 
-    # Agents excluded from registry-for-jetbrains.json
+    # Agents excluded from the JetBrains preview registry.
     JETBRAINS_EXCLUDE_IDS = {"github-copilot-cli"}
-
-    # Gemini CLI is not supported in JetBrains Air.
-    AIR_EXCLUDE_IDS = {"gemini"}
 
     # Agents flagged as bundled in the JetBrains registry
     JETBRAINS_BUNDLED_IDS = {"claude-acp"}
@@ -858,13 +855,6 @@ def build_registry(
             patched["bundled"] = True
         return patched
 
-    jetbrains_agents = [
-        patch_agent_for_jetbrains(strip_preview(a))
-        for a in agents
-        if a["id"] not in JETBRAINS_EXCLUDE_IDS
-    ]
-    air_agents = [a for a in jetbrains_agents if a["id"] not in AIR_EXCLUDE_IDS]
-
     # Preview registry: a complete, drop-in replacement for the JetBrains registry
     # where every previewed agent resolves to the highest of its two channels.
     jetbrains_preview_agents = []
@@ -879,7 +869,7 @@ def build_registry(
 
     def preview_summary() -> str:
         if not distinct_preview_ids:
-            return "identical to the stable JetBrains registry"
+            return "all agents use stable versions"
         return f"ahead of stable: {', '.join(sorted(distinct_preview_ids))}"
 
     if dry_run:
@@ -889,16 +879,8 @@ def build_registry(
             f" (excluded: {', '.join(sorted(DEFAULT_EXCLUDE_IDS))})"
         )
         print(
-            f"  registry-for-jetbrains.json would contain "
-            f"{len(jetbrains_agents)} agents (excluded: {', '.join(sorted(JETBRAINS_EXCLUDE_IDS))})"
-        )
-        print(
             f"  registry-for-jetbrains-preview.json would contain "
             f"{len(jetbrains_preview_agents)} agents ({preview_summary()})"
-        )
-        print(
-            f"  registry-for-jetbrains-air.json would contain {len(air_agents)} agents"
-            f" (excluded: {', '.join(sorted(AIR_EXCLUDE_IDS))})"
         )
         return
 
@@ -913,31 +895,14 @@ def build_registry(
         json.dump(registry, f, indent=2)
         f.write("\n")
 
-    # The JetBrains outputs carry the managed runtimes. registry.json stays unchanged.
-    def jetbrains_registry_of(jetbrains_registry_agents):
-        return {
-            "version": REGISTRY_VERSION,
-            "agents": jetbrains_registry_agents,
-            "environments": JETBRAINS_ENVIRONMENTS,
-        }
-
-    # Write registry-for-jetbrains.json
-    jetbrains_registry = jetbrains_registry_of(jetbrains_agents)
-    jetbrains_output_path = dist_dir / "registry-for-jetbrains.json"
-    with open(jetbrains_output_path, "w") as f:
-        json.dump(jetbrains_registry, f, indent=2)
-        f.write("\n")
-
-    # Write registry-for-jetbrains-preview.json
-    jetbrains_preview_registry = jetbrains_registry_of(jetbrains_preview_agents)
+    jetbrains_preview_registry = {
+        "version": REGISTRY_VERSION,
+        "agents": jetbrains_preview_agents,
+        "environments": JETBRAINS_ENVIRONMENTS,
+    }
     jetbrains_preview_output_path = dist_dir / "registry-for-jetbrains-preview.json"
     with open(jetbrains_preview_output_path, "w") as f:
         json.dump(jetbrains_preview_registry, f, indent=2)
-        f.write("\n")
-
-    air_registry = jetbrains_registry_of(air_agents)
-    with open(dist_dir / "registry-for-jetbrains-air.json", "w") as f:
-        json.dump(air_registry, f, indent=2)
         f.write("\n")
 
     # Copy icons to dist
@@ -962,16 +927,8 @@ def build_registry(
         f" (excluded: {', '.join(sorted(DEFAULT_EXCLUDE_IDS))})"
     )
     print(
-        f"  registry-for-jetbrains.json: {len(jetbrains_agents)} agents"
-        f" (excluded: {', '.join(sorted(JETBRAINS_EXCLUDE_IDS))})"
-    )
-    print(
         f"  registry-for-jetbrains-preview.json: {len(jetbrains_preview_agents)} agents"
         f" ({preview_summary()})"
-    )
-    print(
-        f"  registry-for-jetbrains-air.json: {len(air_agents)} agents"
-        f" (excluded: {', '.join(sorted(AIR_EXCLUDE_IDS))})"
     )
 
 

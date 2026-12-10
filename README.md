@@ -20,17 +20,15 @@ Fetch the registry index:
 https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json
 ```
 
-JetBrains IDEs use a dedicated index, plus an opt-in preview channel that serves the newest available version (preview build or stable release) for agents that publish one:
+JetBrains publishes the stable registries for [AI Assistant](https://resources.jetbrains.com/agentclientprotocol/registry-ai-assistant.json) and [Air](https://resources.jetbrains.com/agentclientprotocol/registry.json).
+
+This repository publishes the opt-in JetBrains preview index:
 
 ```
-https://cdn.agentclientprotocol.com/registry/v1/latest/registry-for-jetbrains.json
 https://cdn.agentclientprotocol.com/registry/v1/latest/registry-for-jetbrains-preview.json
-https://cdn.agentclientprotocol.com/registry/v1/latest/registry-for-jetbrains-air.json
 ```
 
-`registry-for-jetbrains-air.json` is intended for JetBrains Air and excludes Gemini CLI.
-
-The preview index is a complete, drop-in replacement for the JetBrains index — agents without a preview channel appear at their stable version. Preview distributions are **not** verified; see [FORMAT.md](FORMAT.md#preview-channel).
+The preview index contains the newest available version of each included agent. Preview distributions are **not** verified; see [FORMAT.md](FORMAT.md#preview-channel).
 
 ## Registry Format
 
