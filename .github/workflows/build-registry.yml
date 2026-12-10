@@ -235,7 +235,6 @@ jobs:
             --title "Registry $VERSION" \
             --notes "$RELEASE_NOTES" \
             dist/registry.json \
-            dist/registry-for-jetbrains-preview.json \
             dist/agent.schema.json \
             dist/registry.schema.json \
             dist/*.svg

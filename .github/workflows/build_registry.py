@@ -2,7 +2,6 @@
 """Build aggregated registry.json from individual agent directories."""
 
 import argparse
-import copy
 import ipaddress
 import json
 import os
@@ -23,7 +22,6 @@ from registry_utils import (
     extract_npm_package_version,
     extract_pypi_package_name,
     normalize_version,
-    resolve_preview_entry,
     should_skip_dir,
     strip_preview,
     with_compatibility_entries,
@@ -487,7 +485,7 @@ def validate_preview(agent: dict) -> list[str]:
     here touches the network. Allowed keys, distribution types and per-type
     field shapes are enforced by agent.schema.json; the one check kept here is
     that the package spec pins exactly `preview.version`. There is deliberately
-    no ordering constraint against the stable `version` - see resolve_preview_entry.
+    no ordering constraint against the stable `version`.
     """
     preview = agent.get("preview")
     if preview is None:
@@ -738,24 +736,6 @@ def check_license_urls(
     print("All license URLs returned 200")
 
 
-# The managed runtimes for the JetBrains preview registry. JetBrains IDEs download
-# the Node.js archive of `node.version` and verify it against `node.sha256`. Update both
-# together, with the hashes from https://nodejs.org/dist/v<version>/SHASUMS256.txt.
-JETBRAINS_ENVIRONMENTS = {
-    "node": {
-        "version": "24.22.1",
-        "sha256": {
-            "darwin-aarch64": "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7",
-            "darwin-x86_64": "d132557e7ee2b85af08b0c8c34338e65c6430f2238d01f727728ef42dc83b035",
-            "linux-aarch64": "33c37be234ba8bee041961047b19160f4d7d0f164e8e246f78bdd10feff148b3",
-            "linux-x86_64": "eb6728e77c576a35162c122c45ccadf224d89ff00abc8dae46cc2897c6002d7c",
-            "windows-aarch64": "a0c807319fede24c4a0d8f84564c82a619bd313b16b10c007c383c2609e99171",
-            "windows-x86_64": "d2046d28c2c3dcd211ac5145c0bf30e2047ef9dfb306693c8c6e2eccd8b95fa5",
-        },
-    }
-}
-
-
 def build_registry(
     dry_run: bool = False,
     registry_dir: Path | None = None,
@@ -832,55 +812,11 @@ def build_registry(
     DEFAULT_EXCLUDE_IDS = {"github-copilot"}
     default_agents = [strip_preview(a) for a in agents if a["id"] not in DEFAULT_EXCLUDE_IDS]
 
-    # Agents excluded from the JetBrains preview registry.
-    JETBRAINS_EXCLUDE_IDS = {"github-copilot-cli"}
-
-    # Agents flagged as bundled in the JetBrains registry
-    JETBRAINS_BUNDLED_IDS = {"claude-acp"}
-
-    def patch_agent_for_jetbrains(agent):
-        patched = copy.deepcopy(agent)
-        if patched["id"] == "claude-acp":
-            assert "npx" in patched["distribution"], "claude-acp must have npx distribution"
-            distribution = patched["distribution"]
-            # The Windows claude-agent-acp.exe is not Authenticode-signed, so Windows
-            # Application Control blocks it; JetBrains outputs serve npx only until it is.
-            distribution.pop("binary", None)
-            launches = [distribution["npx"], *distribution.get("binary", {}).values()]
-            for launch in launches:
-                args = launch.setdefault("args", [])
-                if "--hide-claude-auth" not in args:
-                    args.append("--hide-claude-auth")
-        if patched["id"] in JETBRAINS_BUNDLED_IDS:
-            patched["bundled"] = True
-        return patched
-
-    # Preview registry: a complete, drop-in replacement for the JetBrains registry
-    # where every previewed agent resolves to the highest of its two channels.
-    jetbrains_preview_agents = []
-    distinct_preview_ids = []
-    for a in agents:
-        if a["id"] in JETBRAINS_EXCLUDE_IDS:
-            continue
-        preview_entry = resolve_preview_entry(a)
-        if preview_entry["version"] != a["version"]:
-            distinct_preview_ids.append(a["id"])
-        jetbrains_preview_agents.append(patch_agent_for_jetbrains(preview_entry))
-
-    def preview_summary() -> str:
-        if not distinct_preview_ids:
-            return "all agents use stable versions"
-        return f"ahead of stable: {', '.join(sorted(distinct_preview_ids))}"
-
     if dry_run:
         print(f"\nDry run: validated {len(agents)} agents successfully")
         print(
             f"  registry.json would contain {len(default_agents)} agents"
             f" (excluded: {', '.join(sorted(DEFAULT_EXCLUDE_IDS))})"
-        )
-        print(
-            f"  registry-for-jetbrains-preview.json would contain "
-            f"{len(jetbrains_preview_agents)} agents ({preview_summary()})"
         )
         return
 
@@ -893,16 +829,6 @@ def build_registry(
     output_path = dist_dir / "registry.json"
     with open(output_path, "w") as f:
         json.dump(registry, f, indent=2)
-        f.write("\n")
-
-    jetbrains_preview_registry = {
-        "version": REGISTRY_VERSION,
-        "agents": jetbrains_preview_agents,
-        "environments": JETBRAINS_ENVIRONMENTS,
-    }
-    jetbrains_preview_output_path = dist_dir / "registry-for-jetbrains-preview.json"
-    with open(jetbrains_preview_output_path, "w") as f:
-        json.dump(jetbrains_preview_registry, f, indent=2)
         f.write("\n")
 
     # Copy icons to dist
@@ -925,10 +851,6 @@ def build_registry(
     print(
         f"  registry.json: {len(default_agents)} agents"
         f" (excluded: {', '.join(sorted(DEFAULT_EXCLUDE_IDS))})"
-    )
-    print(
-        f"  registry-for-jetbrains-preview.json: {len(jetbrains_preview_agents)} agents"
-        f" ({preview_summary()})"
     )
 
 

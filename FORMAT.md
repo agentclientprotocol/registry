@@ -85,7 +85,7 @@ The root `version` field is always a plain `X.Y.Z` release — a prerelease ther
 
 `preview.version` means *"the newest version we know about"*, not *"a prerelease"*, so it may legitimately hold a plain `X.Y.Z` release. When the stable channel overtakes the preview line (stable ships `1.9.1` while the newest preview is still `1.9.0-preview.1`), that is **not** an error:
 
-| Manifest state                                          | Preview registry serves           |
+| Manifest state                                          | Version to use                    |
 | ------------------------------------------------------- | --------------------------------- |
 | `version: 1.8.0`, `preview.version: 1.9.0-preview.2`    | `1.9.0-preview.2`                 |
 | `version: 1.9.1`, `preview.version: 1.9.0-preview.1`    | `1.9.1` (stable is newer)         |
@@ -94,24 +94,7 @@ The root `version` field is always a plain `X.Y.Z` release — a prerelease ther
 
 A stale preview block therefore self-heals on the next hourly run instead of failing the build.
 
-### Published preview entries
-
-`registry.json` contains the stable entries. In `registry-for-jetbrains-preview.json`, a newer preview replaces the agent's `version` and entire `distribution`. Both indexes omit the `preview` key.
-
-```json
-{
-  "id": "codex-acp",
-  "name": "Codex",
-  "version": "1.9.0-preview.1",
-  "description": "ACP adapter for OpenAI's coding assistant",
-  "repository": "https://github.com/agentclientprotocol/codex-acp",
-  "distribution": {
-    "npx": { "package": "@agentclientprotocol/codex-acp@1.9.0-preview.1" }
-  }
-}
-```
-
-The preview index includes agents without a `preview` block at their stable version. Clients can read the entire index from one URL.
+The published `registry.json` contains stable entries and omits the `preview` block. Consumers can read preview metadata from each agent manifest at the release tag. When a preview version is newer, use its entire `distribution`.
 
 ### The preview channel is unverified
 
