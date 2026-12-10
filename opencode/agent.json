@@ -1,7 +1,7 @@
 {
   "id": "opencode",
   "name": "OpenCode",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "The open source coding agent",
   "repository": "https://github.com/anomalyco/opencode",
   "website": "https://opencode.ai",
@@ -14,68 +14,68 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-darwin-arm64.zip",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-darwin-arm64.zip",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "992307bd3be830513e7b4825865e2b73b26f246231aec5fe13f21f09297744e8"
+        "sha256": "f24bb17c7176a9064827b5098d953583aed4df89b01432ae99abfe3e6068e5ca"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-darwin-x64.zip",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-darwin-x64.zip",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "521fc6ab35719bae8a7e2713f7ad990db857b1798b324dce88e49923890cbaf6"
+        "sha256": "efc0f085c91830c1de26c9022b1e0f4e620695a66f0ff4dc6070afa0236d14a2"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-arm64.tar.gz",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-arm64.tar.gz",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "23ca0076a63c187405eb16a659cb4de319200b16d022915baa84fda5f759836c"
+        "sha256": "6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64.tar.gz",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "2f98ccdfaeb230b02cefc2088cf550bd35bc4e25118d1e4def4da953acd3e128"
+        "sha256": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def"
       },
       "linux-aarch64-musl": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-arm64-musl.tar.gz",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-arm64-musl.tar.gz",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "9c45bca60defc295fa9dc7c3a63870ca2e64b72e49c3d9682e242a1356637603"
+        "sha256": "befa94dd732dbb13cfc10c01bb5c84cba25885ee82b4fa8edf656d6958ff96d7"
       },
       "linux-x86_64-musl": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64-musl.tar.gz",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64-musl.tar.gz",
         "cmd": "./opencode",
         "args": [
           "acp"
         ],
-        "sha256": "0040672eb894b35f2e159c52122f746c97474787358dee30114029b78f4ede4b"
+        "sha256": "f63eb18f629813fa5a79585c054964bbb85d28423a70ca2602d1949b43c16ed2"
       },
       "windows-aarch64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-windows-arm64.zip",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-arm64.zip",
         "cmd": "./opencode.exe",
         "args": [
           "acp"
         ],
-        "sha256": "7345871b2d571c550822a097446b2e54d549e95156d77a9366a015e1384e194a"
+        "sha256": "a541edc0d6fd12d8ce5c3c768edbbeb92810dc0bb7b56e44b7909a2f3b8f759c"
       },
       "windows-x86_64": {
-        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-windows-x64.zip",
+        "archive": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-x64.zip",
         "cmd": "./opencode.exe",
         "args": [
           "acp"
         ],
-        "sha256": "fd11c8b03af5d443ffea1173b4e991e91aedafcc34005d2580cc51fbe1a35ed6"
+        "sha256": "0072544b2a8bc9c8abbd866c7989bf41e70e8ff003b077acec8edbe63e7fe430"
       }
     }
   }
