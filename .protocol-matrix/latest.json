@@ -1,44 +1,44 @@
 {
-  "date": "2026-09-05",
-  "generatedAt": "2026-09-05T09:07:01+00:00",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T18:59:59+00:00",
   "tableMode": "capabilities",
   "changedOnly": false,
   "summary": {
-    "agentsProbed": 32,
-    "agentsProbedThisRun": 32,
+    "agentsProbed": 43,
+    "agentsProbedThisRun": 43,
     "agentsReused": 0,
-    "initializeSuccess": 31,
-    "sessionNewAuthRequired": 19,
+    "initializeSuccess": 40,
+    "sessionNewAuthRequired": 26,
     "features": {
       "session/list": {
-        "supported": 20,
-        "authRequired": 3,
-        "methodNotFound": 8,
-        "other": 1
-      },
-      "session/fork": {
-        "supported": 9,
-        "authRequired": 1,
-        "methodNotFound": 18,
-        "other": 4
-      },
-      "session/resume": {
-        "supported": 10,
-        "authRequired": 4,
-        "methodNotFound": 15,
+        "supported": 29,
+        "authRequired": 6,
+        "methodNotFound": 5,
         "other": 3
       },
+      "session/fork": {
+        "supported": 13,
+        "authRequired": 7,
+        "methodNotFound": 16,
+        "other": 7
+      },
+      "session/resume": {
+        "supported": 16,
+        "authRequired": 12,
+        "methodNotFound": 10,
+        "other": 5
+      },
       "session/stop": {
-        "supported": 1,
-        "authRequired": 0,
-        "methodNotFound": 29,
-        "other": 2
+        "supported": 0,
+        "authRequired": 1,
+        "methodNotFound": 37,
+        "other": 5
       },
       "session/set_model": {
-        "supported": 16,
-        "authRequired": 2,
-        "methodNotFound": 9,
-        "other": 5
+        "supported": 18,
+        "authRequired": 4,
+        "methodNotFound": 15,
+        "other": 6
       }
     }
   },
@@ -46,7 +46,7 @@
     {
       "id": "amp-acp",
       "name": "Amp",
-      "registryVersion": "0.9.0",
+      "registryVersion": "0.13.0",
       "repository": "https://github.com/tao12345666333/amp-acp",
       "website": null,
       "distribution": "binary",
@@ -56,16 +56,16 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.9.0",
+      "agentInfoVersion": "0.13.0",
       "authMethods": [
         "terminal"
       ],
       "setModelSignal": false,
       "capabilities": {
-        "loadSession": false,
-        "sessionList": false,
+        "loadSession": true,
+        "sessionList": true,
         "sessionFork": false,
-        "sessionResume": false,
+        "sessionResume": true,
         "sessionStop": false,
         "setModel": false
       },
@@ -76,9 +76,9 @@
       },
       "methodProbes": {
         "session/list": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/list"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/fork": {
           "status": "method_not_found",
@@ -86,9 +86,9 @@
           "message": "\"Method not found\": session/fork"
         },
         "session/resume": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/resume"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/stop": {
           "status": "method_not_found",
@@ -101,18 +101,18 @@
           "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "[acp] amp-acp v0.9.0 initialized",
+      "stderrTail": "[acp] amp-acp v0.13.0 initialized",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/amp-acp/extracted/amp-acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/amp-acp/workspace",
-      "durationSeconds": 1.036,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "durationSeconds": 1.0,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "antigravity-acp",
       "name": "Google Antigravity",
-      "registryVersion": "1.1.1",
+      "registryVersion": "1.5.2",
       "repository": null,
       "website": "https://antigravity.google/docs/ide/extensions",
       "distribution": "binary",
@@ -122,7 +122,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "agy_acp_server_1.1.1",
+      "agentInfoVersion": "1.5.2",
       "authMethods": [
         "agent"
       ],
@@ -167,18 +167,18 @@
           "message": "Authentication required"
         }
       },
-      "stderrTail": "gle3.net.rpc.python._rpc_stats, google3.net.rpc.python.deadline_propagation, google3.net.rpc.python.rpc, google3.net.rpc.python.rpc_errorspace, google3.net.rpc.python.rpc_internals_status, google3.thread.python.executor, google3.net.base.python.traffic_class, google3.net.rpc.python.load_balancing_channel, google3.net.rpc.python.rawmessage_with_type, google3.net.rpc.python.rpc_security_checker, google3.net.rpc.python.rpc_service, google3.net.rpc.python.rpc_status, google3.net.rpc2.python.legacy_stream_passkey, google3.net.rpc2.python.rpc2, google3.net.rpc.python.stream_inl, google3.net.eventmanager._net_eventmanager_pywrapeventmanager, google3.net.http.python._net_http_python_pywraphttpserverrequest, google3.iobuffer._iobuffer_pywrapiobuffer, google3.webutil.http.python._webutil_http_python_pywraphttputils, google3.webutil.url._webutil_url_pywrapurl, google3.net.http2.python._traceback, google3.webutil.io.python.htmloutput, google3.net.http2.server.lib.public.python._net_http2_server_lib_public_python_pywraphttpserver2, google3.util.task.python._util_task_python_pywrap__task (total: 43) E0905 09:07:15.134930 2434 process_state.cc:794] RAW: Raising signal 15 with default behavior",
+      "stderrTail": "thenticator, google3.security.credentials.public.python.end_user_creds, google3.net.rpc.python._rpc_stats, google3.net.rpc.python.deadline_propagation, google3.net.rpc.python.rpc, google3.net.rpc.python.rpc_errorspace, google3.net.rpc.python.rpc_internals_status, google3.thread.python.executor, google3.net.base.python.traffic_class, google3.net.rpc.python.load_balancing_channel, google3.net.rpc.python.rawmessage_with_type, google3.net.rpc.python.rpc_security_checker, google3.net.rpc.python.rpc_service, google3.net.rpc.python.rpc_status, google3.net.rpc2.python.legacy_stream_passkey, google3.net.rpc2.python.rpc2, google3.net.rpc.python.stream_inl, google3.net.eventmanager._net_eventmanager_pywrapeventmanager, google3.net.http.python._net_http_python_pywraphttpserverrequest, google3.iobuffer._iobuffer_pywrapiobuffer, google3.webutil.http.python._webutil_http_python_pywraphttputils, google3.webutil.url._webutil_url_pywrapurl, google3.net.http2.server.lib.public.python._net_http2_server_lib_public_python_pywraphttpserver2, google3.util.task.python._util_task_python_pywrap__task (total: 40) E1209 19:00:06.428875 2375 process_state.cc:796] RAW: Raising signal 15 with default behavior",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/antigravity-acp/extracted/agy_acp_server.par --uid=",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/antigravity-acp/workspace",
-      "durationSeconds": 12.635,
+      "durationSeconds": 6.068,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "auggie",
       "name": "Auggie CLI",
-      "registryVersion": "0.36.0",
+      "registryVersion": "0.37.0",
       "repository": "https://github.com/augmentcode/auggie",
       "website": "https://www.augmentcode.com/",
       "distribution": "npx",
@@ -188,7 +188,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.36.0 (commit 7c61e5bb)",
+      "agentInfoVersion": "0.37.0 (commit 903418fc)",
       "authMethods": [
         "terminal"
       ],
@@ -236,17 +236,83 @@
       "stderrTail": "essage: 'Authentication required', data: undefined } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/auggie/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/auggie/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Invalid params', data: { details: 'Session not found: sess_matrix_probe' } }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/auggie --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/auggie/workspace",
-      "durationSeconds": 2.619,
+      "durationSeconds": 2.467,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "autohand",
       "name": "Autohand Code",
-      "registryVersion": "0.2.1",
-      "repository": "https://github.com/autohandai/autohand-acp",
-      "website": "https://www.autohand.ai/cli/",
+      "registryVersion": "0.9.14",
+      "repository": "https://github.com/autohandai/code-cli",
+      "website": "https://github.com/autohandai/code-cli/blob/main/docs/guides/ACP.md",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "0.9.14",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": true,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": true
+      },
+      "sessionNew": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "no_response",
+          "code": null,
+          "message": "timeout after 5.0s"
+        },
+        "session/resume": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params"
+        }
+      },
+      "stderrTail": "[ACP] Starting native ACP mode... [ACP] Native ACP mode ready. Waiting for client... [ACP] Resumed session 5d9a305d-7c17-453f-b350-a3b35056e038-1796842811600",
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/autohand/extracted/autohand --acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/autohand/workspace",
+      "durationSeconds": 8.638,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "bob",
+      "name": "Bob",
+      "registryVersion": "2.1.0",
+      "repository": null,
+      "website": "https://bob.ibm.com",
       "distribution": "npx",
       "initialize": {
         "status": "success",
@@ -254,15 +320,15 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.2.1",
+      "agentInfoVersion": "2.1.0",
       "authMethods": [
-        "terminal"
+        "agent"
       ],
       "setModelSignal": false,
       "capabilities": {
         "loadSession": true,
         "sessionList": true,
-        "sessionFork": true,
+        "sessionFork": false,
         "sessionResume": true,
         "sessionStop": false,
         "setModel": false
@@ -279,80 +345,14 @@
           "message": null
         },
         "session/fork": {
-          "status": "invalid_params",
-          "code": -32602,
-          "message": "Invalid params"
-        },
-        "session/resume": {
-          "status": "invalid_params",
-          "code": -32602,
-          "message": "Invalid params"
-        },
-        "session/stop": {
           "status": "method_not_found",
           "code": -32601,
-          "message": "\"Method not found\": session/stop"
-        },
-        "session/set_model": {
-          "status": "invalid_params",
-          "code": -32602,
-          "message": "Invalid params"
-        }
-      },
-      "stderrTail": "handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/autohand/workspace', mcpServers: [] } } { code: -32602, message: 'Invalid params', data: { message: 'Unknown session id.', sessionId: 'sess_matrix_probe' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/autohand/workspace', mcpServers: [] } } { code: -32602, message: 'Invalid params', data: { message: 'Session not found.', sessionId: 'sess_matrix_probe' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Invalid params', data: { message: 'Unknown session id.', sessionId: 'sess_matrix_probe' } }",
-      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/autohand --yes",
-      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/autohand/workspace",
-      "durationSeconds": 1.77,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
-      "reusedFromPrevious": false
-    },
-    {
-      "id": "claude-acp",
-      "name": "Claude Agent",
-      "registryVersion": "0.74.0",
-      "repository": "https://github.com/agentclientprotocol/claude-agent-acp",
-      "website": null,
-      "distribution": "npx",
-      "initialize": {
-        "status": "success",
-        "code": null,
-        "message": null
-      },
-      "protocolVersion": 1,
-      "agentInfoVersion": "0.74.0",
-      "authMethods": [
-        "terminal"
-      ],
-      "setModelSignal": false,
-      "capabilities": {
-        "loadSession": true,
-        "sessionList": true,
-        "sessionFork": true,
-        "sessionResume": true,
-        "sessionStop": false,
-        "setModel": false
-      },
-      "sessionNew": {
-        "status": "success",
-        "code": null,
-        "message": null
-      },
-      "methodProbes": {
-        "session/list": {
-          "status": "success",
-          "code": null,
-          "message": null
-        },
-        "session/fork": {
-          "status": "error",
-          "code": -32603,
-          "message": "Internal error"
+          "message": "\"Method not found\": session/fork"
         },
         "session/resume": {
-          "status": "success",
-          "code": null,
-          "message": null
+          "status": "resource_not_found",
+          "code": -32002,
+          "message": "Resource not found: sess_matrix_probe"
         },
         "session/stop": {
           "status": "method_not_found",
@@ -365,18 +365,82 @@
           "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "[session/query] sessionId=47cfdd89-4d92-4f67-9e25-802a3e22bd80 resume=none apiType=native baseUrl=native Session 47cfdd89-4d92-4f67-9e25-802a3e22bd80: cancellation failed during teardown Error: Claude Code process exited with code 143 at qC.getProcessExitError (file:///home/runner/work/_temp/npm-cache/_npx/4055adb4950fd71b/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs:100:11331) at ChildProcess.n (file:///home/runner/work/_temp/npm-cache/_npx/4055adb4950fd71b/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs:100:15571) at ChildProcess.wrapper (node:events:639:12) at ChildProcess.emit (node:events:526:24) at m (file:///home/runner/work/_temp/npm-cache/_npx/4055adb4950fd71b/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs:100:4918) at Socket.<anonymous> (file:///home/runner/work/_temp/npm-cache/_npx/4055adb4950fd71b/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs:100:5073) at Socket.wrapper (node:events:639:12) at Socket.emit (node:events:526:24) at Pipe.<anonymous> (node:net:362:12) { telemetryMessage: 'Claude Code process exited with code 143', errorClass: 'process_exited_nonzero', exitCode: 143 }",
+      "stderrTail": null,
+      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/bob --yes",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/bob/workspace",
+      "durationSeconds": 5.0,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "claude-acp",
+      "name": "Claude Agent",
+      "registryVersion": "0.116.0",
+      "repository": "https://github.com/agentclientprotocol/claude-agent-acp",
+      "website": null,
+      "distribution": "npx",
+      "initialize": {
+        "status": "process_error",
+        "code": null,
+        "message": "process exited with code 1 before responding to initialize"
+      },
+      "protocolVersion": null,
+      "agentInfoVersion": null,
+      "authMethods": [],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": false,
+        "sessionList": false,
+        "sessionFork": false,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "not_probed",
+        "code": null,
+        "message": null
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/resume": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/set_model": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        }
+      },
+      "stderrTail": "npm error code E404 npm error 404 Not Found - GET https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-1.19.0.tgz - Not found npm error 404 npm error 404 The requested resource '@anthropic-ai/sdk@https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-1.19.0.tgz' could not be found or you do not have permission to access it. npm error 404 npm error 404 Note that you can also install from a npm error 404 tarball, folder, http url, or git url. npm error A complete log of this run can be found in: /home/runner/work/_temp/npm-cache/_logs/2026-12-09T19_00_22_623Z-debug-0.log",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/claude-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/claude-acp/workspace",
-      "durationSeconds": 7.069,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "durationSeconds": 6.299,
+      "processExitCode": 1,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "cline",
       "name": "Cline",
-      "registryVersion": "3.0.61",
+      "registryVersion": "3.0.76",
       "repository": "https://github.com/cline/cline",
       "website": "https://cline.bot/cli",
       "distribution": "npx",
@@ -386,7 +450,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "3.0.61",
+      "agentInfoVersion": "3.0.76",
       "authMethods": [
         "agent"
       ],
@@ -434,15 +498,15 @@
       "stderrTail": "handling request { jsonrpc: \"2.0\", id: 4, method: \"session/fork\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace\", mcpServers: [], }, } { code: -32601, message: \"\\\"Method not found\\\": session/fork\", data: { method: \"session/fork\", }, } Error handling request { jsonrpc: \"2.0\", id: 5, method: \"session/resume\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace\", mcpServers: [], }, } { code: -32601, message: \"\\\"Method not found\\\": session/resume\", data: { method: \"session/resume\", }, } Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"sess_matrix_probe\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"sess_matrix_probe\", modelId: \"matrix-model\", }, } { code: -32603, message: \"Internal error\", data: { details: \"unknown session: sess_matrix_probe\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/cline --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace",
-      "durationSeconds": 20.389,
+      "durationSeconds": 14.438,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "codebuddy-code",
       "name": "Codebuddy Code",
-      "registryVersion": "2.145.0",
+      "registryVersion": "2.190.0",
       "repository": null,
       "website": "https://www.codebuddy.cn/cli/",
       "distribution": "npx",
@@ -500,15 +564,15 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/codebuddy-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/codebuddy-code/workspace",
-      "durationSeconds": 5.527,
+      "durationSeconds": 6.56,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "codex-acp",
       "name": "Codex",
-      "registryVersion": "1.10.0",
+      "registryVersion": "2.13.0",
       "repository": "https://github.com/agentclientprotocol/codex-acp",
       "website": null,
       "distribution": "npx",
@@ -518,7 +582,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.10.0",
+      "agentInfoVersion": "2.13.0",
       "authMethods": [
         "agent"
       ],
@@ -558,17 +622,17 @@
           "message": "\"Method not found\": session/stop"
         },
         "session/set_model": {
-          "status": "error",
-          "code": -32603,
-          "message": "Internal error"
+          "status": "resource_not_found",
+          "code": -32002,
+          "message": "Session sess_matrix_probe not found"
         }
       },
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/codex-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/codex-acp/workspace",
-      "durationSeconds": 5.457,
+      "durationSeconds": 5.113,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -632,7 +696,7 @@
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/cortex-code/workspace",
       "durationSeconds": null,
       "processExitCode": null,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -696,15 +760,81 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/corust-agent/extracted/corust-agent-acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/corust-agent/workspace",
-      "durationSeconds": 0.532,
+      "durationSeconds": 1.006,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "crow-cli",
+      "name": "crow-cli",
+      "registryVersion": "0.1.52",
+      "repository": "https://github.com/crow-cli/crow-cli",
+      "website": "https://crow-ai.dev",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "0.1.52",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "error",
+        "code": -32603,
+        "message": "Internal error"
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params"
+        },
+        "session/resume": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        }
+      },
+      "stderrTail": "sses.py\", line 190, in open_process File \"anyio/_backends/_asyncio.py\", line 2601, in open_process File \"asyncio/subprocess.py\", line 224, in create_subprocess_exec File \"asyncio/base_events.py\", line 1813, in subprocess_exec File \"asyncio/unix_events.py\", line 214, in _make_subprocess_transport File \"asyncio/base_subprocess.py\", line 39, in __init__ File \"asyncio/unix_events.py\", line 869, in _start File \"subprocess.py\", line 1040, in __init__ File \"subprocess.py\", line 1992, in _execute_child FileNotFoundError: [Errno 2] No such file or directory: 'crow-cli' The above exception was the direct cause of the following exception: Traceback (most recent call last): File \"acp/connection.py\", line 275, in _execute_request File \"acp/router.py\", line 239, in __call__ File \"acp/router.py\", line 73, in handle File \"acp/router.py\", line 162, in wrapper File \"crow_cli/agent/main.py\", line 514, in new_session File \"contextlib.py\", line 668, in enter_async_context File \"fastmcp/client/client.py\", line 535, in __aenter__ File \"fastmcp/client/client.py\", line 622, in _connect RuntimeError: Client failed to connect: [Errno 2] No such file or directory: 'crow-cli'",
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/crow-cli/extracted/crow-cli acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/crow-cli/workspace",
+      "durationSeconds": 4.949,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "cursor",
       "name": "Cursor",
-      "registryVersion": "2026.09.02",
+      "registryVersion": "2026.12.04",
       "repository": null,
       "website": "https://cursor.com/docs/cli/acp",
       "distribution": "binary",
@@ -762,15 +892,15 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/cursor/extracted/dist-package/cursor-agent acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/cursor/workspace",
-      "durationSeconds": 4.168,
+      "durationSeconds": 3.411,
       "processExitCode": 143,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "devin",
       "name": "Devin",
-      "registryVersion": "3000.6.14",
+      "registryVersion": "3000.16.16",
       "repository": "https://github.com/CognitionAI/devin-cli",
       "website": "https://docs.devin.ai/cli",
       "distribution": "binary",
@@ -780,7 +910,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.0.0-dev",
+      "agentInfoVersion": "3000.16.16",
       "authMethods": [
         "agent",
         "terminal"
@@ -806,14 +936,14 @@
           "message": null
         },
         "session/fork": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "Method not found"
+          "status": "no_response",
+          "code": null,
+          "message": "timeout after 5.0s"
         },
         "session/resume": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "Method not found"
+          "status": "no_response",
+          "code": null,
+          "message": "timeout after 5.0s"
         },
         "session/stop": {
           "status": "no_response",
@@ -826,20 +956,20 @@
           "message": "timeout after 5.0s"
         }
       },
-      "stderrTail": "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\", \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
+      "stderrTail": "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"agent_client_protocol_schema::v1::agent::NewSessionRequest\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/devin/extracted/bin/devin acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/devin/workspace",
-      "durationSeconds": 14.43,
+      "durationSeconds": 25.091,
       "processExitCode": -9,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "dimcode",
       "name": "DimCode",
-      "registryVersion": "0.3.28",
+      "registryVersion": "0.5.38",
       "repository": null,
-      "website": "https://dimcode.dev/docs/acp.html",
+      "website": "https://dimagent.cn/",
       "distribution": "npx",
       "initialize": {
         "status": "success",
@@ -847,7 +977,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.3.28",
+      "agentInfoVersion": "0.5.38",
       "authMethods": [
         "terminal"
       ],
@@ -855,7 +985,7 @@
       "capabilities": {
         "loadSession": true,
         "sessionList": true,
-        "sessionFork": false,
+        "sessionFork": true,
         "sessionResume": true,
         "sessionStop": false,
         "setModel": false
@@ -872,9 +1002,9 @@
           "message": null
         },
         "session/fork": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/fork"
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Provider credentials are required"
         },
         "session/resume": {
           "status": "auth_required",
@@ -892,18 +1022,18 @@
           "message": "ACP session not found: sess_matrix_probe"
         }
       },
-      "stderrTail": "equest { jsonrpc: \"2.0\", id: 4, method: \"session/fork\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32601, message: \"\\\"Method not found\\\": session/fork\", data: { method: \"session/fork\", }, } Error handling request { jsonrpc: \"2.0\", id: 5, method: \"session/resume\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32000, message: \"Authentication required: Provider credentials are required\", data: undefined, } Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"sess_matrix_probe\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"sess_matrix_probe\", modelId: \"matrix-model\", }, } { code: -32002, message: \"ACP session not found: sess_matrix_probe\", data: { sessionId: \"sess_matrix_probe\", }, }",
+      "stderrTail": "equest { jsonrpc: \"2.0\", id: 4, method: \"session/fork\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32000, message: \"Authentication required: Provider credentials are required\", data: undefined, } Error handling request { jsonrpc: \"2.0\", id: 5, method: \"session/resume\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32000, message: \"Authentication required: Provider credentials are required\", data: undefined, } Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"sess_matrix_probe\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"sess_matrix_probe\", modelId: \"matrix-model\", }, } { code: -32002, message: \"ACP session not found: sess_matrix_probe\", data: { sessionId: \"sess_matrix_probe\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/dimcode --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace",
-      "durationSeconds": 3.441,
+      "durationSeconds": 2.838,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "dirac",
       "name": "Dirac",
-      "registryVersion": "0.5.9",
+      "registryVersion": "0.6.4",
       "repository": "https://github.com/dirac-run/dirac",
       "website": "https://dirac.run",
       "distribution": "npx",
@@ -913,7 +1043,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.5.9",
+      "agentInfoVersion": "0.6.4",
       "authMethods": [
         "agent",
         "env_var",
@@ -922,8 +1052,8 @@
       "setModelSignal": false,
       "capabilities": {
         "loadSession": true,
-        "sessionList": false,
-        "sessionFork": false,
+        "sessionList": true,
+        "sessionFork": true,
         "sessionResume": true,
         "sessionStop": false,
         "setModel": false
@@ -935,19 +1065,19 @@
       },
       "methodProbes": {
         "session/list": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/list"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/fork": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/fork"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/resume": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/resume"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/stop": {
           "status": "method_not_found",
@@ -960,18 +1090,18 @@
           "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead",
+      "stderrTail": "npm warn EBADENGINE Unsupported engine { npm warn EBADENGINE package: 'dirac-cli@0.6.4', npm warn EBADENGINE required: { node: '>=22.13.0 <25.0.0' }, npm warn EBADENGINE current: { node: 'v26.15.0', npm: '11.21.3' } npm warn EBADENGINE } npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/dirac --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/dirac/workspace",
-      "durationSeconds": 11.629,
+      "durationSeconds": 8.295,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "factory-droid",
       "name": "Factory Droid",
-      "registryVersion": "0.213.0",
+      "registryVersion": "1.30.0",
       "repository": null,
       "website": "https://factory.ai/product/cli",
       "distribution": "npx",
@@ -981,7 +1111,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.213.0",
+      "agentInfoVersion": "1.30.0",
       "authMethods": [
         "agent"
       ],
@@ -989,7 +1119,7 @@
       "capabilities": {
         "loadSession": true,
         "sessionList": true,
-        "sessionFork": false,
+        "sessionFork": true,
         "sessionResume": true,
         "sessionStop": false,
         "setModel": false
@@ -997,7 +1127,7 @@
       "sessionNew": {
         "status": "auth_required",
         "code": -32000,
-        "message": "Authentication required: Your code: BXRD-TNNM Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
+        "message": "Authentication required: Your code: TBVL-RRMM Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
       },
       "methodProbes": {
         "session/list": {
@@ -1006,14 +1136,14 @@
           "message": null
         },
         "session/fork": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/fork"
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Your code: TBVL-RRMM Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
         },
         "session/resume": {
           "status": "auth_required",
           "code": -32000,
-          "message": "Authentication required: Your code: BXRD-TNNM Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
+          "message": "Authentication required: Your code: TBVL-RRMM Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
         },
         "session/stop": {
           "status": "method_not_found",
@@ -1029,15 +1159,15 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/factory-droid --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/factory-droid/workspace",
-      "durationSeconds": 7.165,
+      "durationSeconds": 7.065,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "gemini",
       "name": "Gemini CLI",
-      "registryVersion": "0.58.0",
+      "registryVersion": "0.73.0",
       "repository": "https://github.com/google-gemini/gemini-cli",
       "website": "https://geminicli.com",
       "distribution": "npx",
@@ -1047,7 +1177,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.58.0",
+      "agentInfoVersion": "0.73.0",
       "authMethods": [
         "agent"
       ],
@@ -1095,17 +1225,17 @@
       "stderrTail": "'\"Method not found\": session/list', data: { method: 'session/list' } } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Session not found: sess_matrix_probe', data: undefined }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/gemini --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace",
-      "durationSeconds": 10.29,
+      "durationSeconds": 7.789,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "github-copilot",
       "name": "GitHub Copilot",
-      "registryVersion": "1.541.0",
+      "registryVersion": "1.579.0",
       "repository": "https://github.com/github/copilot-language-server-release",
-      "website": "https://github.com/features/copilot/cli/",
+      "website": "https://github.com/github/copilot-language-server-release",
       "distribution": "npx",
       "initialize": {
         "status": "success",
@@ -1113,75 +1243,9 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.541.0",
+      "agentInfoVersion": "1.579.0",
       "authMethods": [
         "agent"
-      ],
-      "setModelSignal": false,
-      "capabilities": {
-        "loadSession": true,
-        "sessionList": true,
-        "sessionFork": false,
-        "sessionResume": false,
-        "sessionStop": false,
-        "setModel": false
-      },
-      "sessionNew": {
-        "status": "auth_required",
-        "code": -32000,
-        "message": "Authentication required"
-      },
-      "methodProbes": {
-        "session/list": {
-          "status": "auth_required",
-          "code": -32000,
-          "message": "Authentication required"
-        },
-        "session/fork": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/fork"
-        },
-        "session/resume": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/resume"
-        },
-        "session/stop": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/stop"
-        },
-        "session/set_model": {
-          "status": "resource_not_found",
-          "code": -32002,
-          "message": "Resource not found: Session sess_matrix_probe not found"
-        }
-      },
-      "stderrTail": "Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/github-copilot/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/github-copilot/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32002, message: 'Resource not found: Session sess_matrix_probe not found', data: { uri: 'Session sess_matrix_probe not found' } }",
-      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/github-copilot --yes",
-      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/github-copilot/workspace",
-      "durationSeconds": 15.17,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
-      "reusedFromPrevious": false
-    },
-    {
-      "id": "github-copilot-cli",
-      "name": "GitHub Copilot",
-      "registryVersion": "1.0.83",
-      "repository": "https://github.com/github/copilot-cli",
-      "website": "https://github.com/features/copilot/cli/",
-      "distribution": "npx",
-      "initialize": {
-        "status": "success",
-        "code": null,
-        "message": null
-      },
-      "protocolVersion": 1,
-      "agentInfoVersion": "1.0.83",
-      "authMethods": [
-        "terminal"
       ],
       "setModelSignal": false,
       "capabilities": {
@@ -1224,18 +1288,148 @@
           "message": "Resource not found: Session sess_matrix_probe not found"
         }
       },
+      "stderrTail": "[ACP] Token priming failed - set GH_COPILOT_TOKEN or GITHUB_COPILOT_TOKEN environment variable",
+      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/github-copilot --yes",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/github-copilot/workspace",
+      "durationSeconds": 7.765,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "github-copilot-cli",
+      "name": "GitHub Copilot",
+      "registryVersion": "1.0.123",
+      "repository": "https://github.com/github/copilot-cli",
+      "website": "https://github.com/features/copilot/cli/",
+      "distribution": "npx",
+      "initialize": {
+        "status": "no_response",
+        "code": null,
+        "message": "timeout after 120.0s"
+      },
+      "protocolVersion": null,
+      "agentInfoVersion": null,
+      "authMethods": [],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": false,
+        "sessionList": false,
+        "sessionFork": false,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "not_probed",
+        "code": null,
+        "message": null
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/resume": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        },
+        "session/set_model": {
+          "status": "not_probed",
+          "code": null,
+          "message": null
+        }
+      },
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/github-copilot-cli --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/github-copilot-cli/workspace",
-      "durationSeconds": 5.672,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "durationSeconds": 122.449,
+      "processExitCode": -9,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "gitlab-duo",
+      "name": "GitLab Duo",
+      "registryVersion": "10.8.0",
+      "repository": "https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp",
+      "website": "https://docs.gitlab.com/user/gitlab_duo_cli/use/#use-the-gitlab-duo-cli-in-an-acp-client",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "10.8.0",
+      "authMethods": [
+        "agent"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": false,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication required: Run `glab auth login` in a terminal, or set the GITLAB_TOKEN environment variable, then retry."
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Run `glab auth login` in a terminal, or set the GITLAB_TOKEN environment variable, then retry."
+        },
+        "session/fork": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/fork"
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Run `glab auth login` in a terminal, or set the GITLAB_TOKEN environment variable, then retry."
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/set_model"
+        }
+      },
+      "stderrTail": "info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2026-12-09T19:04:10:806 [info]: [CredentialProvider] glab is not installed or not found in PATH 2026-12-09T19:04:10:806 [warning]: [CredentialProvider] No credential available from glab 2026-12-09T19:04:10:806 [debug]: [CredentialProvider] Fetching fresh glab credential 2026-12-09T19:04:10:807 [info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2026-12-09T19:04:10:807 [info]: [CredentialProvider] glab is not installed or not found in PATH 2026-12-09T19:04:10:807 [warning]: [CredentialProvider] No credential available from glab 2026-12-09T19:04:10:808 [info]: [CliExitHandler] Received SIGTERM, shutting down gracefully... 2026-12-09T19:04:10:809 [debug]: [HookLifecycle] Skipping SessionEnd hooks: no active session 2026-12-09T19:04:10:811 [debug]: [WorkflowTokenService] Disposed token service, cleared all tokens and timeouts 2026-12-09T19:04:10:811 [info]: [ExecutorManager] Disposing ExecutorManager (0 active executors) 2026-12-09T19:04:10:812 [info]: [MCP Manager] Disposing service 2026-12-09T19:04:10:812 [info]: [CliExitHandler] Shutdown complete, good bye :)",
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/gitlab-duo/extracted/duo-linux-x64 acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/gitlab-duo/workspace",
+      "durationSeconds": 2.266,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "glm-acp-agent",
       "name": "GLM Agent",
-      "registryVersion": "1.8.0",
+      "registryVersion": "1.19.0",
       "repository": "https://github.com/stefandevo/glm-acp-agent",
       "website": null,
       "distribution": "npx",
@@ -1245,7 +1439,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.0.0",
+      "agentInfoVersion": "1.19.0",
       "authMethods": [
         "agent",
         "env_var"
@@ -1276,9 +1470,9 @@
           "message": null
         },
         "session/resume": {
-          "status": "error",
-          "code": -32603,
-          "message": "Internal error"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/stop": {
           "status": "method_not_found",
@@ -1291,18 +1485,18 @@
           "message": null
         }
       },
-      "stderrTail": "Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: '665cd58b-dfc7-46ff-97f1-18cb2b9a6b52', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/glm-acp-agent/workspace', mcpServers: [] } } { code: -32603, message: 'Internal error', data: { details: 'Session not found: 665cd58b-dfc7-46ff-97f1-18cb2b9a6b52' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: '665cd58b-dfc7-46ff-97f1-18cb2b9a6b52' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } [glm-acp-agent] warning: model \"matrix-model\" is not in the advertised list; using as-is.",
+      "stderrTail": "Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: '42dd2be8-2323-4dd9-803e-0d2f1a3f0b16' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } [glm-acp-agent] warning: model \"matrix-model\" is not in the advertised list; using as-is.",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/glm-acp-agent --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/glm-acp-agent/workspace",
-      "durationSeconds": 2.306,
+      "durationSeconds": 1.349,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "goose",
       "name": "goose",
-      "registryVersion": "1.49.0",
+      "registryVersion": "1.62.0",
       "repository": "https://github.com/block/goose",
       "website": "https://block.github.io/goose/",
       "distribution": "binary",
@@ -1312,7 +1506,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.49.0",
+      "agentInfoVersion": "1.62.0",
       "authMethods": [
         "agent"
       ],
@@ -1360,15 +1554,15 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/goose/extracted/goose acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/goose/workspace",
-      "durationSeconds": 10.727,
+      "durationSeconds": 5.245,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "registryVersion": "1.0.21",
+      "registryVersion": "1.0.108",
       "repository": null,
       "website": "https://x.ai/cli",
       "distribution": "npx",
@@ -1426,15 +1620,15 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/grok-build --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/grok-build/workspace",
-      "durationSeconds": 4.777,
+      "durationSeconds": 3.121,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "harn",
       "name": "Harn",
-      "registryVersion": "0.10.129",
+      "registryVersion": "0.10.204",
       "repository": "https://github.com/burin-labs/harn",
       "website": "https://harnlang.com",
       "distribution": "binary",
@@ -1444,7 +1638,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.10.129",
+      "agentInfoVersion": "0.10.204",
       "authMethods": [
         "agent"
       ],
@@ -1458,9 +1652,9 @@
         "setModel": false
       },
       "sessionNew": {
-        "status": "success",
-        "code": null,
-        "message": null
+        "status": "invalid_params",
+        "code": -32602,
+        "message": "[environment_policy.missing] runnable session admission requires `environmentPolicy`: state `kind` as one of inherited, isolated, granted. Omission is refused rather than defaulted, so that what a session's children c..."
       },
       "methodProbes": {
         "session/list": {
@@ -1469,19 +1663,19 @@
           "message": null
         },
         "session/fork": {
-          "status": "success",
-          "code": null,
-          "message": null
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Unknown session: sess_matrix_probe"
         },
         "session/resume": {
-          "status": "success",
-          "code": null,
-          "message": null
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "unknown session: sess_matrix_probe"
         },
         "session/stop": {
-          "status": "success",
-          "code": null,
-          "message": null
+          "status": "error",
+          "code": -32004,
+          "message": "Session not found: sess_matrix_probe"
         },
         "session/set_model": {
           "status": "method_not_found",
@@ -1492,15 +1686,15 @@
       "stderrTail": "[harn] ACP workflow server ready on stdio warning: ACP method session/stop is deprecated; use session/close instead",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/harn/extracted/harn serve acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/harn/workspace",
-      "durationSeconds": 1.818,
+      "durationSeconds": 2.259,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "junie",
       "name": "Junie",
-      "registryVersion": "3123.7.0",
+      "registryVersion": "4231.4.0",
       "repository": "https://github.com/JetBrains/junie-acp-release",
       "website": "https://junie.jetbrains.com",
       "distribution": "binary",
@@ -1510,9 +1704,10 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "26.09.1 (3123.7)",
+      "agentInfoVersion": "26.11.4 (4231.4)",
       "authMethods": [
-        "agent"
+        "agent",
+        "terminal"
       ],
       "setModelSignal": false,
       "capabilities": {
@@ -1524,9 +1719,9 @@
         "setModel": false
       },
       "sessionNew": {
-        "status": "success",
-        "code": null,
-        "message": null
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication is required before this operation can be performed."
       },
       "methodProbes": {
         "session/list": {
@@ -1537,12 +1732,12 @@
         "session/fork": {
           "status": "resource_not_found",
           "code": -32002,
-          "message": "Session is not loaded: session-260905-090945-158c"
+          "message": "Session is not loaded: sess_matrix_probe"
         },
         "session/resume": {
-          "status": "invalid_params",
-          "code": -32602,
-          "message": "Session is already loaded: session-260905-090945-158c"
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication is required before this operation can be performed."
         },
         "session/stop": {
           "status": "method_not_found",
@@ -1552,21 +1747,21 @@
         "session/set_model": {
           "status": "invalid_params",
           "code": -32602,
-          "message": "Unsupported Junie model 'matrix-model'"
+          "message": "Session sess_matrix_probe not found"
         }
       },
-      "stderrTail": null,
+      "stderrTail": "Junie 26.11.4 (4231.4) (pid=3525): log file: /home/runner/.junie/logs/log-2026-12-09_190424-pid-3525.log",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/junie/extracted/junie-app/bin/junie --acp=true",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/junie/workspace",
-      "durationSeconds": 7.708,
+      "durationSeconds": 3.622,
       "processExitCode": 143,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "kilo",
       "name": "Kilo",
-      "registryVersion": "7.5.14",
+      "registryVersion": "7.8.32",
       "repository": "https://github.com/Kilo-Org/kilocode",
       "website": "https://kilo.ai/",
       "distribution": "npx",
@@ -1576,7 +1771,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "7.5.14",
+      "agentInfoVersion": "7.8.32",
       "authMethods": [
         "terminal"
       ],
@@ -1621,18 +1816,84 @@
           "message": "Invalid params: model not found: matrix-model"
         }
       },
-      "stderrTail": "Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"ses_f8f2b16e6ffe7AdsjLP7V9KuUR\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"ses_f8f2b16e6ffe7AdsjLP7V9KuUR\", modelId: \"matrix-model\", }, } { code: -32602, message: \"Invalid params: model not found: matrix-model\", data: { providerId: \"matrix-model\", modelId: \"matrix-model\", }, }",
+      "stderrTail": "Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"ses_da3ce8eb6ffeGntV85JnSgb7EZ\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"ses_da3ce8eb6ffeGntV85JnSgb7EZ\", modelId: \"matrix-model\", }, } { code: -32602, message: \"Invalid params: model not found: matrix-model\", data: { providerId: \"matrix-model\", modelId: \"matrix-model\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/kilo --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/kilo/workspace",
-      "durationSeconds": 10.105,
+      "durationSeconds": 7.536,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "kimchi",
+      "name": "Kimchi",
+      "registryVersion": "1.50.0",
+      "repository": "https://github.com/getkimchi/kimchi",
+      "website": "https://kimchi.dev",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "1.50.0",
+      "authMethods": [
+        "agent"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication required: no credentials configured for the selected model: auth required. Call session/authenticate to log in, then retry."
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params: unknown or unsaved source session sess_matrix_probe"
+        },
+        "session/resume": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params: invalid model format: \"matrix-model\". expected \"provider/modelId\"."
+        }
+      },
+      "stderrTail": null,
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kimchi/extracted/bin/kimchi --mode acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kimchi/workspace",
+      "durationSeconds": 3.806,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "kimi",
-      "name": "Kimi CLI",
-      "registryVersion": "1.50.0",
+      "name": "Kimi CLI (Legacy)",
+      "registryVersion": "1.52.0",
       "repository": "https://github.com/MoonshotAI/kimi-cli",
       "website": "https://moonshotai.github.io/kimi-cli/",
       "distribution": "binary",
@@ -1642,7 +1903,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.50.0",
+      "agentInfoVersion": "1.52.0",
       "authMethods": [
         "terminal"
       ],
@@ -1690,15 +1951,347 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kimi/extracted/kimi acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kimi/workspace",
-      "durationSeconds": 3.768,
+      "durationSeconds": 3.602,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "kimi-code",
+      "name": "Kimi Code",
+      "registryVersion": "2.9.1",
+      "repository": "https://github.com/MoonshotAI/kimi-code",
+      "website": "https://moonshotai.github.io/kimi-code/",
+      "distribution": "npx",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "2.9.1",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication required"
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required"
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required"
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params: Unknown sessionId: sess_matrix_probe"
+        }
+      },
+      "stderrTail": "{\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"} {\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"} {\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"}",
+      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/kimi-code --yes",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/kimi-code/workspace",
+      "durationSeconds": 2.21,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro CLI",
+      "registryVersion": "3.10.0",
+      "repository": "https://github.com/kirodotdev/Kiro",
+      "website": "https://kiro.dev/docs/cli/acp/",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "3.10.0",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": false,
+        "sessionList": false,
+        "sessionFork": false,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+        },
+        "session/fork": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+        },
+        "session/stop": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+        },
+        "session/set_model": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required. Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first. Then reconnect to start the Kiro agent."
+        }
+      },
+      "stderrTail": "Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first.",
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kiro/extracted/kirocli/bin/kiro-cli acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kiro/workspace",
+      "durationSeconds": 0.849,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "minimax-code",
+      "name": "MiniMax Code",
+      "registryVersion": "0.8.5",
+      "repository": null,
+      "website": "https://agent.minimax.io",
+      "distribution": "npx",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "0.8.5",
+      "authMethods": [
+        "env_var",
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "no_response",
+        "code": null,
+        "message": "timeout after 5.0s"
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Run `mcode login` and try again."
+        },
+        "session/fork": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Run `mcode login` and try again."
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Run `mcode login` and try again."
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "resource_not_found",
+          "code": -32002,
+          "message": "Resource not found: sess_matrix_probe"
+        }
+      },
+      "stderrTail": null,
+      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/minimax-code --yes",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/minimax-code/workspace",
+      "durationSeconds": 6.963,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "mistral-vibe",
+      "name": "Mistral Vibe",
+      "registryVersion": "3.2.1",
+      "repository": "https://github.com/mistralai/mistral-vibe",
+      "website": "https://mistral.ai/products/vibe",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "3.2.1",
+      "authMethods": [
+        "agent",
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": false,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Missing API key for mistral provider."
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Session not found: sess_matrix_probe"
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Missing API key for mistral provider."
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        }
+      },
+      "stderrTail": null,
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/mistral-vibe/extracted/vibe-acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/mistral-vibe/workspace",
+      "durationSeconds": 5.469,
+      "processExitCode": 0,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "muse-code",
+      "name": "Muse Code",
+      "registryVersion": "1.4.28",
+      "repository": null,
+      "website": "https://dev.meta.ai/docs/muse-code",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "1.4.28",
+      "authMethods": [
+        "agent"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": false,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "log in to Muse before opening a session"
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found: `session/fork`"
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "log in to Muse before opening a session"
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found: `session/stop`"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found: `session/set_model`"
+        }
+      },
+      "stderrTail": "received SIGTERM; flushed session logs",
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/muse-code/extracted/muse acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/muse-code/workspace",
+      "durationSeconds": 3.935,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "nova",
       "name": "Nova",
-      "registryVersion": "1.1.37",
+      "registryVersion": "1.1.70",
       "repository": "https://github.com/Compass-Agentic-Platform/nova",
       "website": "https://www.compassap.ai/portfolio/nova.html",
       "distribution": "npx",
@@ -1753,18 +2346,18 @@
           "message": "Session not found: sess_matrix_probe"
         }
       },
-      "stderrTail": "[2026-09-05T09:10:14.698Z] [WARN ] [ACPAgent] Request rejected: ACP authentication required [2026-09-05T09:10:14.698Z] [ERROR] [ACPCommand] Message handler error { \"method\": \"session/new\", \"error\": \"Click Nova Setup to configure your API keys\" } [2026-09-05T09:10:14.701Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"sess_matrix_probe\" } [2026-09-05T09:10:14.701Z] [ERROR] [ACPCommand] Message handler error { \"method\": \"session/fork\", \"error\": \"Session not found: sess_matrix_probe\" } [2026-09-05T09:10:14.702Z] [ERROR] [ACPCommand] Message handler error { \"method\": \"session/resume\", \"error\": \"Session not found: sess_matrix_probe\" } [2026-09-05T09:10:14.703Z] [WARN ] [ACPCommand] Unsupported ACP method { \"method\": \"session/stop\", \"params\": { \"sessionId\": \"sess_matrix_probe\" } } [2026-09-05T09:10:14.703Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"sess_matrix_probe\" } [2026-09-05T09:10:14.703Z] [ERROR] [ACPCommand] Message handler error { \"method\": \"session/set_model\", \"error\": \"Session not found: sess_matrix_probe\" }",
+      "stderrTail": ": \"string\", \"length\": 11 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 43 } } [2026-12-09T19:05:17.296Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2026-12-09T19:05:17.296Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2026-12-09T19:05:17.297Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 14 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2026-12-09T19:05:17.297Z] [WARN ] [ACPCommand] Unsupported ACP method { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 } } [2026-12-09T19:05:17.298Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2026-12-09T19:05:17.298Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 17 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/nova --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/nova/workspace",
-      "durationSeconds": 14.181,
+      "durationSeconds": 16.573,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "opencode",
       "name": "OpenCode",
-      "registryVersion": "1.18.29",
+      "registryVersion": "2.5.0",
       "repository": "https://github.com/anomalyco/opencode",
       "website": "https://opencode.ai",
       "distribution": "binary",
@@ -1774,7 +2367,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.18.29",
+      "agentInfoVersion": "2.5.0",
       "authMethods": [
         "terminal"
       ],
@@ -1799,9 +2392,9 @@
           "message": null
         },
         "session/fork": {
-          "status": "success",
-          "code": null,
-          "message": null
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params: Cannot fork empty session: ses_da3cddaf7ffebYXvKrOytqMxCy"
         },
         "session/resume": {
           "status": "success",
@@ -1814,23 +2407,89 @@
           "message": "\"Method not found\": session/stop"
         },
         "session/set_model": {
-          "status": "invalid_params",
-          "code": -32602,
-          "message": "Invalid params: model not found: matrix-model"
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"ses_f8f2ac26effeuFo8HQ5TvG1oUn\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"ses_f8f2ac26effeuFo8HQ5TvG1oUn\", modelId: \"matrix-model\", }, } { code: -32602, message: \"Invalid params: model not found: matrix-model\", data: { providerId: \"matrix-model\", modelId: \"matrix-model\", }, }",
+      "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/opencode/extracted/opencode acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/opencode/workspace",
-      "durationSeconds": 3.624,
-      "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "durationSeconds": 2.624,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "opencode-v2",
+      "name": "OpenCode (legacy ID)",
+      "registryVersion": "2.5.0",
+      "repository": "https://github.com/anomalyco/opencode",
+      "website": "https://opencode.ai",
+      "distribution": "binary",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "2.5.0",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "invalid_params",
+          "code": -32602,
+          "message": "Invalid params: Cannot fork empty session: ses_da3cdd00affeSoxc4q2zJ6jBE6"
+        },
+        "session/resume": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/set_model"
+        }
+      },
+      "stderrTail": null,
+      "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/opencode-v2/extracted/opencode acp",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/opencode-v2/workspace",
+      "durationSeconds": 2.798,
+      "processExitCode": 143,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "pi-acp",
       "name": "pi ACP",
-      "registryVersion": "0.0.33",
+      "registryVersion": "0.0.35",
       "repository": "https://github.com/svkozak/pi-acp",
       "website": null,
       "distribution": "npx",
@@ -1840,7 +2499,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.0.33",
+      "agentInfoVersion": "0.0.35",
       "authMethods": [
         "terminal"
       ],
@@ -1888,9 +2547,9 @@
       "stderrTail": "H. Then try again.', data: { code: 'ENOENT' } } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32601, message: '\"Method not found\": session/set_model', data: { method: 'session/set_model' } }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/pi-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace",
-      "durationSeconds": 1.194,
+      "durationSeconds": 0.836,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1954,15 +2613,81 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/poolside/extracted/pool-linux-amd64 acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/poolside/workspace",
-      "durationSeconds": 0.571,
+      "durationSeconds": 0.344,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder CLI",
+      "registryVersion": "1.1.108",
+      "repository": null,
+      "website": "https://qoder.com",
+      "distribution": "npx",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "1.1.108",
+      "authMethods": [
+        "terminal"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": true,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "auth_required",
+        "code": -32000,
+        "message": "Authentication required: Authentication is required."
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Authentication is required."
+        },
+        "session/fork": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Authentication is required."
+        },
+        "session/resume": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Authentication is required."
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "\"Method not found\": session/stop"
+        },
+        "session/set_model": {
+          "status": "auth_required",
+          "code": -32000,
+          "message": "Authentication required: Authentication is required."
+        }
+      },
+      "stderrTail": null,
+      "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/qoder --yes",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/qoder/workspace",
+      "durationSeconds": 7.085,
+      "processExitCode": -15,
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "qwen-code",
       "name": "Qwen Code",
-      "registryVersion": "0.23.0",
+      "registryVersion": "0.29.7",
       "repository": "https://github.com/QwenLM/qwen-code",
       "website": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
       "distribution": "npx",
@@ -1972,7 +2697,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.23.0",
+      "agentInfoVersion": "0.29.7",
       "authMethods": [
         "agent"
       ],
@@ -1988,7 +2713,7 @@
       "sessionNew": {
         "status": "auth_required",
         "code": -32000,
-        "message": "Authentication required: Use Qwen Code CLI to authenticate first."
+        "message": "Authentication required: Use /auth to sign in or configure a model first."
       },
       "methodProbes": {
         "session/list": {
@@ -2020,15 +2745,15 @@
       "stderrTail": "ethods: [ [Object] ] } } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace', mcpServers: [] } } { code: -32002, message: 'Resource not found: session:sess_matrix_probe', data: { uri: 'session:sess_matrix_probe' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Invalid params: Session not found for id: sess_matrix_probe', data: undefined }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/qwen-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace",
-      "durationSeconds": 4.799,
+      "durationSeconds": 5.394,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "sigit",
       "name": "siGit Code",
-      "registryVersion": "1.5.2",
+      "registryVersion": "1.7.11",
       "repository": "https://github.com/getsigit/sigit",
       "website": "https://github.com/getsigit/sigit",
       "distribution": "npx",
@@ -2038,16 +2763,16 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.5.2",
+      "agentInfoVersion": "1.7.11",
       "authMethods": [
         "agent"
       ],
       "setModelSignal": false,
       "capabilities": {
         "loadSession": true,
-        "sessionList": false,
+        "sessionList": true,
         "sessionFork": true,
-        "sessionResume": false,
+        "sessionResume": true,
         "sessionStop": false,
         "setModel": false
       },
@@ -2058,9 +2783,9 @@
       },
       "methodProbes": {
         "session/list": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "Method not found"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/fork": {
           "status": "success",
@@ -2068,9 +2793,9 @@
           "message": null
         },
         "session/resume": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "Method not found"
+          "status": "success",
+          "code": null,
+          "message": null
         },
         "session/stop": {
           "status": "method_not_found",
@@ -2083,12 +2808,12 @@
           "message": "Method not found"
         }
       },
-      "stderrTail": "sume \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/resume\")) } \u001b[2m2026-09-05T09:10:28.209437Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/stop\" \u001b[2m2026-09-05T09:10:28.209444Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(6) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/stop \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/stop\")) } \u001b[2m2026-09-05T09:10:28.209556Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/set_model\" \u001b[2m2026-09-05T09:10:28.209561Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(7) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/set_model \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/set_model\")) }",
+      "stderrTail": "m INFO\u001b[0m \u001b[2msigit\u001b[0m\u001b[2m:\u001b[0m resume_session: restored 0 message(s), replayed 0 update(s) for b800d2b3-b1ba-4401-a3c8-ae8fb2a8a2f0 \u001b[2m2026-12-09T19:05:39.369822Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/stop\" \u001b[2m2026-12-09T19:05:39.369828Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(6) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/stop \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/stop\")) } \u001b[2m2026-12-09T19:05:39.369908Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/set_model\" \u001b[2m2026-12-09T19:05:39.369911Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(7) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/set_model \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/set_model\")) }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/sigit --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/sigit/workspace",
-      "durationSeconds": 3.317,
+      "durationSeconds": 2.94,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2152,9 +2877,9 @@
       "stderrTail": "Update check failed: Failed to fetch release info",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/stakpak/extracted/stakpak acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/stakpak/workspace",
-      "durationSeconds": 3.072,
+      "durationSeconds": 3.472,
       "processExitCode": -15,
-      "probedAt": "2026-09-05T09:07:01+00:00",
+      "probedAt": "2026-12-09T18:59:59+00:00",
       "reusedFromPrevious": false
     }
   ]

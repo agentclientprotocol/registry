@@ -1,16 +1,73 @@
 {
   "id": "autohand",
   "name": "Autohand Code",
-  "version": "0.2.1",
-  "description": "Autohand Code - AI coding agent powered by Autohand AI",
-  "repository": "https://github.com/autohandai/autohand-acp",
-  "website": "https://www.autohand.ai/cli/",
-  "authors": ["Autohand AI"],
+  "version": "0.9.14",
+  "description": "Autohand Code CLI with native ACP support",
+  "repository": "https://github.com/autohandai/code-cli",
+  "website": "https://github.com/autohandai/code-cli/blob/main/docs/guides/ACP.md",
+  "authors": [
+    "Autohand AI"
+  ],
   "license": "Apache-2.0",
-  "license_url": "https://github.com/autohandai/autohand-acp/blob/main/LICENSE",
+  "license_url": "https://github.com/autohandai/code-cli/blob/main/LICENSE",
   "distribution": {
-    "npx": {
-      "package": "@autohandai/autohand-acp@0.2.1"
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-macos-arm64.tar.gz",
+        "sha256": "2c47115e125fcf23e55a21e4e9e9a6f65286e416045929e881ae22ff5efcd39a",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-macos-x64.tar.gz",
+        "sha256": "1964c91f9a43a055bb34a1b99479d31da426cfeaf3e8b2b75d30e5cbf402fcf2",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-linux-arm64.tar.gz",
+        "sha256": "3fd1e201168448f073396b7873ba2e23f3128128d21257f8838bb44e0ffdf4db",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-linux-x64.tar.gz",
+        "sha256": "c337741c174172b862f9ba1e1b30d9bbb6fac57d5fcdef206927a773c5e4a080",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-linux-arm64-musl.tar.gz",
+        "sha256": "2f30843104e14eb0f3bd41ec4204dc330545dbee13b603f7f9bdde9f0f0fdd04",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-linux-x64-musl.tar.gz",
+        "sha256": "a1fc28349ce26a9d26518a308d129c8ea8285def7eb68e7ea0135aeb118aa522",
+        "cmd": "./autohand",
+        "args": [
+          "--acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/autohandai/code-cli/releases/download/v0.9.14/autohand-windows-x64.zip",
+        "sha256": "9ea25db760d2a0e075360e1f6e0ad64977402fcaf64b6a5897432d14215830a6",
+        "cmd": "./autohand.exe",
+        "args": [
+          "--acp"
+        ]
+      }
     }
   }
 }

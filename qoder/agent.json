@@ -1,17 +1,18 @@
 {
   "id": "qoder",
   "name": "Qoder CLI",
-  "version": "0.2.14",
+  "version": "1.1.108",
   "description": "AI coding assistant with agentic capabilities",
   "website": "https://qoder.com",
   "authors": [
     "Qoder AI"
   ],
   "license": "proprietary",
+  "license_url": "https://qoder.com/product-service?lang=en",
   "icon": "./icon.svg",
   "distribution": {
     "npx": {
-      "package": "@qoder-ai/qodercli@0.2.14",
+      "package": "@qoder-ai/qodercli@1.1.108",
       "args": [
         "--acp"
       ]
