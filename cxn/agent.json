@@ -1,0 +1,49 @@
+{
+  "id": "cxn",
+  "name": "Constellation",
+  "version": "0.2.1",
+  "description": "Coding agent harness for Constellation Router. Every session runs through the router, which picks the model for each request.",
+  "repository": "https://github.com/OpenSecurity-Infosec/cxn",
+  "website": "https://cxn.sh",
+  "authors": [
+    "OpenSecurity"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/OpenSecurity-Infosec/cxn/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/OpenSecurity-Infosec/cxn/releases/download/v0.2.1/cxn-macos-aarch64.tar.gz",
+        "sha256": "5cd2dbdecaae1e8d4fa612266f9f52a53cbd4dcdd39bc43f766528ba9b3ebb5f",
+        "cmd": "./cxn",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/OpenSecurity-Infosec/cxn/releases/download/v0.2.1/cxn-macos-x86_64.tar.gz",
+        "sha256": "6670c2dd4675ebcd382d34d34aa00afb82f727ca271aafdf0d9fcbbe68df2058",
+        "cmd": "./cxn",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/OpenSecurity-Infosec/cxn/releases/download/v0.2.1/cxn-linux-aarch64.tar.gz",
+        "sha256": "4882227fa8fba26960b423557f5b9461611a16567c427546273902def4b16c8f",
+        "cmd": "./cxn",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/OpenSecurity-Infosec/cxn/releases/download/v0.2.1/cxn-linux-x86_64.tar.gz",
+        "sha256": "188c81f4597a6c9ec321b8b4f58f1d58591d42615a3cd6d8c723cfa9c3d2af64",
+        "cmd": "./cxn",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
