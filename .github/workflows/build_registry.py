@@ -839,7 +839,7 @@ def build_registry(
     AIR_EXCLUDE_IDS = {"gemini"}
 
     # Agents flagged as bundled in the JetBrains registry
-    JETBRAINS_BUNDLED_IDS = {"claude-acp"}
+    JETBRAINS_BUNDLED_IDS = {"claude-acp", "junie"}
 
     def patch_agent_for_jetbrains(agent):
         patched = copy.deepcopy(agent)
