@@ -1,0 +1,45 @@
+{
+  "id": "ante",
+  "name": "Ante",
+  "version": "0.4.6",
+  "description": "A self-contained coding agent in one small Rust binary. Bring your own API keys or run models locally with built-in inference.",
+  "repository": "https://github.com/AntigmaLabs/ante",
+  "website": "https://docs.antigma.ai",
+  "authors": ["Antigma Labs"],
+  "license": "proprietary",
+  "license_url": "https://github.com/AntigmaLabs/ante/blob/main/BINARY-TERMS.md",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-darwin-arm64.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "e688e33061374f06ac7b87e0992ee3f7ef48cdb95459e33961a4a2333feb183f"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-darwin-x86_64.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "6f8bc0fc330b5fcd0c264902fc93dcf3639617c7fccff630eaa419ca6c6d53e6"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-linux-arm64-musl.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "4f42f71903cbbec7fc3aa0917f75ed77c686201d47f24e10929cc5cb35f6558c"
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-linux-arm64-musl.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "4f42f71903cbbec7fc3aa0917f75ed77c686201d47f24e10929cc5cb35f6558c"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-linux-x86_64-musl.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "88e237e819f61f20d16a4874e4610281b3b7c4fa9babac01de14a8659e4a2683"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/AntigmaLabs/ante/releases/download/v0.4.6/ante-acp-0.4.6-linux-x86_64-musl.tar.gz",
+        "cmd": "./ante-acp",
+        "sha256": "88e237e819f61f20d16a4874e4610281b3b7c4fa9babac01de14a8659e4a2683"
+      }
+    }
+  }
+}
