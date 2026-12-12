@@ -15,12 +15,6 @@ from registry_utils import with_compatibility_entries
 from verify_agents import load_registry
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-REGISTRIES = (
-    "registry.json",
-    "registry-for-jetbrains.json",
-    "registry-for-jetbrains-preview.json",
-    "registry-for-jetbrains-air.json",
-)
 
 
 @pytest.fixture
@@ -37,24 +31,23 @@ def manifest(root):
 
 def assert_published_compatibility(root):
     schema = json.loads((root / "agent.schema.json").read_text())
-    for filename in REGISTRIES:
-        data = json.loads((root / "dist" / filename).read_text())
-        entries = {entry["id"]: entry for entry in data["agents"]}
-        assert len(data["agents"]) == len(entries) == 2
-        canonical, legacy = entries["opencode"], entries["opencode-v2"]
-        for entry in entries.values():
-            jsonschema.validate(entry, schema)
-        assert legacy["version"] == canonical["version"] == manifest(root)["version"]
-        assert legacy["distribution"] == canonical["distribution"]
-        assert legacy["name"] == "OpenCode (legacy ID)"
-        assert "Select OpenCode (opencode)" in legacy["description"]
-        assert legacy["icon"].endswith("/opencode-v2.svg")
-        assert canonical["name"] == "OpenCode"
-        assert canonical["description"] == manifest(root)["description"]
+    data = json.loads((root / "dist/registry.json").read_text())
+    entries = {entry["id"]: entry for entry in data["agents"]}
+    assert len(data["agents"]) == len(entries) == 2
+    canonical, legacy = entries["opencode"], entries["opencode-v2"]
+    for entry in entries.values():
+        jsonschema.validate(entry, schema)
+    assert legacy["version"] == canonical["version"] == manifest(root)["version"]
+    assert legacy["distribution"] == canonical["distribution"]
+    assert legacy["name"] == "OpenCode (legacy ID)"
+    assert "Select OpenCode (opencode)" in legacy["description"]
+    assert legacy["icon"].endswith("/opencode-v2.svg")
+    assert canonical["name"] == "OpenCode"
+    assert canonical["description"] == manifest(root)["description"]
     assert (root / "dist/opencode-v2.svg").read_bytes() == (root / "opencode/icon.svg").read_bytes()
 
 
-def test_all_published_indexes_preserve_legacy_lookup_and_icon(registry):
+def test_published_index_preserves_legacy_lookup_and_icon(registry):
     build_registry.build_registry(registry_dir=registry)
     assert_published_compatibility(registry)
     assert not (registry / "opencode-v2").exists()
