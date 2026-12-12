@@ -1,0 +1,49 @@
+{
+  "id": "blaze",
+  "name": "Blaze",
+  "version": "0.14.0",
+  "description": "Salesforce AI DevOps agent",
+  "repository": "https://github.com/igness-ai/blaze-cli",
+  "website": "https://help.igness.ai/blaze/cli",
+  "authors": [
+    "Igness"
+  ],
+  "license": "proprietary",
+  "license_url": "https://igness.ai/terms",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/igness-ai/blaze-cli/releases/download/v0.14.0/blaze-v0.14.0-aarch64-apple-darwin.tar.gz",
+        "cmd": "./blaze",
+        "args": [
+          "acp"
+        ],
+        "sha256": "b782c8dace8d3826e3ea27a041033f4ffadc21d908288cf2bc08264196e83412"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/igness-ai/blaze-cli/releases/download/v0.14.0/blaze-v0.14.0-x86_64-apple-darwin.tar.gz",
+        "cmd": "./blaze",
+        "args": [
+          "acp"
+        ],
+        "sha256": "7ca6d032cb70fd3b122c7702a2cd90a82a539a6250c5d73e0c89f59df29aa325"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/igness-ai/blaze-cli/releases/download/v0.14.0/blaze-v0.14.0-x86_64-pc-windows-msvc.zip",
+        "cmd": "./blaze.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "0f5614b8e7ae6ce4167c856cb92f37c005028d0323a5b5cf6c25f721ae7042ed"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/igness-ai/blaze-cli/releases/download/v0.14.0/blaze-v0.14.0-aarch64-pc-windows-msvc.zip",
+        "cmd": "./blaze.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "7fb663ccf094e20bc4acd2d6c1fa4efd58cdfde6f2e5f2c2b3c9335afd5db0fc"
+      }
+    }
+  }
+}
