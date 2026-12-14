@@ -1,0 +1,78 @@
+{
+  "id": "smbcloud-agent",
+  "name": "smbCloud Agent",
+  "version": "1.4.0",
+  "description": "Coding agent that deploys and manages your smbCloud projects, apps, mail and feature flags from your editor. Part of the smb command line tool.",
+  "repository": "https://github.com/smbcloudXYZ/smbcloud-cli",
+  "website": "https://smbcloud.xyz",
+  "authors": [
+    "smbCloud"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/smbcloudXYZ/smbcloud-cli/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-macos-arm64.tar.gz",
+        "sha256": "e28d935c5e62f792e7bcec8107b5c4d7e588a8031406c8763638f2ce98db5983",
+        "cmd": "./smb",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-macos-amd64.tar.gz",
+        "sha256": "f73a90abb35e85d611a2f9765fdce4a942f599cb11d9ac69769e7a3e19a5b3d4",
+        "cmd": "./smb",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-linux-arm64",
+        "sha256": "c24c1037b69f849c2eb85670999fd9a5005e53334d9faa71b8b47905cfd6674e",
+        "cmd": "./smb-linux-arm64",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-linux-amd64",
+        "sha256": "30281745a4f646e4565c0f1250caa8cbe0043855980ccd4be5842310dc57a515",
+        "cmd": "./smb-linux-amd64",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-win-arm64.exe",
+        "sha256": "f124ddf125614bc38eedb4d077b24c45d8e08d9d8f30bd800dd68a685316de7d",
+        "cmd": "./smb-win-arm64.exe",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/smbcloudXYZ/smbcloud-cli/releases/download/v1.4.0/smb-win-amd64.exe",
+        "sha256": "e134dc713db971d99c877c3087cda91b00d9870c8bd8798356578a2df2ff7fb2",
+        "cmd": "./smb-win-amd64.exe",
+        "args": [
+          "agent",
+          "--acp"
+        ]
+      }
+    },
+    "npx": {
+      "package": "@smbcloud/cli@1.4.0",
+      "args": [
+        "agent",
+        "--acp"
+      ]
+    }
+  }
+}
