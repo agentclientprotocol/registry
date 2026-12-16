@@ -6,49 +6,49 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_darwin_arm64.tar.gz",
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.28/genie_0.1.28_darwin_arm64.tar.gz",
         "args": [
           "acp"
         ],
         "cmd": "./genie",
         "env": {},
-        "sha256": "6d21ce888ce45d5c84a2cd3bf48078b9a57fa73cdf4782469cc8b48286cc9060"
+        "sha256": "bc35ce2af521602d2adc33d0d1e9d6e0b4095eedc64cc217a2b1d7b0a70dfa9e"
       },
       "darwin-x86_64": {
-        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_darwin_amd64.tar.gz",
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.28/genie_0.1.28_darwin_amd64.tar.gz",
         "args": [
           "acp"
         ],
         "cmd": "./genie",
         "env": {},
-        "sha256": "bba9e761405ebf868c495f1f1267699ca361d4fae91aa738c17b518c2190d7b5"
+        "sha256": "e0ddc069404c7cf4fa5b28cb5a9a5aeba2a1c6f9f32a3e9471009474231371a9"
       },
       "linux-aarch64": {
-        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_linux_arm64.tar.gz",
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.28/genie_0.1.28_linux_arm64.tar.gz",
         "args": [
           "acp"
         ],
         "cmd": "./genie",
         "env": {},
-        "sha256": "c1e3810989ec16abdca1e3bb4c2126446d605f8dd2ace4a8ad8b7de90dde69c0"
+        "sha256": "247a5d1923dfd4c2cb7938abefdcdc40212ce525b99758049e8d7faf4e32d90b"
       },
       "linux-x86_64": {
-        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_linux_amd64.tar.gz",
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.28/genie_0.1.28_linux_amd64.tar.gz",
         "args": [
           "acp"
         ],
         "cmd": "./genie",
         "env": {},
-        "sha256": "298d76480e48d0b358ec234ec14ac3c500eacbcaba2785660105ff27376eb5fb"
+        "sha256": "61e971f67324c318ff160c9889d7e6ac5c0df943b35447d1e2be00fd822028e4"
       },
       "windows-x86_64": {
-        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.23/genie_0.1.23_windows_amd64.zip",
+        "archive": "https://releases.stackgen.com/binaries/genie/v0.1.28/genie_0.1.28_windows_amd64.zip",
         "args": [
           "acp"
         ],
         "cmd": "./genie.exe",
         "env": {},
-        "sha256": "38b9af4063a4073874802afc39fbb6c759406d2abca8a3e94da02bb1ac8aca9d"
+        "sha256": "6e4331a94f6b35c2e83fb4c883cb02338825060267d20ef67a783429ebc6675b"
       }
     }
   },
@@ -57,6 +57,6 @@
   "license_url": "https://github.com/stackgenhq/homebrew-stackgen/blob/main/genie/LICENSING.md",
   "name": "Genie",
   "repository": "https://github.com/stackgenhq/homebrew-stackgen",
-  "version": "0.1.23",
+  "version": "0.1.28",
   "website": "https://stackgen.com"
 }
