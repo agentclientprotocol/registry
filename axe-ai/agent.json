@@ -1,0 +1,20 @@
+{
+  "id": "axe-ai",
+  "name": "Axe AI",
+  "version": "0.1.0",
+  "description": "Ask Axe AI questions and stream text replies from Axe Ask inside your ACP client.",
+  "website": "https://axeai.com/",
+  "authors": [
+    "Axe AI"
+  ],
+  "license_url": "https://axeai.com/terms",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/AxeAI-com/axe-acp/releases/download/v0.1.0/axe-acp-0.1.0-darwin-arm64.tar.gz",
+        "sha256": "234de0e2011be5840776b66aea1fad75d45712c7be51477363621737e71dfe13",
+        "cmd": "./axe-acp"
+      }
+    }
+  }
+}
