@@ -1,7 +1,7 @@
 {
   "id": "claude-acp",
   "name": "Claude Agent",
-  "version": "0.115.0",
+  "version": "0.118.0",
   "description": "ACP wrapper for Anthropic's Claude",
   "repository": "https://github.com/agentclientprotocol/claude-agent-acp",
   "authors": [
@@ -14,45 +14,45 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-darwin-arm64.zip",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-darwin-arm64.zip",
         "cmd": "./claude-agent-acp",
-        "sha256": "5aa6e9aa68b68a4e6a450442e886fb066fe5b50f4c964b5879a47027e1d407ce"
+        "sha256": "0158857a521de80e5b73abb28791dd543750653afad049a8addc146e58318bbd"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-darwin-x64.zip",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-darwin-x64.zip",
         "cmd": "./claude-agent-acp",
-        "sha256": "600ba844bff70f9736c156fe1a4e7dccf144050d4e2d853a0f29e289dd0ee88a"
+        "sha256": "6719d77bf6180c992ca87e3d485dc6aa9db987d5526dcb1e6001569e002eb26a"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-linux-arm64.tar.gz",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-linux-arm64.tar.gz",
         "cmd": "./claude-agent-acp",
-        "sha256": "551a8407b52ccc475aee66c3e6bda66fe386aa0f6f364781830d6d5203c33a9f"
+        "sha256": "f0848864d51df7d7c33a7865371380b27441576fea7d0fb7223c97687dae23a1"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-linux-x64.tar.gz",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-linux-x64.tar.gz",
         "cmd": "./claude-agent-acp",
-        "sha256": "1548a88e466df76b3db429c3da0cb68fd39148ad55a5e8d857a20ab809076a81"
+        "sha256": "56e3bc8ca6b478098be997a971a739e15acb4d323057b43e0a603ba3f05a9aa7"
       },
       "linux-aarch64-musl": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-linux-arm64-musl.tar.gz",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-linux-arm64-musl.tar.gz",
         "cmd": "./claude-agent-acp",
-        "sha256": "31d28fd9803e76c930b81cd6ee5d952e16041489d45a2c1c583b9deab6a00784"
+        "sha256": "ae2c718ed31a2198c2892d79162a866f2d166047a6e2b7510c7ef1ce1974e800"
       },
       "linux-x86_64-musl": {
-        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.115.0/claude-agent-acp-linux-x64-musl.tar.gz",
+        "archive": "https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v0.118.0/claude-agent-acp-linux-x64-musl.tar.gz",
         "cmd": "./claude-agent-acp",
-        "sha256": "92405cef603e45cf97f204a1db98c7aa31cf0c536fa15d142621fac26a819266"
+        "sha256": "16fd7a175d12ddd6602f7457a6ede3a29f34a161f0ff879f47a15ee4c698f597"
       }
     },
     "npx": {
-      "package": "@agentclientprotocol/claude-agent-acp@0.115.0"
+      "package": "@agentclientprotocol/claude-agent-acp@0.118.0"
     }
   },
   "preview": {
-    "version": "0.115.1-preview.1",
+    "version": "0.118.0",
     "distribution": {
       "npx": {
-        "package": "@agentclientprotocol/claude-agent-acp@0.115.1-preview.1"
+        "package": "@agentclientprotocol/claude-agent-acp@0.118.0"
       }
     }
   }
