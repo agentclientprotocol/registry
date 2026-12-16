@@ -18,7 +18,6 @@ from registry_utils import (
     load_quarantine,
     normalize_version,
     parse_preview_version,
-    resolve_preview_entry,
     sanitize_agent_env,
     semver_sort_key,
     should_skip_dir,
@@ -194,59 +193,6 @@ class TestStripPreview:
 
         assert stripped == agent
         assert stripped["distribution"] is not agent["distribution"]
-
-
-class TestResolvePreviewEntry:
-    def test_no_preview_block_returns_base_entry(self):
-        agent = _agent("1.8.0")
-
-        assert resolve_preview_entry(agent) == agent
-
-    def test_preview_ahead_substitutes_version_and_distribution(self):
-        agent = _agent("1.8.0", _preview("1.9.0-preview.1"))
-
-        entry = resolve_preview_entry(agent)
-
-        assert "preview" not in entry
-        assert entry["version"] == "1.9.0-preview.1"
-        assert entry["distribution"] == {
-            "npx": {"package": "@agentclientprotocol/codex-acp@1.9.0-preview.1"}
-        }
-        for field in ("id", "name", "description", "repository", "authors", "license"):
-            assert entry[field] == agent[field]
-        assert list(entry.keys()) == [k for k in agent if k != "preview"]
-
-    def test_stable_ahead_falls_back_to_base_entry(self):
-        agent = _agent("1.9.1", _preview("1.9.0-preview.1"))
-
-        entry = resolve_preview_entry(agent)
-
-        assert entry == strip_preview(agent)
-        assert entry["version"] == "1.9.1"
-
-    def test_equal_versions_fall_back_to_base_entry(self):
-        agent = _agent("1.9.1", _preview("1.9.1"))
-
-        entry = resolve_preview_entry(agent)
-
-        assert entry == strip_preview(agent)
-
-    def test_plain_release_preview_ahead_is_substituted(self):
-        agent = _agent("1.9.0", _preview("1.9.1"))
-
-        entry = resolve_preview_entry(agent)
-
-        assert entry["version"] == "1.9.1"
-        assert entry["distribution"]["npx"]["package"].endswith("@1.9.1")
-        assert "preview" not in entry
-
-    def test_result_is_detached_from_input(self):
-        agent = _agent("1.8.0", _preview("1.9.0-preview.1"))
-
-        entry = resolve_preview_entry(agent)
-        entry["distribution"]["npx"]["package"] = "mutated"
-
-        assert agent["preview"]["distribution"]["npx"]["package"] != "mutated"
 
 
 class TestLoadQuarantine:

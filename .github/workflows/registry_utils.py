@@ -334,26 +334,6 @@ def strip_preview(agent: dict) -> dict:
     return entry
 
 
-def resolve_preview_entry(agent: dict) -> dict:
-    """Return the preview-channel view of an agent entry; the highest channel wins.
-
-    Falls back to the stable entry when there is no `preview` block or when the
-    stable `version` is at or above `preview.version`. Otherwise `version` and
-    `distribution` are replaced wholesale by the preview values and the
-    `preview` key is dropped, so the result is an ordinary agent entry.
-    """
-    preview = agent.get("preview")
-    if not preview:
-        return strip_preview(agent)
-    if semver_sort_key(agent["version"]) >= semver_sort_key(preview["version"]):
-        return strip_preview(agent)
-    entry = copy.deepcopy(agent)
-    entry["version"] = preview["version"]
-    entry["distribution"] = copy.deepcopy(preview["distribution"])
-    entry.pop("preview")
-    return entry
-
-
 def load_quarantine(registry_dir: Path) -> dict[str, str]:
     """Load quarantine list from registry directory.
 
