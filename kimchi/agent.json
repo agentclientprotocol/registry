@@ -1,7 +1,7 @@
 {
   "id": "kimchi",
   "name": "Kimchi",
-  "version": "1.60.0",
+  "version": "1.61.0",
   "description": "Coding agent powered by multi-model orchestration",
   "repository": "https://github.com/getkimchi/kimchi",
   "website": "https://kimchi.dev",
@@ -13,8 +13,8 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.60.0/kimchi_darwin_arm64.tar.gz",
-        "sha256": "f7bc5e3727b0a80d9593d1c142878d9fecaccd171c0c745e4baf11831df883c6",
+        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.61.0/kimchi_darwin_arm64.tar.gz",
+        "sha256": "ab041602e193ef1ce19a8a89f0bdc471d733f70fb661cc2bde8b386b46191a47",
         "cmd": "./bin/kimchi",
         "args": [
           "--mode",
@@ -22,8 +22,8 @@
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.60.0/kimchi_darwin_amd64.tar.gz",
-        "sha256": "f378d4b5f2f19bdb501237b43872931f8b08e8fec161c77d3f5d27ae074cea91",
+        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.61.0/kimchi_darwin_amd64.tar.gz",
+        "sha256": "65712e0d4413f3e5faf444385f8c1d05008af307fd17a039eaddd3c40f96c4a7",
         "cmd": "./bin/kimchi",
         "args": [
           "--mode",
@@ -31,8 +31,8 @@
         ]
       },
       "linux-aarch64": {
-        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.60.0/kimchi_linux_arm64.tar.gz",
-        "sha256": "095ed0cbaed1a75ee9219da995265490e8e9a0c29051ad8fa47b9d26d37c1388",
+        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.61.0/kimchi_linux_arm64.tar.gz",
+        "sha256": "4fb233dfadbe17ac355dcc38d3aa636d960fa3b77fcee5b77fd67c366d3782d9",
         "cmd": "./bin/kimchi",
         "args": [
           "--mode",
@@ -40,8 +40,8 @@
         ]
       },
       "linux-x86_64": {
-        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.60.0/kimchi_linux_amd64.tar.gz",
-        "sha256": "3b7c5ddf859bb9ccfc32ba21131179e30577567c32359c3594ec36e0e45643d8",
+        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.61.0/kimchi_linux_amd64.tar.gz",
+        "sha256": "c3d47779f8eb6822335e7231ac3d20e05c86a2e1665dec385efbe95169e26549",
         "cmd": "./bin/kimchi",
         "args": [
           "--mode",
@@ -49,8 +49,8 @@
         ]
       },
       "windows-x86_64": {
-        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.60.0/kimchi_windows_amd64.zip",
-        "sha256": "bf65c1af98e389d5eb9a9de4f9d2a87c57c8a9c3e8ee69f6426264bad926a0ac",
+        "archive": "https://github.com/getkimchi/kimchi/releases/download/v1.61.0/kimchi_windows_amd64.zip",
+        "sha256": "c16c6297eeb2880d5325af078fb84876aa8fb8b9edfc8c1700434206813532ac",
         "cmd": "./bin/kimchi.exe",
         "args": [
           "--mode",
