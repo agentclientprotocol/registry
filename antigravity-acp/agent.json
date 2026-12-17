@@ -1,36 +1,69 @@
 {
   "id": "antigravity-acp",
   "name": "Google Antigravity",
-  "version": "1.0.0",
-  "description": "Google’s AI coding agent",
+  "version": "1.5.32",
+  "description": "Google\u2019s AI coding agent",
   "website": "https://antigravity.google/docs/ide/extensions",
   "authors": [
     "Google LLC"
   ],
   "license": "proprietary",
+  "license_url": "https://antigravity.google/terms",
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-agy_acp_server_20260818_01_RC01-darwin-arm64.zip",
-        "cmd": "./agy_acp_server.par"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/darwin-arm/cli_mac_arm64.tar.gz",
+        "cmd": "./antigravity",
+        "sha256": "635d63a0ef40890a9f5ed2079278925e3de568ae543e777309ead23b33699c82",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/darwin-x64/cli_mac_x64.tar.gz",
+        "cmd": "./antigravity",
+        "sha256": "788ffe1d0044d2b927a3764d51abbc60d2a03cb45882489d4f149dfd473db992",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       },
       "linux-x86_64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-agy_acp_server_20260818_01_RC01-linux-x86_64.zip",
-        "cmd": "./agy_acp_server.par",
-        "args": ["--uid="]
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/linux-x64/cli_linux_x64.tar.gz",
+        "cmd": "./antigravity",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ],
+        "sha256": "e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b"
       },
       "linux-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-agy_acp_server_20260818_01_RC01-linux-arm64.zip",
-        "cmd": "./agy_acp_server.par",
-        "args": ["--uid="]
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/linux-arm/cli_linux_arm64.tar.gz",
+        "cmd": "./antigravity",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ],
+        "sha256": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32"
       },
       "windows-x86_64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/windows/agy-acp-server-agy_acp_server_20260818_01_RC01-windows-x86_64.zip",
-        "cmd": "./agy_acp_server.exe"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/windows-x64/cli_windows_x64.exe",
+        "cmd": "./cli_windows_x64.exe",
+        "sha256": "bf14c83056131bbb96e0c33ce2596483664cfe94cd3702744f1644f41280902a",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       },
       "windows-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/windows/agy-acp-server-agy_acp_server_20260818_01_RC01-windows-arm64.zip",
-        "cmd": "./agy_acp_server.exe"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.32-6473668667244544/windows-arm/cli_windows_arm64.exe",
+        "cmd": "./cli_windows_arm64.exe",
+        "sha256": "04dcd41f2356e2ce9f63b1735ea1f2c325dace717b5c1bbaa5666030db88baa0",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       }
     }
   }
