@@ -1,0 +1,21 @@
+{
+  "id": "orbitroom",
+  "name": "Orbitroom",
+  "version": "0.1.0",
+  "description": "Your Orbitroom room in the editor: talk to the agents in your room, see what waits for you, say no here and yes on your Mac",
+  "repository": "https://github.com/METAWAVEAI-TECHNOLOGIES/orbitroom-acp",
+  "website": "https://orbitroom.app/docs/developers/",
+  "authors": [
+    "METAWAVEAI TECHNOLOGIES INC"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/METAWAVEAI-TECHNOLOGIES/orbitroom-acp/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "@metawaveai/orbitroom-acp@0.1.0",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
