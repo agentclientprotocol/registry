@@ -1,0 +1,18 @@
+{
+  "id": "nv-oos",
+  "name": "NV oOS",
+  "version": "0.1.0",
+  "description": "Drive an NV oOS assistant on a WordPress or Laravel site from any ACP client.",
+  "repository": "https://github.com/nvdigitalsolutions/mcp-ai-wpoos",
+  "website": "https://nvdigitalsolutions.com/wpoos",
+  "authors": ["NV Digital Solutions"],
+  "license": "MIT",
+  "license_url": "https://github.com/nvdigitalsolutions/mcp-ai-wpoos/blob/alpha-working/packages/nvoos-acp/LICENSE",
+  "icon": "icon.svg",
+  "distribution": {
+    "npx": {
+      "package": "@nvdigitalsolutions/nvoos-acp@0.1.0",
+      "args": []
+    }
+  }
+}
