@@ -1,0 +1,26 @@
+{
+  "id": "areal-harness",
+  "name": "AReaL Harness",
+  "version": "0.1.30",
+  "description": "An open-source coding agent with persistent sessions, tool execution and multi-agent collaboration.",
+  "repository": "https://github.com/areal-project/AReaL-Harness",
+  "website": "https://github.com/areal-project/AReaL-Harness/blob/main/docs/guides/clients.en.md",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/areal-project/AReaL-Harness/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.30/areal-harness-v0.1.30-aarch64-apple-darwin.tar.gz",
+        "sha256": "20f3e26a3a5062ed3d5c5a623940006618d815e43d52b5c1d5e988c5f01c4118",
+        "cmd": "./areal/bin/areal",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.30/areal-harness-v0.1.30-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "dfcb1140a19cdf3af7076c568f1bf0f86407f75dbc02d8a895ae9304eccf0a12",
+        "cmd": "./areal/bin/areal",
+        "args": ["acp"]
+      }
+    }
+  }
+}
