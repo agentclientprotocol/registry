@@ -1,6 +1,6 @@
-# ACP Protocol Adaptation Matrix — 2026-12-19
+# ACP Protocol Adaptation Matrix — 2026-12-20
 
-_Generated at 2026-12-19T10:48:44+00:00_
+_Generated at 2026-12-20T10:52:48+00:00_
 
 - Agents in report: **43**
 - Probed this run: **43**
@@ -15,7 +15,7 @@ Agent               Version     Dist    Init      Auth                      Capa
 ------------------  ----------  ------  --------  ------------------------  -------------------------------------------------------
 amp-acp             0.13.0      binary  ok        terminal                  loadSession, session/list, session/resume              
 antigravity-acp     1.5.32      binary  ok        agent                     loadSession, session/list, session/fork, session/resume
-auggie              1.3.0       npx     ok        terminal                  loadSession, session/list, session/resume              
+auggie              1.3.1       npx     ok        terminal                  loadSession, session/list, session/resume              
 autohand            0.9.15      binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
 bob                 2.1.0       npx     ok        agent                     loadSession, session/list, session/resume              
 claude-acp          0.118.1     npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
@@ -48,12 +48,12 @@ minimax-code        0.8.9       npx     ok        env_var, terminal         load
 mistral-vibe        3.2.4       binary  ok        agent, terminal           loadSession, session/list, session/fork, session/resume
 muse-code           1.5.1       binary  ok        agent                     loadSession, session/list, session/resume              
 nova                1.1.71      npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode            2.6.4       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
-opencode-v2         2.6.4       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode            2.6.5       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
+opencode-v2         2.6.5       binary  ok        terminal                  loadSession, session/list, session/fork, session/resume
 pi-acp              0.0.36      npx     ok        terminal                  loadSession, session/list                              
 poolside            1.0.16      binary  ok        terminal                  loadSession, session/list                              
 qoder               1.2.1       npx     ok        terminal                  loadSession, session/list, session/fork, session/resume
-qwen-code           0.30.6      npx     ok        agent                     loadSession, session/list, session/resume              
+qwen-code           0.30.8      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 sigit               1.7.12      npx     ok        agent                     loadSession, session/list, session/fork, session/resume
 stakpak             0.3.88      binary  ok        agent                     loadSession                                            
 ```
@@ -63,7 +63,7 @@ stakpak             0.3.88      binary  ok        agent                     load
 | Method | Supported | Auth Required | Method Not Found | Other |
 | --- | ---: | ---: | ---: | ---: |
 | `session/list` | 30 | 7 | 4 | 2 |
-| `session/fork` | 14 | 8 | 16 | 5 |
-| `session/resume` | 16 | 13 | 10 | 4 |
-| `session/stop` | 0 | 1 | 38 | 4 |
+| `session/fork` | 14 | 8 | 15 | 6 |
+| `session/resume` | 15 | 13 | 10 | 5 |
+| `session/stop` | 0 | 1 | 39 | 3 |
 | `session/set_model` | 19 | 3 | 17 | 4 |
