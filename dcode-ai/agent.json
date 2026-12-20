@@ -1,0 +1,45 @@
+{
+  "id": "dcode-ai",
+  "name": "dcode-ai",
+  "version": "1.3.13",
+  "description": "Open-source Rust coding agent: run agents in parallel and keep the best diff, rewind any change, sandboxed shell. Sign in with Claude, GitHub Copilot, ChatGPT, OpenRouter, or use a local model.",
+  "repository": "https://github.com/Dhanuzh/dcode-ai",
+  "website": "https://dcodes.site",
+  "authors": ["Dhanuzh"],
+  "license": "MIT",
+  "license_url": "https://github.com/Dhanuzh/dcode-ai/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/Dhanuzh/dcode-ai/releases/download/v1.3.13/dcode-ai-aarch64-apple-darwin.tar.gz",
+        "sha256": "324007b6efa6b572a1cb215bc0612813ee26c018c0de2f936a6fc7e909760a77",
+        "cmd": "./dcode-ai",
+        "args": ["acp"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/Dhanuzh/dcode-ai/releases/download/v1.3.13/dcode-ai-x86_64-apple-darwin.tar.gz",
+        "sha256": "94b3fabee996dc1a8623e8409da9855d47d4b10f6dec5eb5eb15cb354ac76117",
+        "cmd": "./dcode-ai",
+        "args": ["acp"]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/Dhanuzh/dcode-ai/releases/download/v1.3.13/dcode-ai-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "34c8bfcaa513f73b1bd8c7364c1f929ac6a60693f5bfd888f92756acf26a35fc",
+        "cmd": "./dcode-ai",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/Dhanuzh/dcode-ai/releases/download/v1.3.13/dcode-ai-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "72c8ff1889b9886034cd82cb1fcadba0ba4f9e3089aa07766310adc3fbe01164",
+        "cmd": "./dcode-ai",
+        "args": ["acp"]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/Dhanuzh/dcode-ai/releases/download/v1.3.13/dcode-ai-x86_64-pc-windows-msvc.zip",
+        "sha256": "6e0941a270cd3679c69dc384dc89c71955d25c32f9ce8fa29cf7ba736419dbf3",
+        "cmd": "dcode-ai.exe",
+        "args": ["acp"]
+      }
+    }
+  }
+}
