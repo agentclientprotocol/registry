@@ -241,6 +241,20 @@ class TestApplyUpdateSha256Refresh:
         )
 
     @patch("update_versions.get_github_release_digests")
+    def test_refreshes_v_prefixed_archive_filename_and_digest(self, mock_digests, tmp_path: Path):
+        mock_digests.return_value = {"agent-v2.0.0-linux.tar.gz": "a" * 64}
+        agent_path = self._write_agent(tmp_path, sha256="0" * 64)
+        agent_path.write_text(
+            agent_path.read_text().replace("agent-linux.tar.gz", "agent-v1.0.0-linux.tar.gz")
+        )
+
+        assert apply_update(self._update(agent_path)) is True
+
+        target = json.loads(agent_path.read_text())["distribution"]["binary"]["linux-x86_64"]
+        assert target["archive"].endswith("/v2.0.0/agent-v2.0.0-linux.tar.gz")
+        assert target["sha256"] == "a" * 64
+
+    @patch("update_versions.get_github_release_digests")
     def test_refreshes_sha256_from_asset_digest(self, mock_digests, tmp_path: Path):
         new_digest = "a" * 64
         mock_digests.return_value = {"agent-linux.tar.gz": new_digest}

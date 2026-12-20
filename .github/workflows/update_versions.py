@@ -536,6 +536,8 @@ def apply_update(update: VersionUpdate) -> bool:
                 url = url.replace(f"/{old_version}/", f"/{new_version}/")
                 url = url.replace(f"-{old_version}.", f"-{new_version}.")
                 url = url.replace(f"-{old_version}-", f"-{new_version}-")
+                base, sep, filename = url.rpartition("/")
+                url = base + sep + filename.replace(f"-v{old_version}-", f"-v{new_version}-")
                 url = url.replace(f"_{old_version}.", f"_{new_version}.")
                 url = url.replace(f"_{old_version}_", f"_{new_version}_")
                 # Also handle short versions (x.y) in URLs when semver is x.y.0
