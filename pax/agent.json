@@ -1,0 +1,21 @@
+{
+  "id": "pax",
+  "name": "Pax",
+  "version": "0.78.0",
+  "description": "Pydantic's coding agent, built on Pydantic AI",
+  "repository": "https://github.com/pydantic/pydantic-ai",
+  "website": "https://pydantic.dev/docs/ai/pax/",
+  "authors": [
+    "Pydantic"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
+  "distribution": {
+    "uvx": {
+      "package": "pydantic-ai-pax==0.78.0",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
