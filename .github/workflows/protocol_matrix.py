@@ -243,6 +243,7 @@ def build_initialize_params() -> dict[str, Any]:
         },
         "clientCapabilities": {
             "terminal": True,
+            "auth": {"terminal": True},
             "fs": {
                 "readTextFile": True,
                 "writeTextFile": True,

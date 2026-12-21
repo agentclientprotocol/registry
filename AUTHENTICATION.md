@@ -74,7 +74,7 @@ Agents should declare Terminal Auth support with additional arguments and enviro
 
 - The `args` array specifies additional command-line arguments (e.g., `--setup`, `--login`)
 - The `env` object defines environment variables to pass to the process
-- These **replace** the default args/env for the agent during the setup flow
+- The client runs the agent's configured command with `args` appended, and sets `env` on top of the agent's environment, overriding variables with the same name
 - The agent should handle its interactive login flow separately from standard ACP operation
 
 ### Example Usage
@@ -86,7 +86,7 @@ my-agent serve --acp
 
 With Terminal Auth configured as `args: ["--setup"]`, the client would invoke:
 ```bash
-my-agent --setup
+my-agent serve --acp --setup
 ```
 
 The agent then presents its interactive authentication UI. Once setup is complete, the client can run the agent with its normal arguments.
