@@ -14,8 +14,7 @@
     "npx": {
       "package": "@qwen-code/qwen-code@0.30.9",
       "args": [
-        "--acp",
-        "--experimental-skills"
+        "--acp"
       ]
     }
   }
