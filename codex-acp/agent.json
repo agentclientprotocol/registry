@@ -17,10 +17,10 @@
     }
   },
   "preview": {
-    "version": "2.16.3-preview.7",
+    "version": "2.16.3-preview.9",
     "distribution": {
       "npx": {
-        "package": "@agentclientprotocol/codex-acp@2.16.3-preview.7"
+        "package": "@agentclientprotocol/codex-acp@2.16.3-preview.9"
       }
     }
   }
