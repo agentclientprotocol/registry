@@ -202,6 +202,15 @@ def find_all_agents(registry_dir: Path) -> list[tuple[Path, dict]]:
     return agents
 
 
+def _has_github_binary_archives(distribution: dict) -> bool:
+    """Return True if any binary target downloads its archive from GitHub."""
+    binary = distribution.get("binary", {})
+    return any(
+        isinstance(target, dict) and is_github_repo(target.get("archive", ""))
+        for target in binary.values()
+    )
+
+
 def fetch_distribution_versions(
     agent_id: str,
     distribution: dict,
@@ -246,12 +255,18 @@ def fetch_distribution_versions(
 
     if "binary" in distribution and is_github_repo(repository):
         versions = fetch(repository, lambda: get_github_release_versions(repository))
-        if not versions:
+        if versions is None:
             return {}, UpdateError(
                 agent_id,
                 f"Could not fetch GitHub releases for {repository}",
             )
-        source_versions["binary"] = PublishedVersions(versions, repository)
+        if versions:
+            source_versions["binary"] = PublishedVersions(versions, repository)
+        elif _has_github_binary_archives(distribution):
+            return {}, UpdateError(
+                agent_id,
+                f"Could not fetch GitHub releases for {repository}",
+            )
 
     return source_versions, None
 

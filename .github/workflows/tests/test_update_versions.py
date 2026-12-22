@@ -108,6 +108,75 @@ class TestCheckAgentVersionNonGitHubRepo:
         assert update.latest_version == "2.0.0"
         mock_gh_release_versions.assert_called_once_with("https://github.com/owner/repo")
 
+    @patch("update_versions.get_github_release_versions", return_value=set())
+    def test_github_repo_without_releases_and_non_github_archives_is_skipped(
+        self, mock_gh_release_versions
+    ):
+        """Skip binary agents hosted outside GitHub when their GitHub repo has no releases."""
+        agent_data = {
+            "id": "kiro",
+            "version": "3.13.0",
+            "repository": "https://github.com/kirodotdev/Kiro",
+            "distribution": {
+                "binary": {
+                    "darwin-aarch64": {
+                        "archive": "https://prod.download.cli.kiro.dev/stable/3.13.0/kirocli.tar.gz",
+                        "cmd": "./kirocli/bin/kiro-cli",
+                    }
+                }
+            },
+        }
+        update, error = check_agent_version(Path("kiro/agent.json"), agent_data)
+        assert update is None
+        assert error is None
+        mock_gh_release_versions.assert_called_once_with("https://github.com/kirodotdev/Kiro")
+
+    @patch("update_versions.get_github_release_versions", return_value=set())
+    def test_github_repo_without_releases_and_github_archives_errors(
+        self, _mock_gh_release_versions
+    ):
+        """Error when a GitHub-hosted binary agent has no published GitHub releases."""
+        agent_data = {
+            "id": "some-agent",
+            "version": "1.0.0",
+            "repository": "https://github.com/owner/repo",
+            "distribution": {
+                "binary": {
+                    "darwin-aarch64": {
+                        "archive": "https://github.com/owner/repo/releases/download/v1.0.0/agent.tar.gz",
+                        "cmd": "./agent",
+                    }
+                }
+            },
+        }
+        update, error = check_agent_version(Path("some-agent/agent.json"), agent_data)
+        assert update is None
+        assert error is not None
+        assert "Could not fetch GitHub releases" in error.error
+
+    @patch("update_versions.get_github_release_versions", return_value=None)
+    def test_github_repo_fetch_failure_with_non_github_archives_still_errors(
+        self, _mock_gh_release_versions
+    ):
+        """Still report fetch errors (None) even when binary archives are hosted outside GitHub."""
+        agent_data = {
+            "id": "kiro",
+            "version": "3.13.0",
+            "repository": "https://github.com/kirodotdev/Kiro",
+            "distribution": {
+                "binary": {
+                    "darwin-aarch64": {
+                        "archive": "https://prod.download.cli.kiro.dev/stable/3.13.0/kirocli.tar.gz",
+                        "cmd": "./kirocli/bin/kiro-cli",
+                    }
+                }
+            },
+        }
+        update, error = check_agent_version(Path("kiro/agent.json"), agent_data)
+        assert update is None
+        assert error is not None
+        assert "Could not fetch GitHub releases" in error.error
+
 
 class TestCheckAgentVersionMultiSourceResolution:
     """Test version resolution when multiple distribution sources disagree."""
