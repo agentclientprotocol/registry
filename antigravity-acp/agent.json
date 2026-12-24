@@ -1,7 +1,7 @@
 {
   "id": "antigravity-acp",
   "name": "Google Antigravity",
-  "version": "1.4.5",
+  "version": "1.6.2",
   "description": "Google\u2019s AI coding agent",
   "website": "https://antigravity.google/docs/ide/extensions",
   "authors": [
@@ -12,40 +12,58 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-1.4.5-darwin-arm64.zip",
-        "cmd": "./agy_acp_server.par",
-        "sha256": "886fff7767d08994ca39eb02c3d01a7532c7325a94aa33aaf52d52068733284f"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/darwin-arm/cli_mac_arm64.tar.gz",
+        "cmd": "./antigravity",
+        "sha256": "4efcdc73c64d8b4021f0eab2b448da902fad8d7398c632fc32de66964e82e59a",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       },
       "darwin-x86_64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-1.4.5-darwin-x86_64.zip",
-        "cmd": "./agy_acp_server.par",
-        "sha256": "b39f3573c03b9acb9df028853f647527f1f3133f32bd77e78b796e48a205114a"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/darwin-x64/cli_mac_x64.tar.gz",
+        "cmd": "./antigravity",
+        "sha256": "a721cb3281d1e503a5e176f2ad6747f163e4a9c89b2293fcc5b2105f1967c2e3",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       },
       "linux-x86_64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.4.5-linux-x86_64.zip",
-        "cmd": "./agy_acp_server.par",
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-x64/cli_linux_x64.tar.gz",
+        "cmd": "./antigravity",
         "args": [
-          "--uid="
+          "acp",
+          "--process-per-session"
         ],
-        "sha256": "923923a0d7dc8073f66cc6f78647a3107e3a7ee2b7e1a24df8b3927b5188013b"
+        "sha256": "5d27b2b25f8a142815bf412d9a0bbde5e0cba4839f04616e6032f142b190736a"
       },
       "linux-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.4.5-linux-arm64.zip",
-        "cmd": "./agy_acp_server.par",
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-arm/cli_linux_arm64.tar.gz",
+        "cmd": "./antigravity",
         "args": [
-          "--uid="
+          "acp",
+          "--process-per-session"
         ],
-        "sha256": "7d64246633ae094f67e3bbcd2d679e89048f91346d5339313336e7483f40f056"
+        "sha256": "857296f25ea145a2f435690a67bb9b5ffabcf1d6d9841be3d03a3a0cd0b25a69"
       },
       "windows-x86_64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/windows/agy-acp-server-1.4.5-windows-x86_64.zip",
-        "cmd": "./agy_acp_server.exe",
-        "sha256": "d24f4c73c9f96d4f44384e281c855a56c72d8eaa9c5b0fad7ccb1635c6b63f50"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/windows-x64/cli_windows_x64.exe",
+        "cmd": "./cli_windows_x64.exe",
+        "sha256": "3f01a04dff7563f0d88090016de55a3efcbc30fce91b129b0e74565474eb1054",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       },
       "windows-aarch64": {
-        "archive": "https://dl.google.com/agy-extensions/releases/windows/agy-acp-server-1.4.5-windows-arm64.zip",
-        "cmd": "./agy_acp_server.exe",
-        "sha256": "ab0a9aac8349e08ef289be6d16da8f89e3abe60eba5158032ef78c4a1220261c"
+        "archive": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/windows-arm/cli_windows_arm64.exe",
+        "cmd": "./cli_windows_arm64.exe",
+        "sha256": "ca742caff430143c711c7d8742351ec5a40683a6160f6b9649d47fb36ccc8e3e",
+        "args": [
+          "acp",
+          "--process-per-session"
+        ]
       }
     }
   }

@@ -1,0 +1,82 @@
+{
+  "id": "muse-code",
+  "name": "Muse Code",
+  "version": "1.5.5",
+  "description": "Meta's coding agent, built for Muse Spark",
+  "website": "https://dev.meta.ai/docs/muse-code",
+  "authors": [
+    "Meta"
+  ],
+  "license": "proprietary",
+  "license_url": "https://dev.meta.ai/legal/terms-of-service",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-macos",
+        "sha256": "5912277c370f588216b182d2df9b747cf0cfe019cb68d4b3ea5b4a4642bde272",
+        "cmd": "./muse",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      },
+      "darwin-x86_64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-macos",
+        "sha256": "090887eea7ddd74cad650fb4974d35492e21fcb2daabfda57f93570dcdfec41e",
+        "cmd": "./muse",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      },
+      "linux-aarch64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-linux",
+        "sha256": "ca1f71034563d1542d8a0d3a78cf1f2ecc1aa9342fa2976de66de3f04e102a13",
+        "cmd": "./muse",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      },
+      "linux-x86_64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-linux",
+        "sha256": "cd34211ca3e22a1847108c0ea2631a54f5e682b5c4ccda2312443685cde409af",
+        "cmd": "./muse",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      },
+      "windows-aarch64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-windows.exe",
+        "sha256": "6bb607ab39453283252582034f504776dbd9116da3563954b7ce68f1aedf8019",
+        "cmd": "./muse.exe",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      },
+      "windows-x86_64": {
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-windows.exe",
+        "sha256": "99312f8592c9cc94ff487e289b81b4828487a3832cbc926ccb214e3dec9445a4",
+        "cmd": "./muse.exe",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "MUSE_EXPERIMENTAL_ACP": "on"
+        }
+      }
+    }
+  }
+}

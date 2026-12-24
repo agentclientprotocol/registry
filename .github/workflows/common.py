@@ -18,10 +18,17 @@ class UpdateError(NamedTuple):
 
 
 class ResolvedAsset(NamedTuple):
-    """A release artifact with both its URL and digest already known."""
+    """A release artifact with both its URL and digest already known.
+
+    `cmd` and `args` are optional overrides for sources whose launch command
+    changes across releases. When `None`, `update_versions.py` preserves the
+    target's existing `cmd` or `args`; an empty `args` tuple removes `args`.
+    """
 
     archive_url: str
     sha256: str
+    cmd: str | None = None
+    args: tuple[str, ...] | None = None
 
 
 class PublishedVersions(NamedTuple):
