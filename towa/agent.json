@@ -1,0 +1,64 @@
+{
+  "id": "towa",
+  "name": "towa",
+  "version": "0.11.0",
+  "description": "An ACP-first coding harness for agents and automation",
+  "repository": "https://github.com/gfx-labs/towa",
+  "authors": [
+    "GFX Labs"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/gfx-labs/towa/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_darwin_arm64.tar.gz",
+        "sha256": "a0c3cefbd9f4cf6c03ca540ee0b309b22aa01b6d1b2619c5c4db811753062b9f",
+        "cmd": "./towa",
+        "args": [
+          "serve"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_darwin_amd64.tar.gz",
+        "sha256": "6b4dcd9e6f68a2987052882df0620a237f23ea2e54d34f6ccc0480d89704c3d0",
+        "cmd": "./towa",
+        "args": [
+          "serve"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_linux_arm64.tar.gz",
+        "sha256": "4445678ec9b9c0ecae3c58faedc95a5e6b19f9e1846925923e60b3f15a54db3a",
+        "cmd": "./towa",
+        "args": [
+          "serve"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_linux_amd64.tar.gz",
+        "sha256": "66de7aef2fd7de083e066341d998aa26f2dd90357778bfb376ce0ad3e52d460f",
+        "cmd": "./towa",
+        "args": [
+          "serve"
+        ]
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_windows_arm64.zip",
+        "sha256": "2e59bb1e3c6468e15567f6910c3888df28f56c6aa54fac088896f46b4b35e076",
+        "cmd": "./towa.exe",
+        "args": [
+          "serve"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/gfx-labs/towa/releases/download/v0.11.0/towa_0.11.0_windows_amd64.zip",
+        "sha256": "000fa84ff1b92667b1441e74bd23db76df92c72ebdf39542d7263e5a808971af",
+        "cmd": "./towa.exe",
+        "args": [
+          "serve"
+        ]
+      }
+    }
+  }
+}
