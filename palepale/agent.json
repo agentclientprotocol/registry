@@ -1,0 +1,34 @@
+{
+  "id": "palepale",
+  "name": "Palepale",
+  "version": "0.1.109",
+  "description": "Terminal coding agent with pay-as-you-go access to many models from one prepaid Palepale wallet.",
+  "website": "https://palepale.tech/docs/cli",
+  "authors": [
+    "Palepale"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "distribution": {
+    "binary": {
+      "linux-x86_64": {
+        "archive": "https://api.palepale.tech/cli/v0.1.109/palepale-x86_64-unknown-linux-musl",
+        "cmd": "./palepale-x86_64-unknown-linux-musl",
+        "args": ["t3", "--acp"],
+        "sha256": "cdd8d293601ec95da8ad3f36369ea69cd76876d5ec8290dcfc22510c24e8e41f"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://api.palepale.tech/cli/v0.1.109/palepale-x86_64-unknown-linux-musl",
+        "cmd": "./palepale-x86_64-unknown-linux-musl",
+        "args": ["t3", "--acp"],
+        "sha256": "cdd8d293601ec95da8ad3f36369ea69cd76876d5ec8290dcfc22510c24e8e41f"
+      },
+      "windows-x86_64": {
+        "archive": "https://api.palepale.tech/cli/v0.1.109/palepale-x86_64-pc-windows-msvc.exe",
+        "cmd": "./palepale-x86_64-pc-windows-msvc.exe",
+        "args": ["t3", "--acp"],
+        "sha256": "71c027d46d817ba94dbebae429355b9d1c16c617ad96d51938823d64bfe383b8"
+      }
+    }
+  }
+}
