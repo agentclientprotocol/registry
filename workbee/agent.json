@@ -1,0 +1,43 @@
+{
+  "id": "workbee",
+  "name": "WorkBee",
+  "version": "0.4.0",
+  "description": "Parallel worker-bee execution layer under a main agent: a single-binary Rust ACP agent dispatching sandboxed subagents through a shared local broker",
+  "repository": "https://github.com/smile-minecraft/WorkBee",
+  "license": "MIT OR Apache-2.0",
+  "license_url": "https://github.com/smile-minecraft/WorkBee/blob/main/LICENSE-MIT",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-aarch64-apple-darwin.tar.gz",
+        "sha256": "2bb21d9400a4c1c1b616e81ef1f7835811204c57e3bcc8ca0d02724e5481d035",
+        "cmd": "./workbee-aarch64-apple-darwin/workbee"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-x86_64-apple-darwin.tar.gz",
+        "sha256": "e1d05921b708ca414c9203fd9d38ffa6ea8bb1d92ea1c3b8d017431ec7f236e7",
+        "cmd": "./workbee-x86_64-apple-darwin/workbee"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "5ab599b4dc6f3c1cad4d60c1c1f6d5195d2ba604b6a1f202f9b993ed514c2923",
+        "cmd": "./workbee-aarch64-unknown-linux-gnu/workbee"
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "66f648702fbb61d760d35af47cdd13f43f41782faf301ccaf00e6ce0ef59da20",
+        "cmd": "./workbee-aarch64-unknown-linux-musl/workbee"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "2a57f31ed91f0843067d5be9111416f378db352afd5a3a5b31b0e40215eb801d",
+        "cmd": "./workbee-x86_64-unknown-linux-gnu/workbee"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/smile-minecraft/WorkBee/releases/download/v0.4.0/workbee-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "63e09e576c7906129c9643ea7721a346795af9c904025f1d06944704ffc30d87",
+        "cmd": "./workbee-x86_64-unknown-linux-musl/workbee"
+      }
+    }
+  }
+}

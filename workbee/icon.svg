@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <defs>
+    <clipPath id="b">
+      <ellipse cx="7.45" cy="9.05" rx="6.2" ry="5.15"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7.15 3.85C6.2 2.65 6.6 1.35 7.75 1.45C8.3 1.5 8.75 1.85 9.0 2.15"/>
+    <path d="M8.6 3.85C8.2 2.55 9.3 1.35 10.75 1.35C12.05 1.35 12.7 2.45 12.2 3.5C11.9 4.1 11.2 4.45 10.45 4.55"/>
+    <ellipse cx="7.45" cy="9.05" rx="6.2" ry="5.15"/>
+  </g>
+  <g clip-path="url(#b)" fill="currentColor">
+    <path d="M5.55 3.35A5.1 6.5 0 0 1 5.55 14.75L7.15 14.75A6.0 7.3 0 0 0 7.15 3.35Z"/>
+    <path d="M8.65 3.35A4.7 6.5 0 0 1 8.65 14.75L10.25 14.75A5.6 7.3 0 0 0 10.25 3.35Z"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="2.8" cy="8.1" r="0.56"/>
+    <circle cx="5.4" cy="8.1" r="0.56"/>
+    <path d="M13.55 8.3L15.3 9.05L13.55 9.8Z"/>
+    <ellipse cx="4.4" cy="14.35" rx="0.44" ry="0.58" transform="rotate(-14 4.4 14.35)"/>
+    <ellipse cx="5.7" cy="14.65" rx="0.44" ry="0.58" transform="rotate(-14 5.7 14.65)"/>
+    <ellipse cx="9.65" cy="14.5" rx="0.44" ry="0.54" transform="rotate(-26 9.65 14.5)"/>
+    <ellipse cx="10.9" cy="14.1" rx="0.44" ry="0.58" transform="rotate(-24 10.9 14.1)"/>
+  </g>
+  <path d="M3.5 9.05H4.7" fill="none" stroke="currentColor" stroke-width="0.78" stroke-linecap="round"/>
+</svg>
