@@ -1,0 +1,72 @@
+{
+  "id": "lumo-code",
+  "name": "Lumo Code",
+  "version": "0.6.10",
+  "description": "A privacy-first coding agent for your terminal, built on Proton Lumo",
+  "website": "https://proton.me/support/use-lumo-code-in-your-editor",
+  "authors": [
+    "Proton"
+  ],
+  "license": "GPL-3.0-or-later",
+  "license_url": "https://github.com/ProtonLumo/lumo-code/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-aarch64-apple-darwin.tar.gz",
+        "sha256": "0e6587cfb71b936e27cfb9275ddedc485a93f5b0c5ddf83cb26aaf92a7fb10e6",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-x86_64-apple-darwin.tar.gz",
+        "sha256": "3df19b3dd47c16ea37055825cfe562091daaf4be5ba24fad7379c74c46435bdc",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "aa122b0b75180e68f39d624b440e87f2009a49e67c3c064a412fa5c02cc1eac1",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "cd028831e78d2b9b7989f31078fe43cd9a105c22c0589266bccf1afccc02ba45",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "aa122b0b75180e68f39d624b440e87f2009a49e67c3c064a412fa5c02cc1eac1",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "cd028831e78d2b9b7989f31078fe43cd9a105c22c0589266bccf1afccc02ba45",
+        "cmd": "./lumo",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://lumo.protondownload.com/code/0.6.10/lumo-x86_64-pc-windows-msvc.zip",
+        "sha256": "e4eb91312596939c0faa09a07f735704a3d0ed0c3bd04635c2165054c92420e6",
+        "cmd": "./lumo.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
