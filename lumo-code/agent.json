@@ -3,6 +3,7 @@
   "name": "Lumo Code",
   "version": "0.6.10",
   "description": "A privacy-first coding agent for your terminal, built on Proton Lumo",
+  "repository": "https://github.com/ProtonLumo/lumo-code",
   "website": "https://proton.me/support/use-lumo-code-in-your-editor",
   "authors": [
     "Proton"
