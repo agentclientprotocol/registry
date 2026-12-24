@@ -49,10 +49,10 @@
     }
   },
   "preview": {
-    "version": "0.119.3-preview.13",
+    "version": "0.119.3-preview.14",
     "distribution": {
       "npx": {
-        "package": "@agentclientprotocol/claude-agent-acp@0.119.3-preview.13"
+        "package": "@agentclientprotocol/claude-agent-acp@0.119.3-preview.14"
       }
     }
   }
