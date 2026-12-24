@@ -1,0 +1,50 @@
+{
+  "id": "praex",
+  "name": "Praex",
+  "version": "0.1.94",
+  "description": "Open source coding agent that runs on its own post-trained open models or your own keys",
+  "repository": "https://github.com/ailucius/praex-cli",
+  "website": "https://praex.ai",
+  "authors": [
+    "Praex"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/ailucius/praex-cli/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/ailucius/praex-cli/releases/download/v0.1.94/praex-darwin-arm64.tar.gz",
+        "cmd": "./praex",
+        "args": [
+          "acp"
+        ],
+        "sha256": "3fd1ee3877617a8d0bb54eea7bf4556ab4bfcf12434af8888434a93aa25e00d7"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/ailucius/praex-cli/releases/download/v0.1.94/praex-darwin-x64.tar.gz",
+        "cmd": "./praex",
+        "args": [
+          "acp"
+        ],
+        "sha256": "b67e1fed0b716052c5ad5076acf715fdb912d1e9aa5f897b85b1523a4bd6ae91"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/ailucius/praex-cli/releases/download/v0.1.94/praex-linux-x64.tar.gz",
+        "cmd": "./praex",
+        "args": [
+          "acp"
+        ],
+        "sha256": "57ff4fff3747e04303b3e66c328e7603f99e3e10d300c29feb8cd472f6b3c008"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/ailucius/praex-cli/releases/download/v0.1.94/praex-windows-x64.zip",
+        "cmd": "./praex.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "b3970f11a12cddd665ef7e1422d40caac9b191b81e0178dc4be8013cf4a79ff3"
+      }
+    }
+  }
+}
