@@ -1,7 +1,7 @@
 {
   "id": "dots-acp",
   "name": "Dots ACP",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "An unofficial Agent Client Protocol adapter for OpenAI Dots.",
   "repository": "https://github.com/yahoohung/dots-acp",
   "authors": [
@@ -12,16 +12,16 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.4.0/dots-acp-0.4.0-darwin-aarch64.tar.gz",
-        "sha256": "86cc35100eb40d813e1f7423e949949a411efafd7162abf00e82d906b19d3e1d",
+        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.4.1/dots-acp-0.4.1-darwin-aarch64.tar.gz",
+        "sha256": "3763af615671fee6fa109b826df8f94ca012ab75baf388b6f6e007f13aa47d52",
         "cmd": "./dots-acp",
         "args": [
           "--isolated-profile"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.4.0/dots-acp-0.4.0-darwin-x86_64.tar.gz",
-        "sha256": "55e950b81adf29b86785df68ab5eb724582b2d55c7a25adbc263a0d7488762db",
+        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.4.1/dots-acp-0.4.1-darwin-x86_64.tar.gz",
+        "sha256": "7fe8ad71c4e68381dafe00d00f1cf6c149d7f687d5b6b1d2d55c2a8fdf56b7a1",
         "cmd": "./dots-acp",
         "args": [
           "--isolated-profile"
