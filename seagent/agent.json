@@ -1,0 +1,73 @@
+{
+  "id": "seagent",
+  "name": "SE Agent",
+  "version": "0.2.2",
+  "description": "Self-hosted AI agent in one Rust binary: any model, approval gates, sandboxed tools, built-in desktop VM",
+  "repository": "https://github.com/Noob-2006/System-Engineering-Agent",
+  "website": "https://github.com/Noob-2006/System-Engineering-Agent",
+  "authors": [
+    "The SE Agent Authors"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/Noob-2006/System-Engineering-Agent/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-aarch64-apple-darwin.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "fa0a7a38fe3466f901eeb189824d5ed1d0be72d7e18a70ce1d0a6813439fdaf3"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-x86_64-apple-darwin.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "44766f87a6cff0f2eaa076057c0aaca5055940cc52bd92f56471d4e58bf80ced"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-aarch64-unknown-linux-gnu.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "5557a40f3468c5dbe11f2aea90d18013a3f31857b129f229c3cc11496f94a068"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-x86_64-unknown-linux-gnu.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "47b2c5589ae1dd4f1733d04d5ce65f1fcbfd403204ef4eeb38b8dab8d61a45bb"
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-aarch64-unknown-linux-musl.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "65d9715d7e201a71d59db83ea4316a6bdd04043a87344e345bcef04109ee514f"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-x86_64-unknown-linux-musl.tar.gz",
+        "cmd": "./bin/seagent",
+        "args": [
+          "acp"
+        ],
+        "sha256": "894cdb3062257cabb09c64d29e008579b93d75a7b1d88c21f112cb76c7448fa5"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/Noob-2006/System-Engineering-Agent/releases/download/v0.2.2/seagent-x86_64-pc-windows-msvc.zip",
+        "cmd": "./bin/seagent.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "b99b692518bd5791e3e8832357d2b424fe01a876eea56bf014e047fa7803482c"
+      }
+    }
+  }
+}
