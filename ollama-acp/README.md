@@ -1,4 +1,4 @@
-# <img src="./icon.svg" alt="" width="32" height="32"> Ollama ACP
+# <img src="./icon.svg" alt="" width="32" height="32"> Ollama Agent
 
 A local, ACP-native coding agent for JetBrains IDEs backed by Ollama.
 

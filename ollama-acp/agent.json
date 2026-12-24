@@ -1,6 +1,6 @@
 {
   "id": "ollama-acp",
-  "name": "Ollama ACP",
+  "name": "Ollama Agent",
   "version": "0.1.2",
   "description": "A local, ACP-native coding agent for JetBrains IDEs backed by Ollama. It can inspect, edit, and test your code, run shell commands, and iterate until the task is done.",
   "repository": "https://github.com/chirag-ji/ollama-acp",
