@@ -1,0 +1,21 @@
+{
+  "id": "agentica",
+  "name": "Agentica",
+  "version": "1.6.5",
+  "description": "Lightweight Python AI agent framework and CLI with persistent memory, skills, and multi-provider support",
+  "repository": "https://github.com/shibing624/agentica",
+  "website": "https://shibing624.github.io/agentica",
+  "authors": [
+    "XuMing <xuming624@qq.com>"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/shibing624/agentica/blob/main/LICENSE",
+  "distribution": {
+    "uvx": {
+      "package": "agentica==1.6.5",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
