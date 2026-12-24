@@ -1,0 +1,21 @@
+{
+  "id": "eda",
+  "name": "Eda",
+  "version": "0.2.0",
+  "description": "Coding agent for your terminal and your editor, built on the Ed SDK. Sign in with Onde, or use a key for any OpenAI-compatible endpoint.",
+  "repository": "https://github.com/edagents/ed",
+  "website": "https://github.com/edagents/ed",
+  "authors": [
+    "Onde Inference"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "license_url": "https://github.com/edagents/ed/blob/main/LICENSE-MIT",
+  "distribution": {
+    "npx": {
+      "package": "@edagents/eda@0.2.0",
+      "args": [
+        "--acp"
+      ]
+    }
+  }
+}
