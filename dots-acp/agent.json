@@ -1,7 +1,7 @@
 {
   "id": "dots-acp",
   "name": "Dots",
-  "version": "0.5.1",
+  "version": "0.6.1",
   "description": "Hit your Codex usage limit? Keep building with ChatGPT Dots. Use your existing ChatGPT subscription to write code, build apps, fix bugs and automate tasks.",
   "repository": "https://github.com/yahoohung/dots-acp",
   "authors": [
@@ -12,16 +12,16 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.5.1/dots-acp-0.5.1-darwin-aarch64.tar.gz",
-        "sha256": "bcd6d6493ae20f55a290f82f4f192271945af15c2e19931ffc2a0a12dc74e8fa",
+        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.6.1/dots-acp-0.6.1-darwin-aarch64.tar.gz",
+        "sha256": "69a982fd9035c3ad018923e2a2731643b33e428d6f2bc31bd2b5d88cfcf9f828",
         "cmd": "./dots-acp",
         "args": [
           "--isolated-profile"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.5.1/dots-acp-0.5.1-darwin-x86_64.tar.gz",
-        "sha256": "613500276e5eab63549ffadc97c5eb405a86a5cfc47b0d7a39aea8b240c6973b",
+        "archive": "https://github.com/yahoohung/dots-acp/releases/download/v0.6.1/dots-acp-0.6.1-darwin-x86_64.tar.gz",
+        "sha256": "98ca18715d077632162c06cf8d366f384446ed97738fef1c35300c4f0dbe7b48",
         "cmd": "./dots-acp",
         "args": [
           "--isolated-profile"
