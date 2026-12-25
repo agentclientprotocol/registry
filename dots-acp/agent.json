@@ -2,7 +2,7 @@
   "id": "dots-acp",
   "name": "Dots",
   "version": "0.5.1",
-  "description": "An unofficial Agent Client Protocol adapter for OpenAI Dots.",
+  "description": "Hit your Codex usage limit? Keep building with ChatGPT Dots. Use your existing ChatGPT subscription to write code, build apps, fix bugs and automate tasks.",
   "repository": "https://github.com/yahoohung/dots-acp",
   "authors": [
     "yahoohung"
