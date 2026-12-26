@@ -1,0 +1,18 @@
+{
+  "id": "dsh-acp-idea",
+  "name": "DeepSeek Harness (IDEA)",
+  "version": "0.1.13",
+  "description": "ACP v1 bridge for DeepSeek Harness (dsh) with streaming, native diffs, Agent Presets, modes, slash commands, and JetBrains IDE support",
+  "repository": "https://github.com/zyggood/dsh-acp-idea",
+  "website": "https://github.com/zyggood/dsh-acp-idea#readme",
+  "authors": [
+    "Youcheng Zhang <zyggood@qq.com>"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/zyggood/dsh-acp-idea/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "dsh-acp-idea-cli@0.1.13"
+    }
+  }
+}
