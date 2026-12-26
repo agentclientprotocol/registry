@@ -1,0 +1,47 @@
+{
+  "authors": [
+    "Linnex <info@linnex.io>"
+  ],
+  "description": "AI coding agent for the IDE. It runs on the developer's machine and signs in through the browser.",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-darwin-universal.tar.gz",
+        "cmd": "./linnex-agent",
+        "sha256": "52260d15fd5c1224e70a9528ed43d4dd5cb5bd1a5764969fc5949ce3f1c4be08"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-darwin-universal.tar.gz",
+        "cmd": "./linnex-agent",
+        "sha256": "52260d15fd5c1224e70a9528ed43d4dd5cb5bd1a5764969fc5949ce3f1c4be08"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-linux-aarch64.tar.gz",
+        "cmd": "./linnex-agent",
+        "sha256": "ba09f40a960e3a4bb1cd6770f8665c6b36b7bf7a2560b5ee57ccae3f2f779d19"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-linux-x86_64.tar.gz",
+        "cmd": "./linnex-agent",
+        "sha256": "aebf3ad0f62e68a7d449d5c65014a112e72c5440fc492261e5cce2b99efecd7a"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-windows-aarch64.zip",
+        "cmd": "./linnex-agent.exe",
+        "sha256": "45ad3828ccd1050fbcbefe26cf285ed141130c5e67bdf1cf5747b332c79f5633"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-windows-x86_64.zip",
+        "cmd": "./linnex-agent.exe",
+        "sha256": "b2340af70781c9f31e53d8b9a5a26d691a7c835b6faba356680219266951cdab"
+      }
+    }
+  },
+  "icon": "./icon.svg",
+  "id": "linnex-agent",
+  "license": "Elastic-2.0",
+  "license_url": "https://www.elastic.co/licensing/elastic-license",
+  "name": "Linnex Agent",
+  "version": "0.4.0",
+  "website": "https://linnex.io"
+}
