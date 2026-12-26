@@ -1,0 +1,50 @@
+{
+  "id": "localix-cli",
+  "name": "Localix CLI",
+  "version": "0.13.0",
+  "description": "A lightweight coding agent for your terminal, editor and CI",
+  "repository": "https://github.com/localixai/localix-cli",
+  "website": "https://localix.ai/cli/",
+  "authors": [
+    "Localix Lab"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/localixai/localix-cli/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/localixai/localix-cli/releases/download/v0.13.0/localix-cli-aarch64-apple-darwin.tar.gz",
+        "cmd": "./llx",
+        "args": [
+          "acp"
+        ],
+        "sha256": "46eb9cf878d16eb92e206bc41801e5d166c8dc08f4b36e52bc77fa4d8950466e"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/localixai/localix-cli/releases/download/v0.13.0/localix-cli-x86_64-apple-darwin.tar.gz",
+        "cmd": "./llx",
+        "args": [
+          "acp"
+        ],
+        "sha256": "1a18cb37a82dac902d9b9617adfeeedc3c5a9160679abb8be4a27bdf22ba435b"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/localixai/localix-cli/releases/download/v0.13.0/localix-cli-aarch64-unknown-linux-gnu.tar.gz",
+        "cmd": "./llx",
+        "args": [
+          "acp"
+        ],
+        "sha256": "c42a0d39c61d06e8ffda09abeaa86675eac4eb73e9249f825fb8834785c75593"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/localixai/localix-cli/releases/download/v0.13.0/localix-cli-x86_64-unknown-linux-gnu.tar.gz",
+        "cmd": "./llx",
+        "args": [
+          "acp"
+        ],
+        "sha256": "2d730eb175819fc8577bdeea1bca13f5e92323c93c3d0afbe66b87dc698af9b9"
+      }
+    }
+  }
+}
