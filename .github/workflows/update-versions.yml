@@ -548,61 +548,25 @@ jobs:
         id: apply_artifact
         env:
           UPDATE_ARTIFACT_DIR: ${{ runner.temp }}/agent-updates
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import re
-          import shutil
-          import subprocess
-          import sys
-          from pathlib import Path
-
-          artifact_dir = Path(os.environ["UPDATE_ARTIFACT_DIR"])
-          base_sha = (artifact_dir / "base-sha.txt").read_text().strip()
-          if not re.fullmatch(r"[0-9a-f]{40}", base_sha):
-              print(f"Invalid artifact base SHA: {base_sha!r}", file=sys.stderr)
-              sys.exit(1)
-          current_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-          if current_sha != base_sha:
-              print(
-                  f"Update artifact was generated from {base_sha}, "
-                  f"but main is now {current_sha}; refusing to overwrite newer main.",
-                  file=sys.stderr,
-              )
-              sys.exit(1)
-
-          files = json.loads((artifact_dir / "files.json").read_text())
-          safe_files = []
-          for rel_path in files:
-              if not re.fullmatch(r"[a-z][a-z0-9-]*/agent\.json", rel_path):
-                  print(f"Unexpected artifact path: {rel_path}", file=sys.stderr)
-                  sys.exit(1)
-              source = artifact_dir / rel_path
-              if not source.is_file():
-                  print(f"Missing artifact file: {source}", file=sys.stderr)
-                  sys.exit(1)
-              destination = Path(rel_path)
-              shutil.copy2(source, destination)
-              safe_files.append(rel_path)
-
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"files={' '.join(safe_files)}", file=output)
-          PY
+          UPDATES_JSON: ${{ needs.verify-updates.outputs.verified_updates_json }}
+        run: python3 .github/workflows/apply_update_artifact.py
 
       - name: Install uv
+        if: steps.apply_artifact.outputs.files != ''
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
 
       # URLs of the committed agents were checked in verify-updates; the rest are unchanged from main
       - name: Validate registry build
+        if: steps.apply_artifact.outputs.files != ''
         env:
           SKIP_URL_VALIDATION: "1"
         run: uv run --with jsonschema .github/workflows/build_registry.py --dry-run
 
       - name: Generate commit message
+        if: steps.apply_artifact.outputs.files != ''
         id: commit_msg
         env:
-          UPDATES_JSON: ${{ needs.verify-updates.outputs.verified_updates_json }}
+          UPDATES_JSON: ${{ steps.apply_artifact.outputs.updates_json }}
         run: |
           # Generate summary of updates
           SUMMARY=$(echo "$UPDATES_JSON" | python3 -c "
@@ -637,6 +601,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Commit updated manifests
+        if: steps.apply_artifact.outputs.files != ''
         id: commit
         env:
           COMMIT_SUMMARY: ${{ steps.commit_msg.outputs.summary }}
