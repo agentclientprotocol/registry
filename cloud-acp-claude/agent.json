@@ -1,7 +1,7 @@
 {
   "id": "cloud-acp-claude",
   "name": "Claude Cloud (cloud-acp)",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Run, watch, and steer Claude Code Cloud (claude.ai/code) sessions from any ACP client.",
   "repository": "https://github.com/yosofbadr/cloud-acp",
   "website": "https://github.com/yosofbadr/cloud-acp#readme",
@@ -10,7 +10,7 @@
   "license_url": "https://github.com/yosofbadr/cloud-acp/blob/main/LICENSE",
   "distribution": {
     "npx": {
-      "package": "cloud-acp@0.4.1",
+      "package": "cloud-acp@0.5.0",
       "args": ["claude"]
     }
   }
