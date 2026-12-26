@@ -1,0 +1,16 @@
+{
+  "id": "spore-acp",
+  "name": "Spore",
+  "version": "0.1.0",
+  "description": "End-to-end encrypted distributed AI coding agent powered by Spore and Pi.",
+  "repository": "https://github.com/sporeintel/spore-acp",
+  "authors": ["Spore Intel"],
+  "license": "MIT",
+  "license_url": "https://github.com/sporeintel/spore-acp/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "npx": {
+      "package": "spore-acp@0.1.0"
+    }
+  }
+}
