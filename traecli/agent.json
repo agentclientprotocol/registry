@@ -1,0 +1,50 @@
+{
+  "id": "traecli",
+  "name": "TRAE CLI",
+  "version": "0.225.0",
+  "description": "TRAE CLI coding agent with native Agent Client Protocol support.",
+  "website": "https://www.trae.cn/",
+  "authors": ["TRAE"],
+  "license": "proprietary",
+  "license_url": "https://www.trae.cn/terms-of-service",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-darwin-aarch64.tar.gz",
+        "sha256": "b259b445473ba9928a69581e1d8565463a510898091d6eaebdaca5117c194816",
+        "cmd": "./bin/traecli",
+        "args": ["acp", "serve"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-darwin-x86_64.tar.gz",
+        "sha256": "7fbd93ac6af516fc25ac7ed87c3300048b287c7bb64126d7cfe388fb0580038e",
+        "cmd": "./bin/traecli",
+        "args": ["acp", "serve"]
+      },
+      "linux-aarch64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-linux-aarch64.tar.gz",
+        "sha256": "39cb37c4016f0fc38177580eb0f03da0df40ee6f18717f15cdbefe862db00194",
+        "cmd": "./bin/traecli",
+        "args": ["acp", "serve"]
+      },
+      "linux-x86_64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-linux-x86_64.tar.gz",
+        "sha256": "0c699970e4e2693840b34c7194a8739cfd5f8226717047851bdea79e9c127e7e",
+        "cmd": "./bin/traecli",
+        "args": ["acp", "serve"]
+      },
+      "windows-aarch64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-windows-aarch64.zip",
+        "sha256": "b534c7b63b9a9e756d1a1588b2ef8e65e8b2ee1f9f2604ef264fb3dd176ab1f8",
+        "cmd": "./bin/traecli.exe",
+        "args": ["acp", "serve"]
+      },
+      "windows-x86_64": {
+        "archive": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae-cli/v2/acp/releases/0.225.0/traecli-acp-windows-x86_64.zip",
+        "sha256": "7e4dd6c43be0dcbae33ed40483af1bb11c15e04e0dd4fe2022231afae06b8882",
+        "cmd": "./bin/traecli.exe",
+        "args": ["acp", "serve"]
+      }
+    }
+  }
+}
