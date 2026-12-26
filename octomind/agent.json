@@ -1,0 +1,62 @@
+{
+  "id": "octomind",
+  "name": "Octomind",
+  "version": "0.83.1",
+  "description": "Open-source, token-efficient coding agent runtime: one Rust binary, any model provider, MCP-native",
+  "repository": "https://github.com/muvon/octomind",
+  "website": "https://octomind.run",
+  "authors": [
+    "Muvon"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/muvon/octomind/blob/master/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/Muvon/octomind/releases/download/0.83.1/octomind-0.83.1-aarch64-apple-darwin.tar.gz",
+        "cmd": "./octomind",
+        "args": [
+          "acp",
+          "developer:general"
+        ],
+        "sha256": "01639e10d77854723b0e2618f57fa3e5914a86ba7c20137604d72c561139c5ef"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/Muvon/octomind/releases/download/0.83.1/octomind-0.83.1-aarch64-unknown-linux-musl.tar.gz",
+        "cmd": "./octomind",
+        "args": [
+          "acp",
+          "developer:general"
+        ],
+        "sha256": "5b552378bed69027d117bf6fb86169a3d8145f99dd54e281283c9e608596a529"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/Muvon/octomind/releases/download/0.83.1/octomind-0.83.1-x86_64-unknown-linux-musl.tar.gz",
+        "cmd": "./octomind",
+        "args": [
+          "acp",
+          "developer:general"
+        ],
+        "sha256": "208326e0be6b87a01bfe8302605ff3706b726c0401bf9f1eaf8a25cb71327728"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/Muvon/octomind/releases/download/0.83.1/octomind-0.83.1-aarch64-pc-windows-msvc.zip",
+        "cmd": "./octomind.exe",
+        "args": [
+          "acp",
+          "developer:general"
+        ],
+        "sha256": "89df12ed24cd81a2723d862f53a403a5c83d6873a71c6231f222aa9a82c61bfa"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/Muvon/octomind/releases/download/0.83.1/octomind-0.83.1-x86_64-pc-windows-msvc.zip",
+        "cmd": "./octomind.exe",
+        "args": [
+          "acp",
+          "developer:general"
+        ],
+        "sha256": "92538807b6e4ef4640b891d74e57bd1404673296ef153c061f16191c8b379639"
+      }
+    }
+  }
+}
