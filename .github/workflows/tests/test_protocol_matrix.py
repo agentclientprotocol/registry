@@ -1,5 +1,6 @@
 """Tests for protocol_matrix helper logic."""
 
+import json
 import os
 import stat
 import subprocess
@@ -17,6 +18,7 @@ from protocol_matrix import (
     format_capabilities,
     parse_agent_csv,
     probe_params_for_method,
+    probe_v2_initialize,
     render_markdown,
     request_with_timeout,
     response_exposes_models,
@@ -32,6 +34,7 @@ def make_record(
     version: str = "1.2.3",
     distribution: str = "npx",
     init_status: str = "success",
+    v2_init_status: str = "success",
     session_new_status: str = "success",
     list_status: str = "success",
     fork_status: str = "method_not_found",
@@ -49,6 +52,7 @@ def make_record(
         "website": None,
         "distribution": distribution,
         "initialize": {"status": init_status, "code": None, "message": None},
+        "v2Initialize": {"status": v2_init_status, "code": None, "message": None},
         "authMethods": ["agent"],
         "setModelSignal": set_model_signal,
         "sessionNew": {"status": session_new_status, "code": None, "message": None},
@@ -77,6 +81,7 @@ def test_build_initialize_params_matches_auth_probe_capabilities():
 
     assert params["protocolVersion"] == 1
     assert params["clientCapabilities"]["terminal"] is True
+    assert params["clientCapabilities"]["auth"] == {"terminal": True}
     assert params["clientCapabilities"]["_meta"] == {
         "terminal_output": True,
         "terminal-auth": True,
@@ -313,6 +318,36 @@ def test_request_with_timeout_keeps_no_response_when_process_stays_alive():
     assert message is None
 
 
+V2_INFO = {"info": {"name": "agent", "version": "1.0.0"}}
+V1_FIELDS = {"agentInfo": {"name": "agent", "version": "1.0.0"}, "agentCapabilities": {}}
+
+
+@pytest.mark.parametrize(
+    ("answer", "status"),
+    [
+        ({"result": {"protocolVersion": 2, **V2_INFO}}, "success"),
+        ({"result": {"protocolVersion": 1, **V1_FIELDS}}, "v1_fallback"),
+        ({"result": {"protocolVersion": 2, **V1_FIELDS}}, "invalid_response"),
+        ({"result": {"protocolVersion": 3, **V2_INFO}}, "invalid_response"),
+        ({"result": None}, "invalid_response"),
+        ({"error": {"code": -32602, "message": "missing clientInfo"}}, "invalid_params"),
+    ],
+)
+def test_probe_v2_initialize_classifies_the_answer(tmp_path, answer, status):
+    # The agent only answers a request with the v2 shape.
+    agent = f"""
+import json, sys
+request = json.loads(sys.stdin.readline())
+params = request["params"]
+assert params["protocolVersion"] == 2 and params["info"]["name"] and "clientInfo" not in params
+print(json.dumps({{"jsonrpc": "2.0", "id": request["id"], **json.loads({json.dumps(answer)!r})}}))
+"""
+
+    outcome = probe_v2_initialize([sys.executable, "-c", agent], tmp_path, dict(os.environ), 10)
+
+    assert outcome.status == status
+
+
 def test_feature_cell_formats_advertised_and_probe():
     cell = feature_cell(True, ProbeOutcome(status="invalid_params"))
     assert cell == "Y/yes"
@@ -348,6 +383,7 @@ def test_summarize_results_counts_statuses():
     assert summary["agentsProbedThisRun"] == 1
     assert summary["agentsReused"] == 0
     assert summary["initializeSuccess"] == 1
+    assert summary["v2InitializeSuccess"] == 1
     assert summary["sessionNewAuthRequired"] == 1
     assert summary["features"]["session/list"]["supported"] == 1
     assert summary["features"]["session/fork"]["authRequired"] == 1
@@ -391,7 +427,7 @@ def test_render_markdown_full_mode_contains_matrix_headers_and_signal_legend():
 
 
 def test_render_markdown_capabilities_mode_renders_capabilities_only_table():
-    records = [make_record(set_model_signal=True)]
+    records = [make_record(set_model_signal=True, v2_init_status="v1_fallback")]
     summary = summarize_results(records)
     md = render_markdown(
         records,
@@ -400,8 +436,11 @@ def test_render_markdown_capabilities_mode_renders_capabilities_only_table():
         "2026-03-06T12:00:00+00:00",
         table_mode="capabilities",
     )
-    header_line = md.split("```text\n", maxsplit=1)[1].splitlines()[0]
+    header_line, _, row = md.split("```text\n", maxsplit=1)[1].splitlines()[:3]
 
+    assert header_line.split()[3:5] == ["Init", "v2"]
+    assert row.split()[3:5] == ["ok", "v1"]
+    assert "- ACP v2 support: **0**" in md
     assert (
         "Legend: `Capabilities` lists the capabilities advertised in the `initialize` response"
         in md

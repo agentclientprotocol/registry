@@ -91,7 +91,7 @@ This is a registry of ACP (Agent Client Protocol) agents. The structure is:
 1. Scans directories for `agent.json` files
 2. Validates against `agent.schema.json` (JSON Schema)
 3. Validates icons (16x16 SVG, monochrome with `currentColor`)
-4. Aggregates into four views: `dist/registry.json`, `dist/registry-for-jetbrains.json`, `dist/registry-for-jetbrains-preview.json` and `dist/registry-for-jetbrains-air.json`
+4. Adds generated entries for legacy IDs listed in `COMPATIBILITY_IDS` (`registry_utils.py`) — these must not have their own directory — then aggregates into four views: `dist/registry.json`, `dist/registry-for-jetbrains.json`, `dist/registry-for-jetbrains-preview.json` and `dist/registry-for-jetbrains-air.json`
 5. Copies icons to `dist/<id>.svg`
 
 **CI/CD** (`.github/workflows/build-registry.yml`):
@@ -145,6 +145,7 @@ Shared helpers live in `.github/workflows/registry_utils.py`: `semver_sort_key`,
 - `registry_utils.py`: version-string helpers (`is_prerelease`, `normalize_release_version`, `semver_sort_key`, etc.), also dependency-free
 - `github_api.py`: the shared HTTP fetch primitive (`make_request`) plus GitHub Releases lookups (`get_github_release_versions`, `get_github_release_digests`, `is_github_repo`)
 - `jsonl_feed.py`: a generic fetch of the tail of an append-only `.jsonl` feed (`fetch_jsonl_tail`) — no assumption about record field names
+- `strict_http.py`: requests that never follow redirects (`open_url`, `head`), for custom sources that check every URL against an allowlist
 - `custom_agent_sources/`: per-`(agent_id, channel)` overrides for agents whose releases aren't discoverable through npm, PyPI, or GitHub Releases
 
 **Custom agent sources.** Some agents publish releases somewhere the standard npm/PyPI/GitHub-releases checkers can't reach — e.g. Junie's preview (nightly) channel, which appends one JSON line per platform per release to a growing `.jsonl` file. For these, `update_versions.py` declares a visible `CUSTOM_AGENT_SOURCES: dict[tuple[str, str], CustomSourceFn]` table mapping `(agent_id, channel)` to an override function. Each override takes the agent's parsed `agent.json` and returns `(LatestRelease | None, UpdateError | None)` — it only *reports* the latest release it can find; it never compares that against the agent's current version or decides whether it counts as an update. `resolve_update()` in `update_versions.py` does that comparison identically for every source, standard or custom, so the "is this newer" logic lives in exactly one place.

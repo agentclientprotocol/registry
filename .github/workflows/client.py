@@ -242,6 +242,7 @@ def run_auth_check(
                 "clientInfo": {"name": "ACP Registry Validator", "version": "1.0.0"},
                 "clientCapabilities": {
                     "terminal": True,
+                    "auth": {"terminal": True},
                     "fs": {
                         "readTextFile": True,
                         "writeTextFile": True,
