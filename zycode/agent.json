@@ -1,0 +1,42 @@
+{
+  "id": "zycode",
+  "name": "zycode",
+  "version": "1.7.0",
+  "description": "Python implementation of pi on LangChain: coding agent with workflows, sub-agents, extensions",
+  "repository": "https://github.com/zy1233/zycode",
+  "website": "https://zycode.dev",
+  "authors": [
+    "zy1233"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/zy1233/zycode/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "linux-x86_64": {
+        "archive": "https://github.com/zy1233/zycode/releases/download/v1.7.0/zycode-agent-linux-x86_64-1.7.0.tar.gz",
+        "sha256": "04252e3eac56dfc00eb0d0297c265c0ad5703387ca5e75f4a42908848c946b91",
+        "cmd": "./zycode-agent"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/zy1233/zycode/releases/download/v1.7.0/zycode-agent-linux-aarch64-1.7.0.tar.gz",
+        "sha256": "f0c83c3a103793bf27d7b1c29387c0a408911ce17ee8fdf1061aeddcd2cb136f",
+        "cmd": "./zycode-agent"
+      },
+      "darwin-aarch64": {
+        "archive": "https://github.com/zy1233/zycode/releases/download/v1.7.0/zycode-agent-darwin-aarch64-1.7.0.tar.gz",
+        "sha256": "535c32d8e806e49b94a36e4f3cfcaaaa87b87966c1b157a6db1fd7f395cbd266",
+        "cmd": "./zycode-agent"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/zy1233/zycode/releases/download/v1.7.0/zycode-agent-darwin-x86_64-1.7.0.tar.gz",
+        "sha256": "b30f3c8a63175963569117ef516d4376d2dd204a83034332bdec0514810c2dd4",
+        "cmd": "./zycode-agent"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/zy1233/zycode/releases/download/v1.7.0/zycode-agent-windows-x86_64-1.7.0.zip",
+        "sha256": "adf0368b230d37988071ad0cb70d5360f251bd6b9eb999ca39ddeb5ad5135ba8",
+        "cmd": "./zycode-agent.exe"
+      }
+    }
+  }
+}
