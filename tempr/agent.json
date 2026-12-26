@@ -1,0 +1,50 @@
+{
+  "id": "tempr",
+  "name": "Tempr",
+  "version": "0.9.31",
+  "description": "Tempr's coding agent, on your own AI provider keys",
+  "website": "https://temprhq.io/docs/cli-editors",
+  "authors": ["Tempr"],
+  "license": "proprietary",
+  "license_url": "https://temprhq.io/eula",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-osx-arm64.tar.gz",
+        "sha256": "8b5b37cd563c48bf52eabf3ef33f9a6c8704011a127769e35559fd43145bd902",
+        "cmd": "./tempr",
+        "args": ["acp"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-osx-x64.tar.gz",
+        "sha256": "57a9e3c01462d772e3a3fa89a2704695504d02a2ca38d4542676e9f0e948b584",
+        "cmd": "./tempr",
+        "args": ["acp"]
+      },
+      "linux-aarch64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-linux-arm64.tar.gz",
+        "sha256": "aac681e827367d1a65b57c2af77aa64e52a6f16cf29cc0e701f1320f40f8bed4",
+        "cmd": "./tempr",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-linux-x64.tar.gz",
+        "sha256": "02037ec9d84cae030083cce5c8ff8c5d90beaa9a1d045f00c9dd81985d04826f",
+        "cmd": "./tempr",
+        "args": ["acp"]
+      },
+      "windows-aarch64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-win-arm64.zip",
+        "sha256": "d744005784f0a77ed53a8cae2c8618ad7824e567fb0784f5dcb0158cc397de06",
+        "cmd": "./tempr.exe",
+        "args": ["acp"]
+      },
+      "windows-x86_64": {
+        "archive": "https://temprhq.io/cli/v0.9.31/tempr-0.9.31-win-x64.zip",
+        "sha256": "f49486b2307e908f7572797a27369bc2d5f5c192175f500e5a5161d8f757f03f",
+        "cmd": "./tempr.exe",
+        "args": ["acp"]
+      }
+    }
+  }
+}
