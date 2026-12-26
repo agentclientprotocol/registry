@@ -1,0 +1,41 @@
+{
+  "id": "typ0",
+  "name": "typ0",
+  "version": "0.2.1",
+  "description": "A lightweight terminal coding agent written in Blood with support for local models via Ollama and hosted models via Vercel AI Gateway.",
+  "repository": "https://github.com/galfrevn/typ0",
+  "website": "https://typ0.sh",
+  "authors": [
+    "Valentín Galfré"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/galfrevn/typ0/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/galfrevn/typ0/releases/download/v0.2.1/typ0-macos-arm64",
+        "sha256": "cb8bed9cf882802b9ffe9a13e4c7ee084531c0a92847770aca11a03e2f331a34",
+        "cmd": "./typ0-macos-arm64",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/galfrevn/typ0/releases/download/v0.2.1/typ0-linux-arm64",
+        "sha256": "2038cc60aa8bb1c209c52bb66b8d172d310db2a240f6442bfe684c830e74c1c0",
+        "cmd": "./typ0-linux-arm64",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/galfrevn/typ0/releases/download/v0.2.1/typ0-linux-x86_64",
+        "sha256": "725f2a19539607ecf4b05250f9723d516973ca50ba4ac5bb5d7c20e3e0a28801",
+        "cmd": "./typ0-linux-x86_64",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
