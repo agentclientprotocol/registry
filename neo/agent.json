@@ -1,0 +1,49 @@
+{
+  "id": "neo",
+  "name": "Neo",
+  "version": "1.18.0",
+  "description": "Self-hosted agent for any model: edits, commands and plans under your approval",
+  "repository": "https://github.com/NikkoAKstd/neo",
+  "website": "https://github.com/NikkoAKstd/neo",
+  "authors": [
+    "NikkoAKstd"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/NikkoAKstd/neo/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "linux-aarch64": {
+        "archive": "https://github.com/NikkoAKstd/neo/releases/download/v1.18.0/neo-v1.18.0-aarch64-linux.tar.gz",
+        "sha256": "b64f3324e2fac65734c4fe6d83e4a8f13ec33c06a44c998f5caa65fea93020b8",
+        "cmd": "./bin/neo",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-aarch64": {
+        "archive": "https://github.com/NikkoAKstd/neo/releases/download/v1.18.0/neo-v1.18.0-aarch64-macos.tar.gz",
+        "sha256": "40c8f56ab7a45a323b4384205ffa99bd3de35f4267b74ad68a77499dcab2f271",
+        "cmd": "./bin/neo",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/NikkoAKstd/neo/releases/download/v1.18.0/neo-v1.18.0-x86_64-linux.tar.gz",
+        "sha256": "d7974e4a95a8c26f1748a2f39531d23efde1b98a649e66d0b3d0da54e4425455",
+        "cmd": "./bin/neo",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/NikkoAKstd/neo/releases/download/v1.18.0/neo-v1.18.0-x86_64-macos.tar.gz",
+        "sha256": "7018d38f7a778f9d796cf6e1c0d74783223ef663db125535e4c64a5c7149837a",
+        "cmd": "./bin/neo",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
