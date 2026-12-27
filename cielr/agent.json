@@ -1,0 +1,40 @@
+{
+  "id": "cielr",
+  "name": "cielR",
+  "version": "0.2.0",
+  "description": "Small coding agent in Rust that runs on a Claude or ChatGPT subscription, or on an API key",
+  "repository": "https://github.com/ashx-j/cielr",
+  "authors": [
+    "ashx-j"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/ashx-j/cielr/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "linux-x86_64": {
+        "archive": "https://github.com/ashx-j/cielr/releases/download/v0.2.0/cielr-linux-x86_64.tar.gz",
+        "sha256": "86e6ec2e10d1438e889c7283234cfea81a4b98ed700fb058995930c6abf5bd46",
+        "cmd": "./cielr",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/ashx-j/cielr/releases/download/v0.2.0/cielr-linux-x86_64.tar.gz",
+        "sha256": "86e6ec2e10d1438e889c7283234cfea81a4b98ed700fb058995930c6abf5bd46",
+        "cmd": "./cielr",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/ashx-j/cielr/releases/download/v0.2.0/cielr-windows-x86_64.zip",
+        "sha256": "3a721307f8cfba21290615551cf9b879319e08114c8235b249f4ec0ca79c530f",
+        "cmd": "./cielr.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
