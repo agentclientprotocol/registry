@@ -1,0 +1,20 @@
+{
+  "id": "command-code",
+  "name": "Command Code",
+  "version": "1.100.3",
+  "description": "Coding agent that continuously learns your coding taste. Best coding agent for open models.",
+  "website": "https://commandcode.ai/docs",
+  "authors": [
+    "Command Code"
+  ],
+  "license": "proprietary",
+  "license_url": "https://commandcode.ai/terms",
+  "distribution": {
+    "npx": {
+      "package": "command-code@1.100.3",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
