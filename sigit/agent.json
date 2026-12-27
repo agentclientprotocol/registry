@@ -1,7 +1,7 @@
 {
   "id": "sigit",
   "name": "siGit Code",
-  "version": "1.7.12",
+  "version": "1.7.13",
   "description": "Local-first coding agent. Runs entirely on your machine with optional on-device LLM inference via Onde.",
   "repository": "https://github.com/getsigit/sigit",
   "website": "https://github.com/getsigit/sigit",
@@ -13,38 +13,38 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-macos-arm64.tar.gz",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-macos-arm64.tar.gz",
         "cmd": "./sigit",
-        "sha256": "5a29ebf9d38f32be03497d739bb1292ce716fbcdba85630b228ebbefd2f744d1"
+        "sha256": "00ad9bf74df917340e20991d103989718ebe2c05041046c408f04b26deed4f27"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-macos-amd64.tar.gz",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-macos-amd64.tar.gz",
         "cmd": "./sigit",
-        "sha256": "025831df729885994a1cdca782fd9ccc4d8e1ec57c8dfa7e98cc79f0993701de"
+        "sha256": "ce1b436fc38fc263f15ee96741dd3b5f03a3ac8e13b3ee921612ec3a313ca2fe"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-linux-arm64",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-linux-arm64",
         "cmd": "./sigit-linux-arm64",
-        "sha256": "9e213063353ec9d5f28a53c6cd9ce05e1713d5bab6515addfe5632fc51d94c09"
+        "sha256": "1d231da1a643ba51651c80354cb2c1c937cdaefae65f38e594dbd6edf70e3fa6"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-linux-amd64",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-linux-amd64",
         "cmd": "./sigit-linux-amd64",
-        "sha256": "193a67aea7b32ba641c865a180ad49ed30d407d7ce05af25ea6aba8b785d1e58"
+        "sha256": "0ec49b17f310fd3607b03c507f513f9d673868578916549b8494fd52a4198cea"
       },
       "windows-aarch64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-win-arm64.exe",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-win-arm64.exe",
         "cmd": "./sigit-win-arm64.exe",
-        "sha256": "206cb3b2656e68205f02796df5ed0524c90c8e3f030a4d02b4677297ed563bc4"
+        "sha256": "34163dca6ae6e99de01d04527739f681a32fc6068e7a1a02b33a73df2bfa6ecf"
       },
       "windows-x86_64": {
-        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.12/sigit-win-amd64.exe",
+        "archive": "https://github.com/getsigit/sigit/releases/download/v1.7.13/sigit-win-amd64.exe",
         "cmd": "./sigit-win-amd64.exe",
-        "sha256": "e870e45c3b921ed0c70700e7dfadc4ecfb12456f623dc63732291f6c1aaf2762"
+        "sha256": "962048fc9962407701bd62b6a9cb61035e823055b7b5730e4fb5caac94490e1d"
       }
     },
     "npx": {
-      "package": "@smbcloud/sigit@1.7.12"
+      "package": "@smbcloud/sigit@1.7.13"
     }
   }
 }
