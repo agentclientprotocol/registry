@@ -1,6 +1,6 @@
-# ACP Protocol Adaptation Matrix — 2026-12-27
+# ACP Protocol Adaptation Matrix — 2026-12-28
 
-_Generated at 2026-12-27T11:50:32+00:00_
+_Generated at 2026-12-28T14:24:06+00:00_
 
 - Agents in report: **43**
 - Probed this run: **43**
@@ -39,13 +39,13 @@ github-copilot-cli  1.0.129     npx     ok        v1       terminal             
 gitlab-duo          10.11.0     binary  ok        v1       agent                     loadSession, session/list, session/resume              
 glm-acp-agent       1.21.1      npx     ok        v1       agent, env_var            loadSession, session/list, session/fork, session/resume
 goose               1.64.0      binary  ok        v1       agent                     loadSession, session/list                              
-grok-build          1.0.121     npx     ok        v1       agent                     loadSession, session/list, session/resume              
+grok-build          1.0.122     npx     ok        v1       agent                     loadSession, session/list, session/resume              
 harn                0.10.205    binary  ok        v1       agent                     loadSession, session/list, session/resume              
 junie               4327.12.0   binary  ok        v1       agent, terminal           loadSession, session/list, session/fork, session/resume
 kilo                7.8.32      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
 kimchi              1.70.1      binary  ok        v1       agent, terminal           loadSession, session/list, session/fork, session/resume
 kimi                1.52.0      binary  ok        v1       terminal                  loadSession, session/list, session/resume              
-kimi-code           2.11.0      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
+kimi-code           2.11.1      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
 kiro                3.14.0      binary  ok        v1       terminal                  -                                                      
 minimax-code        0.9.2       npx     ok        v1       env_var, terminal         loadSession, session/list, session/fork, session/resume
 mistral-vibe        3.2.8       binary  ok        v1       agent, terminal           loadSession, session/list, session/fork, session/resume
@@ -56,8 +56,8 @@ opencode-v2         2.6.7       binary  ok        v1       terminal             
 pi-acp              0.0.36      npx     ok        v1       terminal                  loadSession, session/list                              
 poolside            1.0.16      binary  ok        v1       terminal                  loadSession, session/list                              
 qoder               1.2.6       npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
-qwen-code           0.32.0      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
-sigit               1.7.12      npx     ok        v1       agent                     loadSession, session/list, session/fork, session/resume
+qwen-code           0.33.1      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
+sigit               1.7.13      npx     ok        v1       agent                     loadSession, session/list, session/fork, session/resume
 stakpak             0.3.88      binary  ok        v1       agent                     loadSession                                            
 ```
 
@@ -68,5 +68,5 @@ stakpak             0.3.88      binary  ok        v1       agent                
 | `session/list` | 30 | 7 | 4 | 2 |
 | `session/fork` | 14 | 8 | 15 | 6 |
 | `session/resume` | 16 | 13 | 10 | 4 |
-| `session/stop` | 0 | 1 | 39 | 3 |
+| `session/stop` | 0 | 1 | 38 | 4 |
 | `session/set_model` | 19 | 3 | 17 | 4 |
