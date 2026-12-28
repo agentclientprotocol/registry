@@ -1,0 +1,45 @@
+{
+  "id": "perplexity-computer-acp",
+  "name": "Perplexity Computer",
+  "version": "0.1.0",
+  "description": "ACP v1 adapter for the official Perplexity Computer CLI coding agent",
+  "repository": "https://github.com/IchenDEV/perplexity-computer-acp",
+  "website": "https://github.com/IchenDEV/perplexity-computer-acp",
+  "authors": ["IchenDEV"],
+  "license": "MIT",
+  "license_url": "https://github.com/IchenDEV/perplexity-computer-acp/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/IchenDEV/perplexity-computer-acp/releases/download/v0.1.0/perplexity-computer-acp-darwin-aarch64.tar.gz",
+        "sha256": "07b23d40b0736d90c55ee33255100b9e3877d1eed448be072e6f6ff4303f4577",
+        "cmd": "./perplexity-computer-acp",
+        "args": ["--stdio"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/IchenDEV/perplexity-computer-acp/releases/download/v0.1.0/perplexity-computer-acp-darwin-x86_64.tar.gz",
+        "sha256": "a1bab50c3f0557864e35073b3f18d39664f4e904e3e896994cce6926a87cd056",
+        "cmd": "./perplexity-computer-acp",
+        "args": ["--stdio"]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/IchenDEV/perplexity-computer-acp/releases/download/v0.1.0/perplexity-computer-acp-linux-aarch64.tar.gz",
+        "sha256": "1d8fa58223d919c3f7538b2f6fc5895f2433a53d82ecd3acd9e5caeda07d1f8e",
+        "cmd": "./perplexity-computer-acp",
+        "args": ["--stdio"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/IchenDEV/perplexity-computer-acp/releases/download/v0.1.0/perplexity-computer-acp-linux-x86_64.tar.gz",
+        "sha256": "57334c9dab19a30124b23fc3777687efb8dfb82b7579b8669956ccac31817ea7",
+        "cmd": "./perplexity-computer-acp",
+        "args": ["--stdio"]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/IchenDEV/perplexity-computer-acp/releases/download/v0.1.0/perplexity-computer-acp-windows-x86_64.zip",
+        "sha256": "37c82a61c426918f7f53c033b02213df3d3f53118441b65a731c3acbde4d95d9",
+        "cmd": "perplexity-computer-acp.exe",
+        "args": ["--stdio"]
+      }
+    }
+  }
+}
