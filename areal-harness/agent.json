@@ -1,7 +1,7 @@
 {
   "id": "areal-harness",
   "name": "AReaL Harness",
-  "version": "0.1.33",
+  "version": "0.1.40",
   "description": "An open-source coding agent with persistent sessions, tool execution and multi-agent collaboration.",
   "repository": "https://github.com/areal-project/AReaL-Harness",
   "website": "https://github.com/areal-project/AReaL-Harness/blob/main/docs/guides/clients.en.md",
@@ -10,14 +10,14 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.33/areal-harness-v0.1.33-aarch64-apple-darwin.tar.gz",
-        "sha256": "841b79f807fe0214dda6f53fac83e0be840507fdd44ff25306f01bc97537a0a2",
+        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.40/areal-harness-v0.1.40-aarch64-apple-darwin.tar.gz",
+        "sha256": "1f92d898ee5ed4e4bdfc2af4cecc7b86d0f0ac7de1ad71e1b519adb3bd9c7b8f",
         "cmd": "./areal/bin/areal",
         "args": ["acp"]
       },
       "linux-x86_64": {
-        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.33/areal-harness-v0.1.33-x86_64-unknown-linux-gnu.tar.gz",
-        "sha256": "7c6621ac286bc83f73fca2b21f218a3889493293758920c7c4c207d967eb6788",
+        "archive": "https://github.com/areal-project/AReaL-Harness/releases/download/v0.1.40/areal-harness-v0.1.40-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "c2ac9143582268901d4bbf7f1839462da2d230435beb2459be7cb42de1870d9c",
         "cmd": "./areal/bin/areal",
         "args": ["acp"]
       }
