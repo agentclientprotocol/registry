@@ -1,0 +1,44 @@
+{
+  "id": "blitz",
+  "name": "Blitz",
+  "version": "1.5.3",
+  "description": "AI coding agent for your workspace with multi-agent workflows, model tiering, and ACP support",
+  "repository": "https://github.com/retail-cortex/blitz",
+  "authors": ["Retail Cortex"],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/retail-cortex/blitz/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/retail-cortex/blitz/releases/download/v1.5.3/blitz_1.5.3_darwin_arm64.tar.gz",
+        "sha256": "354d1a0230f9e92273ad4fdc205e51a702bf340863334c217b67d1bc87324f31",
+        "cmd": "./blitz",
+        "args": ["acp"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/retail-cortex/blitz/releases/download/v1.5.3/blitz_1.5.3_darwin_amd64.tar.gz",
+        "sha256": "5c315c7ed0c3735ed8ceee142d7df28dcbab8f2a52aa0fd5ccb44e0f0b106f04",
+        "cmd": "./blitz",
+        "args": ["acp"]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/retail-cortex/blitz/releases/download/v1.5.3/blitz_1.5.3_linux_arm64.tar.gz",
+        "sha256": "0616a01113c43dac70c269f01af02d7803b9bb83f949806af8f9fb083e6e28f0",
+        "cmd": "./blitz",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/retail-cortex/blitz/releases/download/v1.5.3/blitz_1.5.3_linux_amd64.tar.gz",
+        "sha256": "8b3cb80e9340e2855a8a23bc8b40500a98e736e63d6841832e8f3ec7508b8aa0",
+        "cmd": "./blitz",
+        "args": ["acp"]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/retail-cortex/blitz/releases/download/v1.5.3/blitz_1.5.3_windows_amd64.zip",
+        "sha256": "1f00068a8cb3fce0f93a1fbde09ea841b67925250bb942b29922d251df176138",
+        "cmd": "blitz.exe",
+        "args": ["acp"]
+      }
+    }
+  }
+}
