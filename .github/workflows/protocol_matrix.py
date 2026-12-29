@@ -7,6 +7,7 @@ without user login by:
 2. Running `initialize`
 3. Running a basic `session/new` check
 4. Probing selected unstable methods
+5. Asking a fresh process for ACP v2
 
 Outputs:
 - .protocol-matrix/snapshots/YYYY-MM-DD.json
@@ -243,6 +244,7 @@ def build_initialize_params() -> dict[str, Any]:
         },
         "clientCapabilities": {
             "terminal": True,
+            "auth": {"terminal": True},
             "fs": {
                 "readTextFile": True,
                 "writeTextFile": True,
@@ -253,6 +255,33 @@ def build_initialize_params() -> dict[str, Any]:
             },
         },
     }
+
+
+def build_v2_initialize_params() -> dict[str, Any]:
+    """Build an ACP v2 initialize payload."""
+    return {
+        "protocolVersion": 2,
+        "info": {
+            "name": "ACP Registry Protocol Matrix",
+            "version": "0.1.0",
+        },
+        "capabilities": {"auth": {"terminal": {}}},
+    }
+
+
+def classify_v2_result(result: Any) -> ProbeOutcome:
+    """Classify the `initialize` result of an agent that was asked for ACP v2."""
+    fields = result if isinstance(result, dict) else {}
+    version = fields.get("protocolVersion")
+    if version == 1:
+        return ProbeOutcome(status="v1_fallback")
+    # `info` is required in v2; v1 calls it `agentInfo`.
+    if version == 2 and isinstance(fields.get("info"), dict):
+        return ProbeOutcome(status="success")
+    return ProbeOutcome(
+        status="invalid_response",
+        message=short_message(f"protocolVersion {version!r} with fields {sorted(fields)}"),
+    )
 
 
 def response_exposes_models(message: dict[str, Any] | None) -> bool:
@@ -536,6 +565,8 @@ def status_short(status: str) -> str:
         "decode_error": "decode",
         "process_error": "proc_err",
         "not_probed": "-",
+        "v1_fallback": "v1",
+        "invalid_response": "invalid",
     }
     return mapping.get(status, "err")
 
@@ -590,6 +621,7 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
         "agentsProbedThisRun": 0,
         "agentsReused": 0,
         "initializeSuccess": 0,
+        "v2InitializeSuccess": 0,
         "sessionNewAuthRequired": 0,
         "features": {},
     }
@@ -611,6 +643,9 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
         init_status = record["initialize"]["status"]
         if init_status == "success":
             summary["initializeSuccess"] += 1
+
+        if record["v2Initialize"]["status"] == "success":
+            summary["v2InitializeSuccess"] += 1
 
         session_new_status = record["sessionNew"]["status"]
         if session_new_status == "auth_required":
@@ -651,7 +686,14 @@ def render_markdown(
         f"- Probed this run: **{summary['agentsProbedThisRun']}**",
         f"- Reused unchanged versions: **{summary['agentsReused']}**",
         f"- `initialize` success: **{summary['initializeSuccess']}**",
+        f"- ACP v2 support: **{summary['v2InitializeSuccess']}**",
         (f"- `session/new` returned `auth_required`: **{summary['sessionNewAuthRequired']}**"),
+        "",
+        (
+            "`v2` is the answer to an `initialize` request for ACP v2: `ok` (v2), "
+            "`v1` (the agent selected v1), `invalid` (the response doesn't match a version "
+            "the client asked for), or an error."
+        ),
         "",
     ]
 
@@ -701,6 +743,7 @@ def render_markdown(
                     version_cell,
                     record["distribution"],
                     status_short(record["initialize"]["status"]),
+                    status_short(record["v2Initialize"]["status"]),
                     auth_cell,
                     format_capabilities(caps),
                 ]
@@ -715,6 +758,7 @@ def render_markdown(
                 version_cell,
                 record["distribution"],
                 status_short(record["initialize"]["status"]),
+                status_short(record["v2Initialize"]["status"]),
                 auth_cell,
                 status_short(record["sessionNew"]["status"]),
                 format_capabilities(caps),
@@ -729,13 +773,14 @@ def render_markdown(
             ]
         )
 
-    table_headers = ["Agent", "Version", "Dist", "Init", "Auth", "Capabilities"]
+    table_headers = ["Agent", "Version", "Dist", "Init", "v2", "Auth", "Capabilities"]
     if table_mode == "full":
         table_headers = [
             "Agent",
             "Version",
             "Dist",
             "Init",
+            "v2",
             "Auth",
             "session/new",
             "Capabilities",
@@ -817,6 +862,43 @@ def ensure_binary_executable(cmd: list[str], dist_type: str) -> ProbeOutcome | N
     return None
 
 
+def spawn_agent(cmd: list[str], cwd: Path, env: dict[str, str]) -> subprocess.Popen:
+    """Start an agent with piped stdio."""
+    return subprocess.Popen(
+        cmd,
+        cwd=cwd,
+        env=env,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+        **subprocess_group_kwargs(),
+    )
+
+
+def probe_v2_initialize(
+    cmd: list[str], cwd: Path, env: dict[str, str], timeout: float
+) -> ProbeOutcome:
+    """Ask a fresh process for ACP v2, as v1 agents might reject a second `initialize`."""
+    proc: subprocess.Popen | None = None
+    try:
+        proc = spawn_agent(cmd, cwd, env)
+        outcome, message = request_with_timeout(
+            proc, 1, "initialize", build_v2_initialize_params(), timeout
+        )
+        if outcome.status == "success" and message:
+            return classify_v2_result(message["result"])
+        return outcome
+    except Exception as exc:  # noqa: BLE001
+        return ProbeOutcome(
+            status="process_error", message=short_message(f"{type(exc).__name__}: {exc}")
+        )
+    finally:
+        if proc is not None:
+            stop_process(proc)
+
+
 def probe_agent(
     agent: dict[str, Any],
     sandbox_base: Path,
@@ -837,6 +919,7 @@ def probe_agent(
         "website": agent.get("website"),
         "distribution": dist_type or "none",
         "initialize": asdict(ProbeOutcome(status="process_error", message="Not probed")),
+        "v2Initialize": asdict(ProbeOutcome(status="not_probed")),
         "protocolVersion": None,
         "agentInfoVersion": None,
         "authMethods": [],
@@ -907,17 +990,7 @@ def probe_agent(
 
     proc: subprocess.Popen | None = None
     try:
-        proc = subprocess.Popen(
-            cmd,
-            cwd=cwd,
-            env=full_env,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            bufsize=1,
-            **subprocess_group_kwargs(),
-        )
+        proc = spawn_agent(cmd, cwd, full_env)
 
         request_id = 1
         init_outcome, init_message = request_with_timeout(
@@ -1016,6 +1089,7 @@ def probe_agent(
 
         default_row["durationSeconds"] = round(time.monotonic() - started_at, 3)
 
+    default_row["v2Initialize"] = asdict(probe_v2_initialize(cmd, cwd, full_env, init_timeout))
     return default_row
 
 

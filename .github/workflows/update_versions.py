@@ -33,7 +33,7 @@ from common import (
     UpdateError,
     VersionUpdate,
 )
-from custom_agent_sources import CustomSourceFn, antigravity, junie, opencode_v2
+from custom_agent_sources import CustomSourceFn, antigravity, gitlab_duo, junie, muse_code
 from github_api import (
     get_github_release_digests,
     get_github_release_versions,
@@ -41,6 +41,7 @@ from github_api import (
     make_request,
 )
 from registry_utils import (
+    COMPATIBILITY_IDS,
     UVX_VERSION_PATTERN,
     extract_npm_package_name,
     extract_pypi_package_name,
@@ -62,8 +63,9 @@ AGENT_DIRS = [
 # discovered through npm/PyPI/GitHub Releases. See custom_agent_sources/__init__.py.
 CUSTOM_AGENT_SOURCES: dict[tuple[str, str], CustomSourceFn] = {
     ("junie", "preview"): junie.get_preview_release,
-    ("opencode-v2", "stable"): opencode_v2.get_stable_release,
     ("antigravity-acp", "stable"): antigravity.get_stable_release,
+    ("muse-code", "stable"): muse_code.get_stable_release,
+    ("gitlab-duo", "stable"): gitlab_duo.get_stable_release,
 }
 
 
@@ -451,10 +453,12 @@ def update_package_specs(distribution: dict, new_version: str) -> None:
 def _apply_resolved_assets(
     binary_block: dict, resolved_assets: dict[str, ResolvedAsset], agent_id: str
 ) -> None:
-    """Write pre-resolved archive URL + sha256 into existing binary targets.
+    """Write pre-resolved archive metadata into existing binary targets.
 
-    Only fills platforms that already have an entry, preserving their
-    existing `cmd`/`args`. Skips (with a warning) any platform with no entry.
+    Only fills platforms that already have an entry. Preserves existing
+    `cmd`/`args` unless the resolved asset overrides them (an empty `args`
+    tuple removes any previous `args` field). Skips (with a warning) any
+    platform with no entry.
     """
     for platform, asset in resolved_assets.items():
         target = binary_block.get(platform)
@@ -466,6 +470,13 @@ def _apply_resolved_assets(
             continue
         target["archive"] = asset.archive_url
         target["sha256"] = asset.sha256
+        if asset.cmd is not None:
+            target["cmd"] = asset.cmd
+        if asset.args is not None:
+            if asset.args:
+                target["args"] = list(asset.args)
+            else:
+                target.pop("args", None)
 
 
 def apply_update(update: VersionUpdate) -> bool:
@@ -592,7 +603,9 @@ def main():
 
     # Filter by agent IDs if specified
     if args.agents:
-        filter_ids = set(args.agents.split(","))
+        filter_ids = {
+            COMPATIBILITY_IDS.get(agent_id, agent_id) for agent_id in args.agents.split(",")
+        }
         agents = [(p, d) for p, d in agents if d.get("id") in filter_ids]
 
     # Sort deterministically by agent ID

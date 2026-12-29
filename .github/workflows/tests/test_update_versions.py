@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
+from common import ResolvedAsset
 from update_versions import (
     VersionUpdate,
     apply_update,
@@ -600,3 +601,68 @@ class TestPerAgentFaultIsolation:
         assert code == 2
         assert [u["agent_id"] for u in result["updates"]] == ["healthy"]
         assert [e["agent_id"] for e in result["errors"]] == ["broken"]
+
+
+class TestApplyResolvedAssetsCmdAndArgs:
+    """ResolvedAsset can optionally override cmd and args (or clear args)."""
+
+    def _write_agent(self, tmp_path: Path, args: list[str] | None = None) -> Path:
+        target: dict = {
+            "archive": "https://example.com/old.zip",
+            "cmd": "./old",
+            "sha256": "0" * 64,
+        }
+        if args is not None:
+            target["args"] = args
+        agent_data = {
+            "id": "demo",
+            "name": "Demo",
+            "version": "1.0.0",
+            "description": "",
+            "distribution": {"binary": {"linux-x86_64": target}},
+        }
+        agent_path = tmp_path / "agent.json"
+        agent_path.write_text(json.dumps(agent_data))
+        return agent_path
+
+    def _update(self, agent_path: Path, asset: ResolvedAsset) -> VersionUpdate:
+        return VersionUpdate(
+            agent_id="demo",
+            agent_path=agent_path,
+            current_version="1.0.0",
+            latest_version="2.0.0",
+            distribution_type="binary",
+            source_url="https://example.com/feed",
+            repository="",
+            channel="stable",
+            resolved_assets={"linux-x86_64": asset},
+        )
+
+    @pytest.mark.parametrize(
+        ("asset_kwargs", "expected_cmd", "expected_args"),
+        [
+            ({}, "./old", ["--legacy"]),
+            (
+                {"cmd": "./new", "args": ("acp", "--process-per-session")},
+                "./new",
+                ["acp", "--process-per-session"],
+            ),
+            ({"args": ()}, "./old", None),
+        ],
+    )
+    def test_updates_cmd_and_args(self, tmp_path: Path, asset_kwargs, expected_cmd, expected_args):
+        agent_path = self._write_agent(tmp_path, args=["--legacy"])
+        asset = ResolvedAsset(
+            archive_url="https://example.com/new.tar.gz", sha256="a" * 64, **asset_kwargs
+        )
+
+        assert apply_update(self._update(agent_path, asset)) is True
+
+        target = json.loads(agent_path.read_text())["distribution"]["binary"]["linux-x86_64"]
+        assert target["archive"] == "https://example.com/new.tar.gz"
+        assert target["sha256"] == "a" * 64
+        assert target["cmd"] == expected_cmd
+        if expected_args is None:
+            assert "args" not in target
+        else:
+            assert target["args"] == expected_args
