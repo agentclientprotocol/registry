@@ -1,7 +1,7 @@
 {
   "id": "t3-openrouter",
   "name": "T3-ACP for OpenRouter",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Independent coding agent for OpenRouter with model discovery, workspace tools, approval prompts and MCP support.",
   "repository": "https://github.com/jgt87/T3-ACP",
   "authors": [
@@ -13,9 +13,9 @@
   "distribution": {
     "binary": {
       "windows-x86_64": {
-        "archive": "https://github.com/jgt87/T3-ACP/releases/download/v1.0.0/t3-openrouter-windows-x64.zip",
+        "archive": "https://github.com/jgt87/T3-ACP/releases/download/v1.2.0/t3-openrouter-windows-x64.zip",
         "cmd": "./t3-openrouter.exe",
-        "sha256": "1ac90c6f1b59f034025ae16cf1b4f3d1bf4b11c8f282a045803bbe089dd2d18a"
+        "sha256": "c5ad26ddb50a5b0e24085c3573b3c6ed4d836b96bbd1074cde67c26e594a1229"
       }
     }
   }
