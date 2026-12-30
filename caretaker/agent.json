@@ -2,7 +2,7 @@
   "id": "caretaker",
   "name": "Caretaker",
   "version": "0.57.0",
-  "description": "Caretaker agents, each with its own role and instructions, on the provider you choose: any OpenAI-compatible API, local models or other ACP agents",
+  "description": "Caretaker agents with their own role and instructions, on many providers: ACP agents, local models, APIs",
   "repository": "https://github.com/Hyperwindmill/caretaker-cli",
   "website": "https://hyperwindmill.github.io/caretaker-cli/guide/integrations/zed",
   "authors": ["Hyperwindmill"],
