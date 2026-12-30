@@ -1,0 +1,66 @@
+{
+  "id": "ggcode",
+  "name": "ggcode",
+  "version": "1.3.304",
+  "description": "An open-source AI coding agent with multi-model support, MCP, A2A protocol, and an extensible tool system",
+  "repository": "https://github.com/topcheer/ggcode",
+  "website": "https://ggcode.dev",
+  "authors": [
+    "topcheer"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/topcheer/ggcode/blob/main/LICENSE",
+  "icon": "icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_darwin_arm64.tar.gz",
+        "sha256": "f8b3ddccb332bc39d433c302115ec6c1403706605ebf5bd13b2ce6c471557086",
+        "cmd": "./ggcode",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_darwin_x86_64.tar.gz",
+        "sha256": "d4f5152b18a4b050604b356aa8bdd2fb9a016ca405817f39d63b73ce74d18a04",
+        "cmd": "./ggcode",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_linux_arm64.tar.gz",
+        "sha256": "03e386ac98d9a5d07a77768098f7e69e84378988c1c8e4da4febf1a43719293b",
+        "cmd": "./ggcode",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_linux_x86_64.tar.gz",
+        "sha256": "230aa627ae86a85587a982aff28e9e4b267a1c97857d82ba9900d75674cfa369",
+        "cmd": "./ggcode",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_windows_arm64.zip",
+        "sha256": "eefa1872552ea3319dcc0ac313b66023d9cf6c86ec336858dd81b9ea4c948435",
+        "cmd": "ggcode.exe",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/topcheer/ggcode/releases/download/v1.3.304/ggcode_windows_x86_64.zip",
+        "sha256": "87a6a05e752f15393f02004d6339ca89e349e991296a106961b76c0ca6efa0b5",
+        "cmd": "ggcode.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
