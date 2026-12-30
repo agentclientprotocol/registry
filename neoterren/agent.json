@@ -1,0 +1,16 @@
+{
+  "id": "neoterren",
+  "name": "NeoTerren",
+  "version": "0.0.95",
+  "description": "Runs Claude Code, Codex and Gemini in cloud workspaces on your own subscriptions",
+  "website": "https://docs.neoterren.com/cli",
+  "authors": ["NeoTerren"],
+  "license": "proprietary",
+  "license_url": "https://neoterren.com/tos",
+  "distribution": {
+    "npx": {
+      "package": "neoterren@0.0.95",
+      "args": ["acp"]
+    }
+  }
+}
