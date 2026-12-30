@@ -1,0 +1,17 @@
+{
+  "id": "caretaker",
+  "name": "Caretaker",
+  "version": "0.56.0",
+  "description": "Self-hosted, multi-provider agents with your own prompts, tools, plugins and MCP servers",
+  "repository": "https://github.com/Hyperwindmill/caretaker-cli",
+  "website": "https://hyperwindmill.github.io/caretaker-cli/guide/integrations/zed",
+  "authors": ["Hyperwindmill"],
+  "license": "MIT",
+  "license_url": "https://github.com/Hyperwindmill/caretaker-cli/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "@hyperwindmill/caretaker-cli@0.56.0",
+      "args": ["acp"]
+    }
+  }
+}
