@@ -1,0 +1,15 @@
+{
+  "id": "invincible-agent",
+  "name": "Invincible-agent",
+  "version": "0.2.0",
+  "description": "A coding-agent harness: give it a task and a repository, and it plans, edits, runs and checks its work until the task is done.",
+  "repository": "https://github.com/amiriteorg/invincible-agent",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/amiriteorg/invincible-agent/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "invincible-agent@0.2.0",
+      "args": ["acp"]
+    }
+  }
+}
