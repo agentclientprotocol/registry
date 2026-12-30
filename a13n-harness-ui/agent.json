@@ -1,0 +1,17 @@
+{
+  "id": "a13n-harness-ui",
+  "name": "a13n Harness UI",
+  "version": "0.49.0",
+  "description": "Interactive coding agent backed by Agent Foundation Harness with multi-provider support and durable local threads",
+  "repository": "https://github.com/converge-ai-labs/agent-foundation",
+  "website": "https://a13n.dev/docs/a13n-harness-ui/agent-client-protocol/",
+  "authors": ["Converge AI Labs"],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/converge-ai-labs/agent-foundation/blob/main/LICENSE",
+  "distribution": {
+    "uvx": {
+      "package": "a13n-harness-ui==0.49.0",
+      "args": ["acp"]
+    }
+  }
+}
