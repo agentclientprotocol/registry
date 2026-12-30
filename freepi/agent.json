@@ -1,0 +1,20 @@
+{
+  "id": "freepi",
+  "name": "Freepi",
+  "version": "0.5.2",
+  "description": "ACP adapter for free-pi-cli that drives the real Freepi TUI, preserving ads, allowance metering, thinking levels, streamed reasoning and tool calls. Supports ACP terminal sign-in.",
+  "repository": "https://github.com/BeenWithDaK/freepi-acp",
+  "website": "https://freepi.ai",
+  "authors": [
+    "Omar (omarjson)",
+    "Ben Kraft"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/BeenWithDaK/freepi-acp/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "freepi-acp@0.5.2",
+      "args": []
+    }
+  }
+}
