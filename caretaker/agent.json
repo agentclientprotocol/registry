@@ -2,7 +2,7 @@
   "id": "caretaker",
   "name": "Caretaker",
   "version": "0.57.0",
-  "description": "Self-hosted, multi-provider agents with your own prompts, tools, plugins and MCP servers",
+  "description": "Agents that act as caretakers: they care about your goal, your environment and your project, on the models you choose",
   "repository": "https://github.com/Hyperwindmill/caretaker-cli",
   "website": "https://hyperwindmill.github.io/caretaker-cli/guide/integrations/zed",
   "authors": ["Hyperwindmill"],
