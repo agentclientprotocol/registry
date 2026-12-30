@@ -1,7 +1,7 @@
 {
   "id": "amp-acp",
   "name": "Amp",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "ACP wrapper for Amp - the frontier coding agent",
   "repository": "https://github.com/tao12345666333/amp-acp",
   "authors": [
@@ -13,29 +13,29 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-darwin-aarch64.tar.gz",
+        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-darwin-aarch64.tar.gz",
         "cmd": "./amp-acp",
-        "sha256": "4401ce379163ba45b05cd36dd83bfd74d9886980dd2b1cacfd2e00663c0bdbb6"
+        "sha256": "460fc90cace04f85fc6b620babc5ac20c2d273c4b545076eca2b62e9b4806db6"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-darwin-x86_64.tar.gz",
+        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-darwin-x86_64.tar.gz",
         "cmd": "./amp-acp",
-        "sha256": "87112a66a5418abf336e3aaf11bfd1c2a0182393c5b54cae704a5eb001af450d"
+        "sha256": "39abb836b8be5c9c19d122f488a8df6df7f7e8482b2358386431c85fe425ae8e"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-linux-aarch64.tar.gz",
+        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-linux-aarch64.tar.gz",
         "cmd": "./amp-acp",
-        "sha256": "2ba36221b8bf98dea44f84efa5e3ad5f533f288cad2c0db4d64adec4771fbc5c"
+        "sha256": "2ac50d581d5a4121fa95c09854081ae53eb06bfe9b47af7626f4c9724fd0e1ee"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-linux-x86_64.tar.gz",
+        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-linux-x86_64.tar.gz",
         "cmd": "./amp-acp",
-        "sha256": "79b822653f718efcba0a32cc9facf2711164b920366b4b42829a2d0dc0077353"
+        "sha256": "0b5bd5aea720316235e3482edce4f4bef4c574bd019db26b69767bc2664f7763"
       },
       "windows-x86_64": {
-        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.14.0/amp-acp-windows-x86_64.zip",
+        "archive": "https://github.com/tao12345666333/amp-acp/releases/download/v0.15.0/amp-acp-windows-x86_64.zip",
         "cmd": "amp-acp.exe",
-        "sha256": "7a7c3b058ab9744bd1575afad91ad9bac9865062f69efa8bf1154e2a685481fe"
+        "sha256": "c6f50491706e66234dfec5d8595cb975d00dc38b8a1ede4864b7c402df6e1f29"
       }
     }
   }
