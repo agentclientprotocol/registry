@@ -1,0 +1,18 @@
+{
+  "id": "qoder-agent-acp",
+  "name": "Qoder Agent ACP",
+  "version": "0.2.3",
+  "description": "Run Qoder as a coding agent in your editor through the local Qoder CLI (unofficial)",
+  "repository": "https://github.com/dream2333/qoder-agent-acp",
+  "website": "https://www.npmjs.com/package/qoder-agent-acp",
+  "authors": [
+    "dream2333"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/dream2333/qoder-agent-acp/blob/master/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "qoder-agent-acp@0.2.3"
+    }
+  }
+}
