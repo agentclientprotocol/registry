@@ -6,34 +6,34 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-darwin-universal.tar.gz",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-darwin-universal.tar.gz",
         "cmd": "./linnex-agent",
-        "sha256": "52260d15fd5c1224e70a9528ed43d4dd5cb5bd1a5764969fc5949ce3f1c4be08"
+        "sha256": "a81e02a774fd27118839a2ed5d503b835e5622983d8fc4e574833227ee7bd0e5"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-darwin-universal.tar.gz",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-darwin-universal.tar.gz",
         "cmd": "./linnex-agent",
-        "sha256": "52260d15fd5c1224e70a9528ed43d4dd5cb5bd1a5764969fc5949ce3f1c4be08"
+        "sha256": "a81e02a774fd27118839a2ed5d503b835e5622983d8fc4e574833227ee7bd0e5"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-linux-aarch64.tar.gz",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-linux-aarch64.tar.gz",
         "cmd": "./linnex-agent",
-        "sha256": "ba09f40a960e3a4bb1cd6770f8665c6b36b7bf7a2560b5ee57ccae3f2f779d19"
+        "sha256": "ca580405565a2562919c09811d38550fac27be23ce93d84e158fd91cd05fc319"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-linux-x86_64.tar.gz",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-linux-x86_64.tar.gz",
         "cmd": "./linnex-agent",
-        "sha256": "aebf3ad0f62e68a7d449d5c65014a112e72c5440fc492261e5cce2b99efecd7a"
+        "sha256": "d7d32091b8f569e131b75323ae3e15bf5cde08f662c4e03464be940e8a40875d"
       },
       "windows-aarch64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-windows-aarch64.zip",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-windows-aarch64.zip",
         "cmd": "./linnex-agent.exe",
-        "sha256": "45ad3828ccd1050fbcbefe26cf285ed141130c5e67bdf1cf5747b332c79f5633"
+        "sha256": "76ee86d689e096268e4bbba754dcd861c17dbfbe034a1dc434fdeebfaee2294f"
       },
       "windows-x86_64": {
-        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.4.0/linnex-agent-windows-x86_64.zip",
+        "archive": "https://github.com/zamb124/linnex-plugins/releases/download/acp-v0.6.4/linnex-agent-windows-x86_64.zip",
         "cmd": "./linnex-agent.exe",
-        "sha256": "b2340af70781c9f31e53d8b9a5a26d691a7c835b6faba356680219266951cdab"
+        "sha256": "ae99f568b2dbd9d0ea048947f6fd06939dfe8bfbd9b8130efd8176469f3740be"
       }
     }
   },
@@ -42,6 +42,6 @@
   "license": "Elastic-2.0",
   "license_url": "https://www.elastic.co/licensing/elastic-license",
   "name": "Linnex Agent",
-  "version": "0.4.0",
+  "version": "0.6.4",
   "website": "https://linnex.io"
 }
