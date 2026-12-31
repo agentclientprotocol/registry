@@ -2,7 +2,7 @@
   "id": "ada",
   "name": "Ada",
   "version": "2.3.3",
-  "description": "A headless coding agent for your editor, terminal and CI. Use local or hosted models.",
+  "description": "A headless agent for your terminal, editor and CI.",
   "repository": "https://github.com/miantiao-me/ada",
   "website": "https://ada.agi.li",
   "authors": [
