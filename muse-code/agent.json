@@ -1,7 +1,7 @@
 {
   "id": "muse-code",
   "name": "Muse Code",
-  "version": "1.4.28",
+  "version": "1.5.5",
   "description": "Meta's coding agent, built for Muse Spark",
   "website": "https://dev.meta.ai/docs/muse-code",
   "authors": [
@@ -12,8 +12,8 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-aarch64-macos",
-        "sha256": "b1d3a4032de4adceb19e247e1a423d1c4b0edaf425b1627333413382411a956e",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-macos",
+        "sha256": "5912277c370f588216b182d2df9b747cf0cfe019cb68d4b3ea5b4a4642bde272",
         "cmd": "./muse",
         "args": [
           "acp"
@@ -23,8 +23,8 @@
         }
       },
       "darwin-x86_64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-x86-macos",
-        "sha256": "1325a2dc30e34766dd0306e3fa90a4b3155af677861cbaa59e021289c4ad4497",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-macos",
+        "sha256": "090887eea7ddd74cad650fb4974d35492e21fcb2daabfda57f93570dcdfec41e",
         "cmd": "./muse",
         "args": [
           "acp"
@@ -34,8 +34,8 @@
         }
       },
       "linux-aarch64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-aarch64-linux",
-        "sha256": "393b3b966506ea0d6576ac3e7dc0327873d1c1fb2845561033061a631b708246",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-linux",
+        "sha256": "ca1f71034563d1542d8a0d3a78cf1f2ecc1aa9342fa2976de66de3f04e102a13",
         "cmd": "./muse",
         "args": [
           "acp"
@@ -45,8 +45,8 @@
         }
       },
       "linux-x86_64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-x86-linux",
-        "sha256": "987080744b3928c3dd9b6ad1165632991b089c044609af7daec1efcd303d4202",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-linux",
+        "sha256": "cd34211ca3e22a1847108c0ea2631a54f5e682b5c4ccda2312443685cde409af",
         "cmd": "./muse",
         "args": [
           "acp"
@@ -56,8 +56,8 @@
         }
       },
       "windows-aarch64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-aarch64-windows.exe",
-        "sha256": "ef2fce93ab754ef2b041cefbc12aeb1c167cefccc52876e61c8b3ae2a6aacc0e",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-windows.exe",
+        "sha256": "6bb607ab39453283252582034f504776dbd9116da3563954b7ce68f1aedf8019",
         "cmd": "./muse.exe",
         "args": [
           "acp"
@@ -67,8 +67,8 @@
         }
       },
       "windows-x86_64": {
-        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-x86-windows.exe",
-        "sha256": "9f136c24a4613b672e414282f0414cdd9ac373f13fb4cf66f020370fb3611330",
+        "archive": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-windows.exe",
+        "sha256": "99312f8592c9cc94ff487e289b81b4828487a3832cbc926ccb214e3dec9445a4",
         "cmd": "./muse.exe",
         "args": [
           "acp"
