@@ -1,0 +1,17 @@
+{
+  "id": "hooman",
+  "name": "Hooman",
+  "version": "1.79.0",
+  "description": "Local-first coding agent that edits files, runs tests and reviews changes with local or hosted models.",
+  "repository": "https://github.com/vaibhavpandeyvpz/hooman",
+  "website": "https://vaibhavpandey.com/hooman/guides/acp/",
+  "authors": ["Vaibhav Pandey"],
+  "license": "MIT",
+  "license_url": "https://github.com/vaibhavpandeyvpz/hooman/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "hoomanjs@1.79.0",
+      "args": ["acp"]
+    }
+  }
+}
