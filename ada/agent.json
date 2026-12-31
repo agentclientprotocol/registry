@@ -1,0 +1,79 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "version": "2.3.3",
+  "description": "A headless coding agent for your editor, terminal and CI. Use local or hosted models.",
+  "repository": "https://github.com/miantiao-me/ada",
+  "website": "https://ada.agi.li",
+  "authors": [
+    "Ada"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/miantiao-me/ada/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-darwin-arm64",
+        "cmd": "./ada-darwin-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "49b565babb6b66a673fa8f11489cf906c6d187fd46ad3077ccb33ad3b56f73ea"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-linux-arm64",
+        "cmd": "./ada-linux-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "cc039f544e8aedb6b6fe7359967b49c8503ad210913f1a5963037ef1edb1a5b8"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-linux-x64",
+        "cmd": "./ada-linux-x64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "aa205ecf7400d85a2cf822a731bc94b611ee650dc66205b399ee21d37fbb9753"
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-linux-arm64",
+        "cmd": "./ada-linux-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "cc039f544e8aedb6b6fe7359967b49c8503ad210913f1a5963037ef1edb1a5b8"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-linux-x64",
+        "cmd": "./ada-linux-x64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "aa205ecf7400d85a2cf822a731bc94b611ee650dc66205b399ee21d37fbb9753"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-windows-arm64.exe",
+        "cmd": "./ada-windows-arm64.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "55a11734877c1f4ba5daed92f23d4bc065339b89f058f7f9b4df943c3c612ec3"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/miantiao-me/ada/releases/download/v2.3.3/ada-windows-x64.exe",
+        "cmd": "./ada-windows-x64.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "404bec2f53cd614fe98cfea04fe9f8538221175001a1fa19a20b3afb5e4435f5"
+      }
+    },
+    "npx": {
+      "package": "ada@2.3.3",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
