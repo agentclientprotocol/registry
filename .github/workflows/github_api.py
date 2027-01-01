@@ -7,6 +7,7 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from registry_utils import is_prerelease, normalize_release_version
@@ -17,17 +18,14 @@ def get_github_token() -> str | None:
     return os.environ.get("GITHUB_TOKEN")
 
 
-def make_request(url: str, headers: dict | None = None) -> dict | list | str | None:
-    """Make HTTP request and return JSON response."""
-    req_headers = {"User-Agent": "ACP-Registry-Version-Checker/1.0"}
-    if headers:
-        req_headers.update(headers)
+def _is_rate_limit_error(error: urllib.error.HTTPError) -> bool:
+    if error.headers is None:
+        return False
+    lowered = {k.lower(): v for k, v in error.headers.items()}
+    return lowered.get("x-ratelimit-remaining") == "0" or bool(lowered.get("retry-after"))
 
-    # Add GitHub token if available and this is a GitHub API request
-    token = get_github_token()
-    if token and "api.github.com" in url:
-        req_headers["Authorization"] = f"token {token}"
 
+def _open_json_or_text(url: str, req_headers: dict[str, str]) -> dict | list | str | None:
     try:
         req = urllib.request.Request(url, headers=req_headers)
         with urllib.request.urlopen(req, timeout=30) as response:
@@ -37,13 +35,35 @@ def make_request(url: str, headers: dict | None = None) -> dict | list | str | N
             except json.JSONDecodeError:
                 return content
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        if e.code >= 500:
+        if e.code == 404 or e.code >= 500:
             return None
         raise
     except (urllib.error.URLError, TimeoutError, OSError):
         return None
+
+
+def make_request(url: str, headers: dict | None = None) -> dict | list | str | None:
+    """Make HTTP request and return JSON response."""
+    base_headers = {"User-Agent": "ACP-Registry-Version-Checker/1.0"}
+    if headers:
+        base_headers.update(headers)
+
+    req_headers = dict(base_headers)
+    token = get_github_token()
+    has_caller_auth = any(k.lower() == "authorization" for k in base_headers)
+    used_github_token = bool(
+        token and urllib.parse.urlparse(url).hostname == "api.github.com" and not has_caller_auth
+    )
+    if used_github_token:
+        req_headers["Authorization"] = f"token {token}"
+
+    try:
+        return _open_json_or_text(url, req_headers)
+    except urllib.error.HTTPError as e:
+        # Enterprise org IP allow lists reject Actions tokens on public repos with 403.
+        if e.code == 403 and used_github_token and not _is_rate_limit_error(e):
+            return _open_json_or_text(url, base_headers)
+        raise
 
 
 def is_github_repo(repo_url: str) -> bool:
@@ -122,6 +142,9 @@ def get_github_release_versions(repo_url: str) -> set[str] | None:
                 versions.add(version)
         if versions:
             return versions
+        # Empty list confirms the repo publishes no releases (distinct from fetch failure None).
+        if not data:
+            return set()
 
     latest = get_github_latest_version(repo_url)
     if latest:
