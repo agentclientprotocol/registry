@@ -1,7 +1,7 @@
 {
   "id": "crow-cli",
   "name": "crow-cli",
-  "version": "0.1.56",
+  "version": "0.1.57",
   "description": "Minimal ACP Native Coding Agent",
   "repository": "https://github.com/crow-cli/crow-cli",
   "website": "https://crow-ai.dev",
@@ -13,40 +13,40 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-darwin-aarch64.tar.gz",
-        "sha256": "c3ac3a3c3f2d68640093f67361b3b48f0ba0a648ac2dcf77475817e58d53fcec",
+        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-darwin-aarch64.tar.gz",
+        "sha256": "1a775c952a3785ae1b14b0adb5d53ba2685da0ea77a2bf3d6aa2b08414d68b59",
         "cmd": "./crow-cli",
         "args": [
           "acp"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-darwin-x86_64.tar.gz",
-        "sha256": "5cefc2a229a531785554c222b49b673e88899baf475749d757b4d318a85ee996",
+        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-darwin-x86_64.tar.gz",
+        "sha256": "a1ff6d35d043fdba48d1d5754139877f8e273b7c07a0c4c4e1c2cd12f850f350",
         "cmd": "./crow-cli",
         "args": [
           "acp"
         ]
       },
       "linux-aarch64": {
-        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-linux-aarch64.tar.gz",
-        "sha256": "43cee85cb85a4dc8df953b33be04d138f74626f50da5b091ecd273cf40433d91",
+        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-linux-aarch64.tar.gz",
+        "sha256": "647a7c178215e9f6131221c4040903fef49760a3ce21c291a282243909b742fa",
         "cmd": "./crow-cli",
         "args": [
           "acp"
         ]
       },
       "linux-x86_64": {
-        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-linux-x86_64.tar.gz",
-        "sha256": "587af210576b173bff35fe2d84b334ca2996bfbd085dbb7aedcf66d990dbfa48",
+        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-linux-x86_64.tar.gz",
+        "sha256": "120ec04152c3eeaf8b0be48b359fa85c82480b8fe38da9fe52ac61ce908a95ba",
         "cmd": "./crow-cli",
         "args": [
           "acp"
         ]
       },
       "windows-x86_64": {
-        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.56/crow-cli-windows-x86_64.zip",
-        "sha256": "de5f782f096b855411e0822e8124af50efe2d398d943cc7042d5b41d8d0f693a",
+        "archive": "https://github.com/crow-cli/crow-cli/releases/download/v0.1.57/crow-cli-windows-x86_64.zip",
+        "sha256": "54ecf2279fce0b957c134ed81734495b833743bd76d0bbf0459bfbca75216707",
         "cmd": "./crow-cli.exe",
         "args": [
           "acp"
