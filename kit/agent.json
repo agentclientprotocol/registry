@@ -1,0 +1,47 @@
+{
+  "id": "kit",
+  "name": "Kit",
+  "version": "0.3.10",
+  "description": "A coding agent runtime from Speakeasy with composable tools and reusable subagents",
+  "repository": "https://github.com/speakeasy-api/kit",
+  "authors": [
+    "Speakeasy"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/speakeasy-api/kit/blob/v0.3.10/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/speakeasy-api/kit/releases/download/v0.3.10/kit-v0.3.10-aarch64-apple-darwin.tar.gz",
+        "sha256": "3035f4eb78ac3431389dcd2e5897d8298ab6bf6b30f788f6e6f2b05290d99939",
+        "cmd": "./kit",
+        "args": [
+          "acp",
+          "--credential-store",
+          "keychain"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/speakeasy-api/kit/releases/download/v0.3.10/kit-v0.3.10-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "c1ea4c31c8dae3f992fb4b4b526e822ffb245c4d74549200efcab7599bd1a6ac",
+        "cmd": "./kit",
+        "args": [
+          "acp",
+          "--credential-store",
+          "keychain"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/speakeasy-api/kit/releases/download/v0.3.10/kit-v0.3.10-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "298239bd4f0cf663472fbf5e58f20d7d13aa2690150a9d356c299cb41bdf2a5c",
+        "cmd": "./kit",
+        "args": [
+          "acp",
+          "--credential-store",
+          "keychain"
+        ]
+      }
+    }
+  },
+  "website": "https://kitagent.dev"
+}
