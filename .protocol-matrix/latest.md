@@ -1,11 +1,11 @@
-# ACP Protocol Adaptation Matrix — 2026-12-31
+# ACP Protocol Adaptation Matrix — 2027-01-01
 
-_Generated at 2026-12-31T13:10:47+00:00_
+_Generated at 2027-01-01T13:42:49+00:00_
 
-- Agents in report: **43**
-- Probed this run: **43**
+- Agents in report: **44**
+- Probed this run: **44**
 - Reused unchanged versions: **0**
-- `initialize` success: **42**
+- `initialize` success: **43**
 - ACP v2 support: **3**
 - `session/new` returned `auth_required`: **27**
 
@@ -33,13 +33,14 @@ devin               3000.18.13  binary  ok        v1       agent, terminal      
 dimcode             0.5.50      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
 dirac               0.6.9       npx     ok        v1       agent, env_var, terminal  loadSession, session/list, session/fork, session/resume
 factory-droid       1.44.1      npx     ok        v1       agent                     loadSession, session/list, session/fork, session/resume
+fast-agent          0.11.10     uvx     ok        invalid  agent                     loadSession, session/list, session/resume              
 gemini              0.74.1      npx     ok        v1       agent                     loadSession                                            
 github-copilot      1.583.0     npx     ok        v1       agent                     loadSession, session/list                              
 github-copilot-cli  1.0.129     npx     ok        v1       terminal                  loadSession, session/list                              
 gitlab-duo          10.11.0     binary  ok        v1       agent                     loadSession, session/list, session/resume              
 glm-acp-agent       1.21.1      npx     ok        v1       agent, env_var            loadSession, session/list, session/fork, session/resume
 goose               1.64.0      binary  ok        v1       agent                     loadSession, session/list                              
-grok-build          1.0.123     npx     ok        v1       agent                     loadSession, session/list, session/resume              
+grok-build          1.0.124     npx     ok        v1       agent                     loadSession, session/list, session/resume              
 harn                0.10.205    binary  ok        v1       agent                     loadSession, session/list, session/resume              
 junie               4327.12.0   binary  ok        v1       agent, terminal           loadSession, session/list, session/fork, session/resume
 kilo                7.8.32      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
@@ -55,8 +56,8 @@ opencode            2.7.0       binary  ok        v1       terminal             
 opencode-v2         2.7.0       binary  ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
 pi-acp              0.0.36      npx     ok        v1       terminal                  loadSession, session/list                              
 poolside            1.0.16      binary  ok        v1       terminal                  loadSession, session/list                              
-qoder               1.2.8       npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
-qwen-code           0.35.1      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
+qoder               1.2.9       npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
+qwen-code           0.36.0      npx     ok        v1       terminal                  loadSession, session/list, session/fork, session/resume
 sigit               1.7.13      npx     ok        v1       agent                     loadSession, session/list, session/fork, session/resume
 stakpak             0.3.88      binary  ok        v1       agent                     loadSession                                            
 ```
@@ -65,8 +66,8 @@ stakpak             0.3.88      binary  ok        v1       agent                
 
 | Method | Supported | Auth Required | Method Not Found | Other |
 | --- | ---: | ---: | ---: | ---: |
-| `session/list` | 30 | 7 | 4 | 2 |
-| `session/fork` | 14 | 8 | 15 | 6 |
-| `session/resume` | 16 | 13 | 10 | 4 |
-| `session/stop` | 0 | 1 | 39 | 3 |
-| `session/set_model` | 19 | 3 | 17 | 4 |
+| `session/list` | 31 | 7 | 4 | 2 |
+| `session/fork` | 15 | 8 | 16 | 5 |
+| `session/resume` | 17 | 13 | 10 | 4 |
+| `session/stop` | 0 | 1 | 40 | 3 |
+| `session/set_model` | 19 | 3 | 17 | 5 |

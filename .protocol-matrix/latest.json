@@ -1,30 +1,30 @@
 {
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-31T13:10:47+00:00",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T13:42:49+00:00",
   "tableMode": "capabilities",
   "changedOnly": false,
   "summary": {
-    "agentsProbed": 43,
-    "agentsProbedThisRun": 43,
+    "agentsProbed": 44,
+    "agentsProbedThisRun": 44,
     "agentsReused": 0,
-    "initializeSuccess": 42,
+    "initializeSuccess": 43,
     "v2InitializeSuccess": 3,
     "sessionNewAuthRequired": 27,
     "features": {
       "session/list": {
-        "supported": 30,
+        "supported": 31,
         "authRequired": 7,
         "methodNotFound": 4,
         "other": 2
       },
       "session/fork": {
-        "supported": 14,
+        "supported": 15,
         "authRequired": 8,
-        "methodNotFound": 15,
-        "other": 6
+        "methodNotFound": 16,
+        "other": 5
       },
       "session/resume": {
-        "supported": 16,
+        "supported": 17,
         "authRequired": 13,
         "methodNotFound": 10,
         "other": 4
@@ -32,14 +32,14 @@
       "session/stop": {
         "supported": 0,
         "authRequired": 1,
-        "methodNotFound": 39,
+        "methodNotFound": 40,
         "other": 3
       },
       "session/set_model": {
         "supported": 19,
         "authRequired": 3,
         "methodNotFound": 17,
-        "other": 4
+        "other": 5
       }
     }
   },
@@ -110,9 +110,9 @@
       "stderrTail": "[acp] amp-acp v0.15.0 initialized",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/amp-acp/extracted/amp-acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/amp-acp/workspace",
-      "durationSeconds": 1.463,
+      "durationSeconds": 1.971,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -182,9 +182,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/antigravity-acp/extracted/antigravity acp --process-per-session",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/antigravity-acp/workspace",
-      "durationSeconds": 3.02,
+      "durationSeconds": 3.386,
       "processExitCode": 0,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -253,9 +253,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/auggie --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/auggie/workspace",
-      "durationSeconds": 4.934,
+      "durationSeconds": 6.371,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -301,9 +301,9 @@
           "message": null
         },
         "session/fork": {
-          "status": "no_response",
+          "status": "success",
           "code": null,
-          "message": "timeout after 5.0s"
+          "message": null
         },
         "session/resume": {
           "status": "success",
@@ -321,12 +321,12 @@
           "message": "Invalid params"
         }
       },
-      "stderrTail": "[ACP] Starting native ACP mode... [ACP] Native ACP mode ready. Waiting for client... [ACP] Resumed session 9ec3987a-bcc9-472e-a38d-36243d31ec6d-1798722661663",
+      "stderrTail": "[ACP] Starting native ACP mode... [ACP] Native ACP mode ready. Waiting for client... [ACP] Resumed session a0912b9e-0cee-426a-b38f-dafaf199d236-1798810985188",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/autohand/extracted/autohand --acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/autohand/workspace",
-      "durationSeconds": 8.421,
+      "durationSeconds": 3.774,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -395,9 +395,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/bob --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/bob/workspace",
-      "durationSeconds": 5.16,
+      "durationSeconds": 4.503,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -463,12 +463,12 @@
           "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "314f3 phase=register durationMs=2 totalMs=162 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=validate-cwd durationMs=0 totalMs=0 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=settings durationMs=6 totalMs=6 [session/query] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 resume=none apiType=native baseUrl=native [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=prepare-query durationMs=4 totalMs=10 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=sdk-initialize durationMs=94 totalMs=104 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=cli-settings durationMs=2 totalMs=106 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=models durationMs=0 totalMs=107 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=modes durationMs=0 totalMs=107 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=agents durationMs=0 totalMs=107 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=ultracode durationMs=2 totalMs=109 [session/create] sessionId=90f610a5-5b11-4580-b1cf-82b7976696c7 phase=register durationMs=0 totalMs=109",
+      "stderrTail": "95da6 phase=register durationMs=2 totalMs=219 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=validate-cwd durationMs=0 totalMs=0 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=settings durationMs=8 totalMs=8 [session/query] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb resume=none apiType=native baseUrl=native [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=prepare-query durationMs=5 totalMs=13 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=sdk-initialize durationMs=99 totalMs=112 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=cli-settings durationMs=2 totalMs=114 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=models durationMs=0 totalMs=115 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=modes durationMs=0 totalMs=115 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=agents durationMs=0 totalMs=115 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=ultracode durationMs=2 totalMs=117 [session/create] sessionId=67235979-3db4-4749-aae3-a2edc91f41bb phase=register durationMs=0 totalMs=117",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/claude-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/claude-acp/workspace",
-      "durationSeconds": 10.212,
+      "durationSeconds": 10.077,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -537,9 +537,9 @@
       "stderrTail": "handling request { jsonrpc: \"2.0\", id: 4, method: \"session/fork\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace\", mcpServers: [], }, } { code: -32601, message: \"\\\"Method not found\\\": session/fork\", data: { method: \"session/fork\", }, } Error handling request { jsonrpc: \"2.0\", id: 5, method: \"session/resume\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace\", mcpServers: [], }, } { code: -32601, message: \"\\\"Method not found\\\": session/resume\", data: { method: \"session/resume\", }, } Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"sess_matrix_probe\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"sess_matrix_probe\", modelId: \"matrix-model\", }, } { code: -32603, message: \"Internal error\", data: { details: \"unknown session: sess_matrix_probe\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/cline --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/cline/workspace",
-      "durationSeconds": 17.135,
+      "durationSeconds": 15.936,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -608,9 +608,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/codebuddy-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/codebuddy-code/workspace",
-      "durationSeconds": 11.479,
+      "durationSeconds": 10.277,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -679,9 +679,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/codex-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/codex-acp/workspace",
-      "durationSeconds": 6.678,
+      "durationSeconds": 7.417,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -750,7 +750,7 @@
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/cortex-code/workspace",
       "durationSeconds": null,
       "processExitCode": null,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -819,9 +819,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/corust-agent/extracted/corust-agent-acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/corust-agent/workspace",
-      "durationSeconds": 0.689,
+      "durationSeconds": 0.751,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -890,9 +890,9 @@
       "stderrTail": "sses.py\", line 190, in open_process File \"anyio/_backends/_asyncio.py\", line 2601, in open_process File \"asyncio/subprocess.py\", line 224, in create_subprocess_exec File \"asyncio/base_events.py\", line 1813, in subprocess_exec File \"asyncio/unix_events.py\", line 214, in _make_subprocess_transport File \"asyncio/base_subprocess.py\", line 39, in __init__ File \"asyncio/unix_events.py\", line 869, in _start File \"subprocess.py\", line 1040, in __init__ File \"subprocess.py\", line 1992, in _execute_child FileNotFoundError: [Errno 2] No such file or directory: 'crow-cli' The above exception was the direct cause of the following exception: Traceback (most recent call last): File \"acp/connection.py\", line 275, in _execute_request File \"acp/router.py\", line 239, in __call__ File \"acp/router.py\", line 73, in handle File \"acp/router.py\", line 162, in wrapper File \"crow_cli/agent/main.py\", line 514, in new_session File \"contextlib.py\", line 668, in enter_async_context File \"fastmcp/client/client.py\", line 535, in __aenter__ File \"fastmcp/client/client.py\", line 622, in _connect RuntimeError: Client failed to connect: [Errno 2] No such file or directory: 'crow-cli'",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/crow-cli/extracted/crow-cli acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/crow-cli/workspace",
-      "durationSeconds": 8.809,
+      "durationSeconds": 10.11,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -961,9 +961,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/cursor/extracted/dist-package/cursor-agent acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/cursor/workspace",
-      "durationSeconds": 3.649,
+      "durationSeconds": 4.194,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1033,9 +1033,9 @@
       "stderrTail": "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/devin/extracted/bin/devin acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/devin/workspace",
-      "durationSeconds": 24.846,
+      "durationSeconds": 25.15,
       "processExitCode": -9,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1104,9 +1104,9 @@
       "stderrTail": "equest { jsonrpc: \"2.0\", id: 4, method: \"session/fork\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32000, message: \"Authentication required: Provider credentials are required\", data: undefined, } Error handling request { jsonrpc: \"2.0\", id: 5, method: \"session/resume\", params: { sessionId: \"sess_matrix_probe\", cwd: \"/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace\", mcpServers: [], }, } { code: -32000, message: \"Authentication required: Provider credentials are required\", data: undefined, } Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"sess_matrix_probe\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"sess_matrix_probe\", modelId: \"matrix-model\", }, } { code: -32002, message: \"ACP session not found: sess_matrix_probe\", data: { sessionId: \"sess_matrix_probe\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/dimcode --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/dimcode/workspace",
-      "durationSeconds": 3.641,
+      "durationSeconds": 9.127,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1177,9 +1177,9 @@
       "stderrTail": "npm warn EBADENGINE Unsupported engine { npm warn EBADENGINE package: 'dirac-cli@0.6.9', npm warn EBADENGINE required: { node: '>=22.13.0 <25.0.0' }, npm warn EBADENGINE current: { node: 'v26.15.1', npm: '11.21.3' } npm warn EBADENGINE } npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/dirac --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/dirac/workspace",
-      "durationSeconds": 9.566,
+      "durationSeconds": 9.256,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1216,7 +1216,7 @@
       "sessionNew": {
         "status": "auth_required",
         "code": -32000,
-        "message": "Authentication required: Your code: XBBJ-PNMG Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
+        "message": "Authentication required: Your code: DQCL-JFCP Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
       },
       "methodProbes": {
         "session/list": {
@@ -1227,12 +1227,12 @@
         "session/fork": {
           "status": "auth_required",
           "code": -32000,
-          "message": "Authentication required: Your code: XBBJ-PNMG Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
+          "message": "Authentication required: Your code: DQCL-JFCP Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
         },
         "session/resume": {
           "status": "auth_required",
           "code": -32000,
-          "message": "Authentication required: Your code: XBBJ-PNMG Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
+          "message": "Authentication required: Your code: DQCL-JFCP Click the \"Login\" button to authenticate, or set a FACTORY_API_KEY environment variable."
         },
         "session/stop": {
           "status": "method_not_found",
@@ -1248,9 +1248,80 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/factory-droid --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/factory-droid/workspace",
-      "durationSeconds": 5.76,
+      "durationSeconds": 6.168,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
+      "reusedFromPrevious": false
+    },
+    {
+      "id": "fast-agent",
+      "name": "fast-agent",
+      "registryVersion": "0.11.10",
+      "repository": "https://github.com/evalstate/fast-agent",
+      "website": "https://fast-agent.ai",
+      "distribution": "uvx",
+      "initialize": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "v2Initialize": {
+        "status": "invalid_response",
+        "code": null,
+        "message": "protocolVersion 2 with fields ['agentCapabilities', 'agentInfo', 'authMethods', 'protocolVersion']"
+      },
+      "protocolVersion": 1,
+      "agentInfoVersion": "0.11.10",
+      "authMethods": [
+        "agent"
+      ],
+      "setModelSignal": false,
+      "capabilities": {
+        "loadSession": true,
+        "sessionList": true,
+        "sessionFork": false,
+        "sessionResume": true,
+        "sessionStop": false,
+        "setModel": false
+      },
+      "sessionNew": {
+        "status": "success",
+        "code": null,
+        "message": null
+      },
+      "methodProbes": {
+        "session/list": {
+          "status": "success",
+          "code": null,
+          "message": null
+        },
+        "session/fork": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        },
+        "session/resume": {
+          "status": "resource_not_found",
+          "code": -32002,
+          "message": "Session not found: 2701011345-lrkuuC"
+        },
+        "session/stop": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        },
+        "session/set_model": {
+          "status": "method_not_found",
+          "code": -32601,
+          "message": "Method not found"
+        }
+      },
+      "stderrTail": "Downloading pydantic-core (2.2MiB) Downloading pygments (1.2MiB) Downloading aiohttp (1.8MiB) Downloading uvloop (4.2MiB) Downloading hf-xet (4.2MiB) Downloading tiktoken (1.1MiB) Downloading google-genai (1.5MiB) Downloading cryptography (4.7MiB) Downloading pydantic-monty-runtime (18.1MiB) Downloading beartype (1.5MiB) Downloading pydantic-monty-client (4.6MiB) Downloading pillow (6.8MiB) Downloading openai (2.6MiB) Downloading fast-agent-mcp (3.7MiB) Downloading anthropic (2.0MiB) Downloaded tiktoken Downloaded pygments Downloaded google-genai Downloaded beartype Downloaded aiohttp Downloaded pydantic-core Downloaded anthropic Downloaded openai Downloaded uvloop Downloaded pydantic-monty-client Downloaded fast-agent-mcp Downloaded hf-xet Downloaded cryptography Downloaded pillow Downloaded pydantic-monty-runtime Installed 137 packages in 85ms",
+      "commandPreview": "uvx --cache-dir /home/runner/work/_temp/matrix-sandbox/uvx/fast-agent/uv-cache fast-agent-acp==0.11.10",
+      "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/uvx/fast-agent/workspace",
+      "durationSeconds": 7.628,
+      "processExitCode": 143,
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1319,9 +1390,9 @@
       "stderrTail": "'\"Method not found\": session/list', data: { method: 'session/list' } } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Session not found: sess_matrix_probe', data: undefined }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/gemini --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/gemini/workspace",
-      "durationSeconds": 8.625,
+      "durationSeconds": 11.101,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1390,9 +1461,9 @@
       "stderrTail": "[ACP] Token priming failed - set GH_COPILOT_TOKEN or GITHUB_COPILOT_TOKEN environment variable",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/github-copilot --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/github-copilot/workspace",
-      "durationSeconds": 11.381,
+      "durationSeconds": 12.426,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1461,9 +1532,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/github-copilot-cli --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/github-copilot-cli/workspace",
-      "durationSeconds": 4.54,
+      "durationSeconds": 4.761,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1529,12 +1600,12 @@
           "message": "\"Method not found\": session/set_model"
         }
       },
-      "stderrTail": "info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2026-12-31T13:13:52:156 [info]: [CredentialProvider] glab is not installed or not found in PATH 2026-12-31T13:13:52:156 [warning]: [CredentialProvider] No credential available from glab 2026-12-31T13:13:52:157 [debug]: [CredentialProvider] Fetching fresh glab credential 2026-12-31T13:13:52:157 [info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2026-12-31T13:13:52:158 [info]: [CredentialProvider] glab is not installed or not found in PATH 2026-12-31T13:13:52:158 [warning]: [CredentialProvider] No credential available from glab 2026-12-31T13:13:52:159 [info]: [CliExitHandler] Received SIGTERM, shutting down gracefully... 2026-12-31T13:13:52:160 [debug]: [HookLifecycle] Skipping SessionEnd hooks: no active session 2026-12-31T13:13:52:164 [debug]: [WorkflowTokenService] Disposed token service, cleared all tokens and timeouts 2026-12-31T13:13:52:164 [info]: [ExecutorManager] Disposing ExecutorManager (0 active executors) 2026-12-31T13:13:52:165 [info]: [MCP Manager] Disposing service 2026-12-31T13:13:52:165 [info]: [CliExitHandler] Shutdown complete, good bye :)",
+      "stderrTail": "info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2027-01-01T13:46:10:105 [info]: [CredentialProvider] glab is not installed or not found in PATH 2027-01-01T13:46:10:105 [warning]: [CredentialProvider] No credential available from glab 2027-01-01T13:46:10:107 [debug]: [CredentialProvider] Fetching fresh glab credential 2027-01-01T13:46:10:107 [info]: [CredentialProvider] Attempting to fetch credentials from glab credential-helper 2027-01-01T13:46:10:107 [info]: [CredentialProvider] glab is not installed or not found in PATH 2027-01-01T13:46:10:107 [warning]: [CredentialProvider] No credential available from glab 2027-01-01T13:46:10:108 [info]: [CliExitHandler] Received SIGTERM, shutting down gracefully... 2027-01-01T13:46:10:109 [debug]: [HookLifecycle] Skipping SessionEnd hooks: no active session 2027-01-01T13:46:10:112 [debug]: [WorkflowTokenService] Disposed token service, cleared all tokens and timeouts 2027-01-01T13:46:10:113 [info]: [ExecutorManager] Disposing ExecutorManager (0 active executors) 2027-01-01T13:46:10:113 [info]: [MCP Manager] Disposing service 2027-01-01T13:46:10:114 [info]: [CliExitHandler] Shutdown complete, good bye :)",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/gitlab-duo/extracted/duo-linux-x64 acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/gitlab-duo/workspace",
-      "durationSeconds": 1.617,
+      "durationSeconds": 1.669,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1601,12 +1672,12 @@
           "message": null
         }
       },
-      "stderrTail": "Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: '62c0ee5e-486d-4393-abfe-772c2d66de98' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } [glm-acp-agent] warning: model \"matrix-model\" is not in the advertised list; using as-is.",
+      "stderrTail": "Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: '923220ab-cc5c-4719-b08c-caf3f533b6d1' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } [glm-acp-agent] warning: model \"matrix-model\" is not in the advertised list; using as-is.",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/glm-acp-agent --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/glm-acp-agent/workspace",
-      "durationSeconds": 2.2,
+      "durationSeconds": 2.033,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1675,15 +1746,15 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/goose/extracted/goose acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/goose/workspace",
-      "durationSeconds": 7.303,
+      "durationSeconds": 7.756,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "grok-build",
       "name": "Grok Build",
-      "registryVersion": "1.0.123",
+      "registryVersion": "1.0.124",
       "repository": null,
       "website": "https://x.ai/cli",
       "distribution": "npx",
@@ -1746,9 +1817,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/grok-build --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/grok-build/workspace",
-      "durationSeconds": 3.126,
+      "durationSeconds": 3.384,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1817,9 +1888,9 @@
       "stderrTail": "[harn] ACP workflow server ready on stdio warning: ACP method session/stop is deprecated; use session/close instead",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/harn/extracted/harn serve acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/harn/workspace",
-      "durationSeconds": 1.91,
+      "durationSeconds": 2.291,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1886,12 +1957,12 @@
           "message": "Session sess_matrix_probe not found"
         }
       },
-      "stderrTail": "Junie 26.12.2 (4327.12) (pid=4800): log file: /home/runner/.junie/logs/log-2026-12-31_131410-pid-4800.log",
+      "stderrTail": "Junie 26.12.2 (4327.12) (pid=4704): log file: /home/runner/.junie/logs/log-2027-01-01_134629-pid-4704.log",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/junie/extracted/junie-app/bin/junie --acp=true",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/junie/workspace",
-      "durationSeconds": 8.629,
+      "durationSeconds": 8.143,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -1957,12 +2028,12 @@
           "message": "Invalid params: model not found: matrix-model"
         }
       },
-      "stderrTail": "Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"ses_d33c32b6affeCMPM6SgVpknR2Y\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"ses_d33c32b6affeCMPM6SgVpknR2Y\", modelId: \"matrix-model\", }, } { code: -32602, message: \"Invalid params: model not found: matrix-model\", data: { providerId: \"matrix-model\", modelId: \"matrix-model\", }, }",
+      "stderrTail": "Error handling request { jsonrpc: \"2.0\", id: 6, method: \"session/stop\", params: { sessionId: \"ses_d2e7f3900ffebqdTMn2OAPCwHA\", }, } { code: -32601, message: \"\\\"Method not found\\\": session/stop\", data: { method: \"session/stop\", }, } Error handling request { jsonrpc: \"2.0\", id: 7, method: \"session/set_model\", params: { sessionId: \"ses_d2e7f3900ffebqdTMn2OAPCwHA\", modelId: \"matrix-model\", }, } { code: -32602, message: \"Invalid params: model not found: matrix-model\", data: { providerId: \"matrix-model\", modelId: \"matrix-model\", }, }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/kilo --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/kilo/workspace",
-      "durationSeconds": 9.486,
+      "durationSeconds": 10.09,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2032,9 +2103,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kimchi/extracted/bin/kimchi --mode acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kimchi/workspace",
-      "durationSeconds": 2.541,
+      "durationSeconds": 3.689,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2103,9 +2174,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kimi/extracted/kimi acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kimi/workspace",
-      "durationSeconds": 3.49,
+      "durationSeconds": 3.646,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2174,9 +2245,9 @@
       "stderrTail": "{\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"} {\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"} {\"level\":\"info\",\"msg\":\"acp: auth readiness probe failed, trying the OAuth summary\",\"error\":\"no provider configured; complete onboarding via /login or the providers endpoint\"}",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/kimi-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/kimi-code/workspace",
-      "durationSeconds": 5.23,
+      "durationSeconds": 4.684,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2245,9 +2316,9 @@
       "stderrTail": "Not logged in. Set the KIRO_API_KEY environment variable or run `kiro-cli login` first.",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/kiro/extracted/kirocli/bin/kiro-cli acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/kiro/workspace",
-      "durationSeconds": 1.248,
+      "durationSeconds": 1.591,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2317,9 +2388,9 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/minimax-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/minimax-code/workspace",
-      "durationSeconds": 8.813,
+      "durationSeconds": 8.677,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2386,12 +2457,12 @@
           "message": "Method not found"
         }
       },
-      "stderrTail": null,
+      "stderrTail": "Sentry is attempting to send 2 pending events Waiting up to 2 seconds Press Ctrl-C to quit",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/mistral-vibe/extracted/vibe-acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/mistral-vibe/workspace",
-      "durationSeconds": 7.3,
+      "durationSeconds": 7.295,
       "processExitCode": 0,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2460,9 +2531,9 @@
       "stderrTail": "received SIGTERM; flushed session logs",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/muse-code/extracted/muse acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/muse-code/workspace",
-      "durationSeconds": 5.58,
+      "durationSeconds": 4.106,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2528,12 +2599,12 @@
           "message": "Session not found: sess_matrix_probe"
         }
       },
-      "stderrTail": ": \"string\", \"length\": 11 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 43 } } [2026-12-31T13:15:36.428Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2026-12-31T13:15:36.428Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2026-12-31T13:15:36.431Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 14 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2026-12-31T13:15:36.432Z] [WARN ] [ACPCommand] Unsupported ACP method { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 } } [2026-12-31T13:15:36.432Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2026-12-31T13:15:36.433Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 17 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } }",
+      "stderrTail": ": \"string\", \"length\": 11 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 43 } } [2027-01-01T13:47:53.948Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2027-01-01T13:47:53.948Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2027-01-01T13:47:53.951Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 14 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } } [2027-01-01T13:47:53.951Z] [WARN ] [ACPCommand] Unsupported ACP method { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 12 } } [2027-01-01T13:47:53.952Z] [ERROR] [ACPSessionManager] Session not found { \"sessionId\": \"id_53d48b89bde6153a\" } [2027-01-01T13:47:53.952Z] [ERROR] [ACPCommand] Message handler error { \"method\": { \"captured\": false, \"type\": \"string\", \"length\": 17 }, \"error\": { \"captured\": false, \"type\": \"string\", \"length\": 36 } }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/nova --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/nova/workspace",
-      "durationSeconds": 18.582,
+      "durationSeconds": 17.618,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2581,7 +2652,7 @@
         "session/fork": {
           "status": "invalid_params",
           "code": -32602,
-          "message": "Invalid params: Cannot fork empty session: ses_d33c210f5ffePUmq8Cz1yFjBWq"
+          "message": "Invalid params: Cannot fork empty session: ses_d2e7e2175ffeGYEUTf2NUxJD4x"
         },
         "session/resume": {
           "status": "success",
@@ -2594,17 +2665,17 @@
           "message": "\"Method not found\": session/stop"
         },
         "session/set_model": {
-          "status": "method_not_found",
-          "code": -32601,
-          "message": "\"Method not found\": session/set_model"
+          "status": "no_response",
+          "code": null,
+          "message": "timeout after 5.0s"
         }
       },
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/opencode/extracted/opencode acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/opencode/workspace",
-      "durationSeconds": 3.927,
+      "durationSeconds": 9.477,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2652,7 +2723,7 @@
         "session/fork": {
           "status": "invalid_params",
           "code": -32602,
-          "message": "Invalid params: Cannot fork empty session: ses_d33c1fff3ffecE9u3hyBl92BWb"
+          "message": "Invalid params: Cannot fork empty session: ses_d2e7df7ceffepqNExb7Hz9ltzX"
         },
         "session/resume": {
           "status": "success",
@@ -2673,9 +2744,9 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/opencode-v2/extracted/opencode acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/opencode-v2/workspace",
-      "durationSeconds": 3.003,
+      "durationSeconds": 4.35,
       "processExitCode": 143,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2744,9 +2815,9 @@
       "stderrTail": "H. Then try again.', data: { code: 'ENOENT' } } Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/fork', data: { method: 'session/fork' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace', mcpServers: [] } } { code: -32601, message: '\"Method not found\": session/resume', data: { method: 'session/resume' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32601, message: '\"Method not found\": session/set_model', data: { method: 'session/set_model' } }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/pi-acp --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/pi-acp/workspace",
-      "durationSeconds": 1.049,
+      "durationSeconds": 1.084,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -2815,15 +2886,15 @@
       "stderrTail": null,
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/poolside/extracted/pool-linux-amd64 acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/poolside/workspace",
-      "durationSeconds": 0.772,
+      "durationSeconds": 0.556,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "qoder",
       "name": "Qoder CLI",
-      "registryVersion": "1.2.8",
+      "registryVersion": "1.2.9",
       "repository": null,
       "website": "https://qoder.com",
       "distribution": "npx",
@@ -2838,7 +2909,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "1.2.8",
+      "agentInfoVersion": "1.2.9",
       "authMethods": [
         "terminal"
       ],
@@ -2886,15 +2957,15 @@
       "stderrTail": null,
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/qoder --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/qoder/workspace",
-      "durationSeconds": 6.8,
+      "durationSeconds": 6.521,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
       "id": "qwen-code",
       "name": "Qwen Code",
-      "registryVersion": "0.35.1",
+      "registryVersion": "0.36.0",
       "repository": "https://github.com/QwenLM/qwen-code",
       "website": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
       "distribution": "npx",
@@ -2909,7 +2980,7 @@
         "message": null
       },
       "protocolVersion": 1,
-      "agentInfoVersion": "0.35.1",
+      "agentInfoVersion": "0.36.0",
       "authMethods": [
         "terminal"
       ],
@@ -2957,9 +3028,9 @@
       "stderrTail": "} Error handling request { jsonrpc: '2.0', id: 4, method: 'session/fork', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace', mcpServers: [] } } { code: -32002, message: 'Resource not found: session:sess_matrix_probe', data: { uri: 'session:sess_matrix_probe' } } Error handling request { jsonrpc: '2.0', id: 5, method: 'session/resume', params: { sessionId: 'sess_matrix_probe', cwd: '/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace', mcpServers: [] } } { code: -32002, message: 'Resource not found: session:sess_matrix_probe', data: { uri: 'session:sess_matrix_probe' } } Error handling request { jsonrpc: '2.0', id: 6, method: 'session/stop', params: { sessionId: 'sess_matrix_probe' } } { code: -32601, message: '\"Method not found\": session/stop', data: { method: 'session/stop' } } Error handling request { jsonrpc: '2.0', id: 7, method: 'session/set_model', params: { sessionId: 'sess_matrix_probe', modelId: 'matrix-model' } } { code: -32602, message: 'Invalid params: Session not found for id: sess_matrix_probe', data: undefined }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/qwen-code --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/qwen-code/workspace",
-      "durationSeconds": 6.717,
+      "durationSeconds": 6.594,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -3025,12 +3096,12 @@
           "message": "Method not found"
         }
       },
-      "stderrTail": "m INFO\u001b[0m \u001b[2msigit\u001b[0m\u001b[2m:\u001b[0m resume_session: restored 0 message(s), replayed 0 update(s) for 931e9aad-d475-4e2a-9baf-c0fb0d97f0c1 \u001b[2m2026-12-31T13:16:10.749458Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/stop\" \u001b[2m2026-12-31T13:16:10.749467Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(6) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/stop \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/stop\")) } \u001b[2m2026-12-31T13:16:10.749650Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/set_model\" \u001b[2m2026-12-31T13:16:10.749657Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(7) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/set_model \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/set_model\")) }",
+      "stderrTail": "m INFO\u001b[0m \u001b[2msigit\u001b[0m\u001b[2m:\u001b[0m resume_session: restored 0 message(s), replayed 0 update(s) for 78d4ffdc-0c12-4b6f-bff1-92411dd311d3 \u001b[2m2027-01-01T13:48:34.618850Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/stop\" \u001b[2m2027-01-01T13:48:34.618858Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(6) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/stop \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/stop\")) } \u001b[2m2027-01-01T13:48:34.618979Z\u001b[0m \u001b[32m INFO\u001b[0m \u001b[2magent_client_protocol::jsonrpc::incoming_actor\u001b[0m\u001b[2m:\u001b[0m Rejecting request with error, no handler \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0m\"session/set_model\" \u001b[2m2027-01-01T13:48:34.618984Z\u001b[0m \u001b[33m WARN\u001b[0m \u001b[2magent_client_protocol::jsonrpc::outgoing_actor\u001b[0m\u001b[2m:\u001b[0m Sending error response \u001b[3mid\u001b[0m\u001b[2m=\u001b[0mNumber(7) \u001b[3mmethod\u001b[0m\u001b[2m=\u001b[0msession/set_model \u001b[3merror\u001b[0m\u001b[2m=\u001b[0mError { code: -32601: Method not found, message: \"Method not found\", data: Some(String(\"session/set_model\")) }",
       "commandPreview": "npx --prefix /home/runner/work/_temp/matrix-sandbox/npx/sigit --yes",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/npx/sigit/workspace",
-      "durationSeconds": 3.324,
+      "durationSeconds": 3.248,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     },
     {
@@ -3099,9 +3170,9 @@
       "stderrTail": "Update check failed: Failed to fetch release info",
       "commandPreview": "/home/runner/work/_temp/matrix-sandbox/binary/stakpak/extracted/stakpak acp",
       "workspaceCwd": "/home/runner/work/_temp/matrix-sandbox/binary/stakpak/workspace",
-      "durationSeconds": 2.904,
+      "durationSeconds": 3.071,
       "processExitCode": -15,
-      "probedAt": "2026-12-31T13:10:47+00:00",
+      "probedAt": "2027-01-01T13:42:49+00:00",
       "reusedFromPrevious": false
     }
   ]
