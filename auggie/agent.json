@@ -1,7 +1,7 @@
 {
   "id": "auggie",
   "name": "Auggie CLI",
-  "version": "0.37.0",
+  "version": "1.3.1",
   "description": "Augment Code's powerful software agent, backed by industry-leading context engine",
   "repository": "https://github.com/augmentcode/auggie",
   "website": "https://www.augmentcode.com/",
@@ -13,7 +13,7 @@
   "icon": "./icon.svg",
   "distribution": {
     "npx": {
-      "package": "@augmentcode/auggie@0.37.0",
+      "package": "@augmentcode/auggie@1.3.1",
       "args": [
         "--acp"
       ],
