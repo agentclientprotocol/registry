@@ -1,0 +1,50 @@
+{
+  "id": "oh-my-pi",
+  "name": "Oh My Pi",
+  "version": "19.4.9",
+  "description": "Coding agent CLI with read, bash, edit, write tools and session management",
+  "repository": "https://github.com/can1357/oh-my-pi",
+  "website": "https://omp.sh",
+  "license": "MIT",
+  "license_url": "https://github.com/can1357/oh-my-pi/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-darwin-arm64",
+        "cmd": "./omp-darwin-arm64",
+        "args": ["acp"],
+        "sha256": "ed141c10212420d54b5648db8aa6464c6e45784be8e773cace2f6db6299a2682"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-darwin-x64",
+        "cmd": "./omp-darwin-x64",
+        "args": ["acp"],
+        "sha256": "52d2b2e6d6783ab2e68f829068b47ea60c428c17bd551c698ea3ae67924d5f82"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-linux-arm64",
+        "cmd": "./omp-linux-arm64",
+        "args": ["acp"],
+        "sha256": "3a7e970e4e258cf9cf2e8e0dcef7551aa1bda78525cbdbd6b04600dc8597af2a"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-linux-x64",
+        "cmd": "./omp-linux-x64",
+        "args": ["acp"],
+        "sha256": "c75620e4733fb5d49cb2d0690c50758c2594bce64e6c30604b7adc3e9cb5c156"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-windows-arm64.exe",
+        "cmd": "./omp-windows-arm64.exe",
+        "args": ["acp"],
+        "sha256": "5948080992e70accdce100e61d8040e2dff76eb5aa3d387401f8072ff94d09f0"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/can1357/oh-my-pi/releases/download/v19.4.9/omp-windows-x64.exe",
+        "cmd": "./omp-windows-x64.exe",
+        "args": ["acp"],
+        "sha256": "5651e9da8ddccff38579781dc08b9bcd9f8b5a9245698b3a53fd7966b4cffe2a"
+      }
+    }
+  }
+}
