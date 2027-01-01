@@ -1,0 +1,32 @@
+{
+  "id": "agentpark",
+  "name": "AgentPark",
+  "version": "0.1.0",
+  "description": "Programmable multi-provider AI coding agent with tools, skills, MCP, and interactive terminal provider setup.",
+  "repository": "https://github.com/GShenLin/AgentPark",
+  "website": "https://github.com/GShenLin/AgentPark/blob/main/docs/agentpark-acp.en.md",
+  "authors": [
+    "AgentPark Contributors"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/GShenLin/AgentPark/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/GShenLin/AgentPark/releases/download/v0.1.0/agentpark-acp-darwin-aarch64.tar.gz",
+        "cmd": "./agentpark-acp",
+        "sha256": "2487bba8ff9db2c547d58da0595c016f6733a86770dd945bd7294fddd1154c4b"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/GShenLin/AgentPark/releases/download/v0.1.0/agentpark-acp-linux-x86_64.tar.gz",
+        "cmd": "./agentpark-acp",
+        "sha256": "7d70afcf1460128b3e6f9dd8a732334e099b1ded1a9a3c2c2f1414e0addcfdad"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/GShenLin/AgentPark/releases/download/v0.1.0/agentpark-acp-windows-x86_64.zip",
+        "cmd": "./agentpark-acp.exe",
+        "sha256": "037838b351f6a20e0542133c0afbb211251c26d81c3172897a9e36fa8c936f14"
+      }
+    }
+  }
+}
