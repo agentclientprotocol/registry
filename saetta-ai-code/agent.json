@@ -1,0 +1,48 @@
+{
+  "id": "saetta-ai-code",
+  "name": "Saetta AI Code",
+  "version": "0.9.22",
+  "description": "Coding agent that edits your project, runs your tests and shows every change",
+  "website": "https://saettaai.com/code.html",
+  "authors": [
+    "Saetta AI"
+  ],
+  "license": "proprietary",
+  "license_url": "https://saettaai.com/terms.html",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://saettaai.com/code/saetta_0.9.22_darwin_arm64.tar.gz",
+        "sha256": "8470bf12b4dcb43d99653f4abbeb7479af0943059c3abeeeee65c261dd42a728",
+        "cmd": "./saetta",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://saettaai.com/code/saetta_0.9.22_linux_arm64.tar.gz",
+        "sha256": "86ed0692d0c902d9ea143007d26e817bf50b61be857d10dd5919a7c7f29eb026",
+        "cmd": "./saetta",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://saettaai.com/code/saetta_0.9.22_linux_amd64.tar.gz",
+        "sha256": "02abcc582b5b56e02225da90cb109ba671095adc60aab95696b4a470fca5d805",
+        "cmd": "./saetta",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://saettaai.com/code/saetta_0.9.22_windows_amd64.zip",
+        "sha256": "d6a6a94771b5a42151543ac32f992b7b25aabd4bc871a610f6ff92fc59c804e9",
+        "cmd": "saettaai.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
