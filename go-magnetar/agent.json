@@ -1,0 +1,57 @@
+{
+  "id": "go-magnetar",
+  "name": "go-magnetar",
+  "version": "1.17.0",
+  "description": "An AI-powered development environment with an integrated knowledge base, customizable skills, and a multi-agent architecture",
+  "repository": "https://github.com/wmentor/go-magnetar",
+  "website": "https://github.com/wmentor/go-magnetar",
+  "authors": [
+    "wmentor"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/wmentor/go-magnetar/blob/master/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/wmentor/go-magnetar/releases/download/v1.17.0/go-magnetar_1.17.0_darwin_arm64.tar.gz",
+        "cmd": "./go-magnetar",
+        "args": [
+          "--acp"
+        ],
+        "sha256": "466c3e1f35a7f4be43ab5eea86e49ddb1c30ae8aa3447252793fc19d03319f3a"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/wmentor/go-magnetar/releases/download/v1.17.0/go-magnetar_1.17.0_darwin_amd64.tar.gz",
+        "cmd": "./go-magnetar",
+        "args": [
+          "--acp"
+        ],
+        "sha256": "83e016e50eccac141f3bc97194fb34d58ad1147551704fca8d1997a0385e26a6"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/wmentor/go-magnetar/releases/download/v1.17.0/go-magnetar_1.17.0_linux_arm64.tar.gz",
+        "cmd": "./go-magnetar",
+        "args": [
+          "--acp"
+        ],
+        "sha256": "8c2da88dbf7e0815e4af4cd200ea74ab976d7242054be2c8fdcbf8ec88a4c47c"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/wmentor/go-magnetar/releases/download/v1.17.0/go-magnetar_1.17.0_linux_amd64.tar.gz",
+        "cmd": "./go-magnetar",
+        "args": [
+          "--acp"
+        ],
+        "sha256": "551f327e0cdae5698a47fbf1e365f229e178c7c645f3c5a589016dfc94cdc1d5"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/wmentor/go-magnetar/releases/download/v1.17.0/go-magnetar_1.17.0_windows_amd64.zip",
+        "cmd": "./go-magnetar.exe",
+        "args": [
+          "--acp"
+        ],
+        "sha256": "b0782040a830d54518c6335704b165a594b1acaac11ec758caf51980abfa3f04"
+      }
+    }
+  }
+}
