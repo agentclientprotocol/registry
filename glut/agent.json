@@ -1,0 +1,65 @@
+{
+  "id": "glut",
+  "name": "Glut",
+  "version": "0.2.0",
+  "description": "An open-source coding agent: every command sandboxed, a gate that asks before what matters, any model (OpenRouter, Ollama or your own provider).",
+  "repository": "https://github.com/axiomata-labs/glut",
+  "website": "https://glut-ai.com",
+  "authors": [
+    "Axiomata Labs"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "license_url": "https://github.com/axiomata-labs/glut/blob/main/LICENSE-MIT",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-aarch64-apple-darwin.tar.gz",
+        "sha256": "d46796f66f1240aadf3e29704c7b825544703ff9b9e2bd429473627c15581f09",
+        "cmd": "./glut-aarch64-apple-darwin/glut",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-x86_64-apple-darwin.tar.gz",
+        "sha256": "edac4e54cb595ffcc1d6e59ac4b088042a33c03d0a25a75f534b2e74ca360fc0",
+        "cmd": "./glut-x86_64-apple-darwin/glut",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "7c9ac182043ea91f0082fbc5a8c99275093d33fe1e947b7e110d494afffb72e7",
+        "cmd": "./glut-aarch64-unknown-linux-musl/glut",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "7c9ac182043ea91f0082fbc5a8c99275093d33fe1e947b7e110d494afffb72e7",
+        "cmd": "./glut-aarch64-unknown-linux-musl/glut",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "4e9ef4eb798a92963b7629d2a1674aefd05c520e729efd2e2baa19c72f6b451c",
+        "cmd": "./glut-x86_64-unknown-linux-musl/glut",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/axiomata-labs/glut/releases/download/v0.2.0/glut-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "4e9ef4eb798a92963b7629d2a1674aefd05c520e729efd2e2baa19c72f6b451c",
+        "cmd": "./glut-x86_64-unknown-linux-musl/glut",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
