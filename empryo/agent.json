@@ -1,0 +1,46 @@
+{
+  "id": "empryo",
+  "name": "Empryo",
+  "version": "4.2.2",
+  "description": "AI coding agent that maps your repo, edits code by symbol and runs your checks, on any model or the plan you already pay for",
+  "repository": "https://github.com/proxysoul/Empryo",
+  "website": "https://empryo.com/docs/surfaces/acp",
+  "authors": ["proxySoul"],
+  "license": "LicenseRef-Empryo-1.0",
+  "license_url": "https://github.com/proxysoul/Empryo/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://dl.empryo.com/v4.2.2/empryo-4.2.2-darwin-arm64.tar.gz",
+        "cmd": "./empryo-4.2.2-darwin-arm64/empryo",
+        "args": ["acp"],
+        "sha256": "8680cb3c36def4d57f6a563eebc7755bb98208b162d6edc6b510a481128d3df9"
+      },
+      "darwin-x86_64": {
+        "archive": "https://dl.empryo.com/v4.2.2/empryo-4.2.2-darwin-x64.tar.gz",
+        "cmd": "./empryo-4.2.2-darwin-x64/empryo",
+        "args": ["acp"],
+        "sha256": "cfd1f6edde3697d8b4688819e135b2f17bb9b863b76dddc1eae190c096b5a784"
+      },
+      "linux-aarch64": {
+        "archive": "https://dl.empryo.com/v4.2.2/empryo-4.2.2-linux-arm64.tar.gz",
+        "cmd": "./empryo-4.2.2-linux-arm64/empryo",
+        "args": ["acp"],
+        "sha256": "3156635f6669584041bbf70848a476a145dc05495d276755b35367505013cb8a"
+      },
+      "linux-x86_64": {
+        "archive": "https://dl.empryo.com/v4.2.2/empryo-4.2.2-linux-x64.tar.gz",
+        "cmd": "./empryo-4.2.2-linux-x64/empryo",
+        "args": ["acp"],
+        "sha256": "6219dc51aebede644317e2977ae216628769c74cc130e069040f68298237255e"
+      },
+      "windows-x86_64": {
+        "archive": "https://dl.empryo.com/v4.2.2/empryo-4.2.2-windows-x64.zip",
+        "cmd": "./empryo.exe",
+        "args": ["acp"],
+        "sha256": "fa4ea64bcda206b1d55f6a0d40b6d7ed845a364219a3493446b9fd67fbbebefc"
+      }
+    }
+  }
+}
