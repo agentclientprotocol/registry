@@ -1,0 +1,57 @@
+{
+  "id": "xibe",
+  "name": "xibe",
+  "version": "0.9.89",
+  "description": "A fast, terminal-native coding agent with live tool cards, streaming reasoning, subagents, MCP plugins, skills, and hooks. Works standalone (TUI) or as an ACP agent in any editor.",
+  "repository": "https://github.com/xibe-ai/xibe",
+  "website": "https://xibe.ai",
+  "authors": ["1ay1 <tfeayush@gmail.com>"],
+  "license": "MIT",
+  "license_url": "https://github.com/xibe-ai/xibe/blob/master/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-macos-arm64",
+        "sha256": "21d6b03cf8767c6f97e76f7f8fcd175f411a3a5b8369d8a61012e9f2e3f92ac9",
+        "cmd": "./xibe-macos-arm64",
+        "args": ["acp"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-macos-x86_64",
+        "sha256": "ab11b4ed0bda3cb0d9b1749c1f51dc54c4c0c9bfdf961cd10aaaef0a3da2304a",
+        "cmd": "./xibe-macos-x86_64",
+        "args": ["acp"]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-linux-aarch64",
+        "sha256": "f6defce64e225129dc5a5c66a8327e3ce154093bb676cda6042700d10b0f2cff",
+        "cmd": "./xibe-linux-aarch64",
+        "args": ["acp"]
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-linux-aarch64",
+        "sha256": "f6defce64e225129dc5a5c66a8327e3ce154093bb676cda6042700d10b0f2cff",
+        "cmd": "./xibe-linux-aarch64",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-linux-x86_64",
+        "sha256": "184b59ef99de73f3855b12f693c84eb86731275012743b1948a896743880b8a0",
+        "cmd": "./xibe-linux-x86_64",
+        "args": ["acp"]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-linux-x86_64",
+        "sha256": "184b59ef99de73f3855b12f693c84eb86731275012743b1948a896743880b8a0",
+        "cmd": "./xibe-linux-x86_64",
+        "args": ["acp"]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/xibe-ai/xibe/releases/download/v0.9.89/xibe-windows-x86_64.exe",
+        "sha256": "024833a690b1ba9872ab3c888e8bdc537b78f6f4ec825691d1c84ee246de5d28",
+        "cmd": "xibe-windows-x86_64.exe",
+        "args": ["acp"]
+      }
+    }
+  }
+}
