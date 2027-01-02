@@ -1,7 +1,7 @@
 {
   "id": "azet",
   "name": "AZET",
-  "version": "3.8.1",
+  "version": "3.8.3",
   "description": "AZET's agent for office work and code: spreadsheets, documents, research and changes to a repository",
   "repository": "https://github.com/azet-llc/azet",
   "website": "https://azet.io/products/harness",
@@ -13,48 +13,48 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-darwin-arm64.tar.gz",
-        "sha256": "399850524759254d57a7d387e58d71b1b247f5a1e7882fbd7376ab00669bb14d",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-darwin-arm64.tar.gz",
+        "sha256": "2e31bb5b040069b42505f887c6895dba2071f0c1dcd45f504422f51e58b665aa",
         "cmd": "./azet/azet",
         "args": [
           "acp"
         ]
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-darwin-x64.tar.gz",
-        "sha256": "d02125490f95dd35facee417647edd23e0186620272d8a6319db65418aa3683c",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-darwin-x64.tar.gz",
+        "sha256": "04d851a01d81866b17ba8b7112a13c7c26047472ba2f7e446af9e3c8c8cf92a2",
         "cmd": "./azet/azet",
         "args": [
           "acp"
         ]
       },
       "linux-aarch64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-linux-arm64.tar.gz",
-        "sha256": "5a24e328b6aa12bcf72158d102155da0819e4e0b0764abd9f2433093e119bff9",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-linux-arm64.tar.gz",
+        "sha256": "8bc58f02d5329a5c940aaab69c18b26004e13ee120535dd21d20180711b4aebd",
         "cmd": "./azet/azet",
         "args": [
           "acp"
         ]
       },
       "linux-x86_64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-linux-x64.tar.gz",
-        "sha256": "40651eb5189f64b7e2ec093aac832fe926f849f13ea5d65ec832e0dbec5a64e5",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-linux-x64.tar.gz",
+        "sha256": "06354f364d378ec92008f9aba00c1b4e509f7eea8fbc62a801533bfab771baaa",
         "cmd": "./azet/azet",
         "args": [
           "acp"
         ]
       },
       "windows-aarch64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-win32-arm64.tar.gz",
-        "sha256": "6b70be9406569a85fb8df6452651f50c008084fbe919a6c5264d462c3eb1475a",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-win32-arm64.tar.gz",
+        "sha256": "df72c5a87cc7e5775f99e516cd90a75c1f1810bb42e684b2f0f4b10ecae08e6d",
         "cmd": "./azet/azet.cmd",
         "args": [
           "acp"
         ]
       },
       "windows-x86_64": {
-        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.1/azet-3.8.1-win32-x64.tar.gz",
-        "sha256": "edc8d3004bcccc07e17b1d81c4d464b6c9b14b3a8af666f627f58cda291b920a",
+        "archive": "https://github.com/azet-llc/azet/releases/download/v3.8.3/azet-3.8.3-win32-x64.tar.gz",
+        "sha256": "8a6d8c5284fd1d5cd92f70823466cb40539ebd6912376ed6181c7e917deb0f49",
         "cmd": "./azet/azet.cmd",
         "args": [
           "acp"
