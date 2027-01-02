@@ -1,0 +1,105 @@
+{
+  "id": "wissetty",
+  "name": "Wissetty",
+  "version": "1.3.0",
+  "description": "AI coding assistant for developers, DevOps and SRE that works with many model providers (experimental ACP support)",
+  "repository": "https://github.com/aigentist/wissetty",
+  "website": "https://github.com/aigentist/wissetty/blob/main/docs/experimental/acp.md",
+  "authors": [
+    "Aigentist"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/aigentist/wissetty/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-aarch64-apple-darwin",
+        "sha256": "5a6dfd795d8973127bdf4a046a44813303f99e55313218dc14ae0f8f84bca4b2",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-x86_64-apple-darwin",
+        "sha256": "af68bb0a98f33e61f5567188af56be71c191955fa458e31d7257730d495619d0",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-aarch64-unknown-linux-gnu",
+        "sha256": "73d22e612ee643f58db8e4ab076c09ee93688764db9e0230dcda6d4fa1b0a865",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-aarch64-unknown-linux-musl",
+        "sha256": "a66a020668a61564e3c4140768468fbfddaf313d9266799690a9575b9f5b598d",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-x86_64-unknown-linux-gnu",
+        "sha256": "edbdf88a81be9b3f17a86eccbf6b38d71a7a5791ca6698ae7dffb3c01c9d7a81",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-x86_64-unknown-linux-musl",
+        "sha256": "50952c4013b03618052be0f36b95f92f3ca7b632f9e052c19187aed241c530b9",
+        "cmd": "./wissetty",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-aarch64-pc-windows-msvc.exe",
+        "sha256": "31b117651ee05b7e110234c553190b6837b64899bbcc5e13e97eff4a911f0485",
+        "cmd": "./wissetty.exe",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/aigentist/wissetty/releases/download/v1.3.0/wissetty-x86_64-pc-windows-msvc.exe",
+        "sha256": "c05c0d8b99950c7bc86a4a6051b52eee1c1cd3dc80da4ca0928c1aa99d9da5ac",
+        "cmd": "./wissetty.exe",
+        "args": [
+          "acp"
+        ],
+        "env": {
+          "WISSETTY_ACP": "true"
+        }
+      }
+    }
+  }
+}
