@@ -1,0 +1,16 @@
+{
+  "id": "junior",
+  "name": "Junior",
+  "version": "0.359.0",
+  "description": "Connect to your Junior deployment to investigate issues and work on code. Enter its URL at sign-in.",
+  "repository": "https://github.com/getsentry/junior",
+  "website": "https://junior.sentry.dev/reference/config-and-env/#remote-acp",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/getsentry/junior/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "@sentry/junior@0.359.0",
+      "args": ["acp"]
+    }
+  }
+}
