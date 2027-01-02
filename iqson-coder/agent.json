@@ -1,0 +1,22 @@
+{
+  "id": "iqson-coder",
+  "name": "IQ Son Coder",
+  "version": "1.0.9",
+  "description": "Coding agent from iqson.ai that reads, edits and runs your project with the IQ Son models",
+  "repository": "https://github.com/iqsonai/iqson-coder",
+  "website": "https://iqson.ai/developer",
+  "authors": [
+    "IQ Son"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/iqsonai/iqson-coder/blob/main/LICENSE",
+  "icon": "./icon.svg",
+  "distribution": {
+    "npx": {
+      "package": "iqson-coder@1.0.9",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
