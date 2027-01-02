@@ -1,7 +1,7 @@
 {
   "id": "harn",
   "name": "Harn",
-  "version": "0.10.206",
+  "version": "0.10.207",
   "description": "Harn runs .harn agent pipelines as a native ACP coding agent over stdio.",
   "repository": "https://github.com/burin-labs/harn",
   "website": "https://harnlang.com",
@@ -13,49 +13,49 @@
   "distribution": {
     "binary": {
       "darwin-aarch64": {
-        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.206/harn-aarch64-apple-darwin.tar.gz",
+        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.207/harn-aarch64-apple-darwin.tar.gz",
         "cmd": "./harn",
         "args": [
           "serve",
           "acp"
         ],
-        "sha256": "63810d06d3e6eed2377d31932c7b78bc0416d611a0e6e089818d02cf958dde05"
+        "sha256": "447b32600907e24c957314be54812b76816828e13d366fcdff59a15e90325460"
       },
       "darwin-x86_64": {
-        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.206/harn-x86_64-apple-darwin.tar.gz",
+        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.207/harn-x86_64-apple-darwin.tar.gz",
         "cmd": "./harn",
         "args": [
           "serve",
           "acp"
         ],
-        "sha256": "7157e629bd8177999d89e1980d20bc81e239f590348e87639bde393735cfef60"
+        "sha256": "1314ff591cd066cc287d76fa06dc60a5c7c28101096c6fc78a4a8f5b47e182cd"
       },
       "linux-aarch64": {
-        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.206/harn-aarch64-unknown-linux-gnu.tar.gz",
+        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.207/harn-aarch64-unknown-linux-gnu.tar.gz",
         "cmd": "./harn",
         "args": [
           "serve",
           "acp"
         ],
-        "sha256": "998a08f28dc60ba31551ae4d051833db69fdd6b18ceab4a23ba86c588c6b7f70"
+        "sha256": "d693331180da61ba76db5efdd1d0d2d9396656370227930b0647f2855325c092"
       },
       "linux-x86_64": {
-        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.206/harn-x86_64-unknown-linux-gnu.tar.gz",
+        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.207/harn-x86_64-unknown-linux-gnu.tar.gz",
         "cmd": "./harn",
         "args": [
           "serve",
           "acp"
         ],
-        "sha256": "e55946319356d859b77dbf494900809c70d02777ca4c959b3a2d928570e534dd"
+        "sha256": "88e735ab97e6200fab82978949694eaf0b98010f784619c4e3c74c9a0a5d5646"
       },
       "windows-x86_64": {
-        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.206/harn-x86_64-pc-windows-msvc.zip",
+        "archive": "https://github.com/burin-labs/harn/releases/download/v0.10.207/harn-x86_64-pc-windows-msvc.zip",
         "cmd": "harn.exe",
         "args": [
           "serve",
           "acp"
         ],
-        "sha256": "f9896a8ab3de242d31b8946d4779f58a07fd7d389e969c64b7bc79ad32f10390"
+        "sha256": "a82d30cd24246e6b22af84e7ffa0ba1f46ed072e06481cbfd3af861066ae4650"
       }
     }
   }
