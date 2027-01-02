@@ -1,0 +1,73 @@
+{
+  "id": "ezcode",
+  "name": "ezCODE",
+  "version": "0.2.0",
+  "description": "An open-source AI coding CLI with a full terminal app: a task in every tab, diff review, rewind and steering. One native Rust program, built for speed.",
+  "repository": "https://github.com/0xJ1nn/ezcode",
+  "website": "https://ezcodeoss.dev",
+  "authors": [
+    "ezCODE contributors"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/0xJ1nn/ezcode/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-macos-aarch64.tar.gz",
+        "sha256": "6c80de88648e88caed12a07165022245bfe4d07ab8278071c011d657543c07e9",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-macos-x86_64.tar.gz",
+        "sha256": "26603f2d69c175eccd8baf931740cbeaa1a8ad23a084eaeb091ab6bc698f16dd",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-linux-aarch64.tar.gz",
+        "sha256": "96a604defa31a33b85b43ac9cc2d3dbd58f6d32ca4044928e51452a5a89330ce",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-linux-aarch64.tar.gz",
+        "sha256": "96a604defa31a33b85b43ac9cc2d3dbd58f6d32ca4044928e51452a5a89330ce",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-linux-x86_64.tar.gz",
+        "sha256": "272d0ea4f0842b0a2ca0b32c7ace6db3075085104a6abb3c59a75be6525b745e",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-linux-x86_64.tar.gz",
+        "sha256": "272d0ea4f0842b0a2ca0b32c7ace6db3075085104a6abb3c59a75be6525b745e",
+        "cmd": "./ez",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/0xJ1nn/ezcode/releases/download/v0.2.0/ez-windows-x86_64.tar.gz",
+        "sha256": "92e12066cc86aff4344696507a96e7a83a1416d221af6842d4156dbde7c9406f",
+        "cmd": "./ez.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
