@@ -1,0 +1,73 @@
+{
+  "id": "gambit",
+  "name": "Gambit",
+  "version": "0.34.2",
+  "description": "A fast coding agent for the terminal, written in Blood. Any model, teams of agents, and undo that includes your files.",
+  "repository": "https://github.com/gambit-agent/Gambit",
+  "website": "https://gambit-docs.vercel.app/",
+  "authors": [
+    "Sergio Masellis"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/gambit-agent/Gambit/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-darwin-arm64",
+        "cmd": "./gambit-darwin-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "a38be246a2329f1d0a81f97a6633cdcf64f3df9dbadff760d417236c8a623331"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-darwin-x64",
+        "cmd": "./gambit-darwin-x64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "8dd174e248260c79c13b7cc526d14e882ae1dabdbdfa3f21461e6ebf3158e762"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-linux-arm64",
+        "cmd": "./gambit-linux-arm64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "6d544252d067afe4ff104f0b168e8edbbcd403356102eb003fb84a57f161bd6a"
+      },
+      "linux-aarch64-musl": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-linux-arm64-musl",
+        "cmd": "./gambit-linux-arm64-musl",
+        "args": [
+          "acp"
+        ],
+        "sha256": "6d544252d067afe4ff104f0b168e8edbbcd403356102eb003fb84a57f161bd6a"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-linux-x64",
+        "cmd": "./gambit-linux-x64",
+        "args": [
+          "acp"
+        ],
+        "sha256": "3004da893def1a8cfac31d727c8e20a9f00847dbc9f0b1771cbddd970890e9cd"
+      },
+      "linux-x86_64-musl": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-linux-x64-musl",
+        "cmd": "./gambit-linux-x64-musl",
+        "args": [
+          "acp"
+        ],
+        "sha256": "3004da893def1a8cfac31d727c8e20a9f00847dbc9f0b1771cbddd970890e9cd"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/gambit-agent/Gambit/releases/download/v0.34.2/gambit-windows-x64.exe",
+        "cmd": "./gambit-windows-x64.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "91deb8fb52d4eef78ae8409cbb881028b824c49b6c21f95b15474db6c6db354c"
+      }
+    }
+  }
+}
