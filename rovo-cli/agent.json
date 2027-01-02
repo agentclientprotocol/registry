@@ -1,0 +1,44 @@
+{
+  "id": "rovo-cli",
+  "name": "Rovo CLI",
+  "version": "202612.17.1",
+  "description": "Atlassian's Rovo agent in your terminal, with your Jira, Confluence and connected-app context",
+  "website": "https://www.atlassian.com/software/rovo",
+  "authors": ["Atlassian"],
+  "license": "proprietary",
+  "license_url": "https://www.atlassian.com/legal/cloud-terms-of-service",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://rovo-cli-cdn.prod-east.frontend.public.atl-paas.net/assets/staging-native/11769-41ac3e4bfffa91ad9a255a0bc8933e7f741c3cdc/darwin-arm64/sha256/8aafd83b4154ed5a966bccedd5eca12159912115d5c3992ccf580c5a003232fa/rovo-cli-test-202612.17.1-darwin-arm64-ci-11769-41ac3e4bfffa.zip",
+        "sha256": "8aafd83b4154ed5a966bccedd5eca12159912115d5c3992ccf580c5a003232fa",
+        "cmd": "./alta-rovo",
+        "args": ["acp"]
+      },
+      "darwin-x86_64": {
+        "archive": "https://rovo-cli-cdn.prod-east.frontend.public.atl-paas.net/assets/staging-native/11769-41ac3e4bfffa91ad9a255a0bc8933e7f741c3cdc/darwin-x86_64/sha256/d1aa7d95c82671b43d9ca7059ca04ad4fae7d779582948aa539959145e3ab9da/rovo-cli-test-202612.17.1-darwin-x86_64-ci-11769-41ac3e4bfffa.zip",
+        "sha256": "d1aa7d95c82671b43d9ca7059ca04ad4fae7d779582948aa539959145e3ab9da",
+        "cmd": "./alta-rovo",
+        "args": ["acp"]
+      },
+      "linux-aarch64": {
+        "archive": "https://rovo-cli-cdn.prod-east.frontend.public.atl-paas.net/assets/staging-native/11769-41ac3e4bfffa91ad9a255a0bc8933e7f741c3cdc/linux-aarch64/sha256/f5049ab682fae4fb5242cd779fb7c90f15a3c9435f092aade2d8723900274b9d/rovo-cli-test-202612.17.1-linux-aarch64-ci-11769-41ac3e4bfffa.zip",
+        "sha256": "f5049ab682fae4fb5242cd779fb7c90f15a3c9435f092aade2d8723900274b9d",
+        "cmd": "./alta-rovo",
+        "args": ["acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://rovo-cli-cdn.prod-east.frontend.public.atl-paas.net/assets/staging-native/11769-41ac3e4bfffa91ad9a255a0bc8933e7f741c3cdc/linux-x86_64/sha256/87211ea60c11fd0208026b988dcac8e7647ceb13f7a49bbb604abddbde1f5014/rovo-cli-test-202612.17.1-linux-x86_64-ci-11769-41ac3e4bfffa.zip",
+        "sha256": "87211ea60c11fd0208026b988dcac8e7647ceb13f7a49bbb604abddbde1f5014",
+        "cmd": "./alta-rovo",
+        "args": ["acp"]
+      },
+      "windows-x86_64": {
+        "archive": "https://rovo-cli-cdn.prod-east.frontend.public.atl-paas.net/assets/staging-native/11769-41ac3e4bfffa91ad9a255a0bc8933e7f741c3cdc/win32-x86_64/sha256/3bc0b2063be677e0f146fd27dbe5a41986e0b0139797b3e76ec45676d03b718f/rovo-cli-test-202612.17.1-win32-x86_64-ci-11769-41ac3e4bfffa.zip",
+        "sha256": "3bc0b2063be677e0f146fd27dbe5a41986e0b0139797b3e76ec45676d03b718f",
+        "cmd": "./alta-rovo.exe",
+        "args": ["acp"]
+      }
+    }
+  }
+}
