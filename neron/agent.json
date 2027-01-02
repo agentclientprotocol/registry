@@ -1,0 +1,11 @@
+{
+  "id": "neron",
+  "name": "Neron",
+  "version": "1.0.1",
+  "description": "General-purpose AI agent for writing, analysis and persistent tasks with local or cloud models.",
+  "website": "https://neron.one/api",
+  "license_url": "https://neron.one/landing/terms.html",
+  "distribution": {
+    "npx": { "package": "@skynes/neron@1.0.1", "args": ["acp"] }
+  }
+}
