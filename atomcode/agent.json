@@ -1,0 +1,21 @@
+{
+  "id": "atomcode",
+  "name": "AtomCode",
+  "version": "5.3.1",
+  "description": "Open-source terminal coding agent in Rust. Connect any LLM, edit code, run commands and verify changes autonomously.",
+  "repository": "https://github.com/atomgit-atomcode/atomcode",
+  "website": "https://atomcode.atomgit.com/",
+  "authors": [
+    "AtomGit"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/atomgit-atomcode/atomcode/blob/main/LICENSE",
+  "distribution": {
+    "npx": {
+      "package": "@atomgit.com/atomcode@5.3.1",
+      "args": [
+        "acp"
+      ]
+    }
+  }
+}
