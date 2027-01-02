@@ -547,6 +547,9 @@ def apply_update(update: VersionUpdate) -> bool:
                     url = url.replace(f"-{old_short}.", f"-{new_short}.")
                     url = url.replace(f"-{old_short}-", f"-{new_short}-")
                 target["archive"] = url
+                # Archives may wrap the executable in a versioned directory
+                if "cmd" in target:
+                    target["cmd"] = target["cmd"].replace(f"_{old_version}_", f"_{new_version}_")
 
                 if is_github_repository:
                     if asset_digests is None:

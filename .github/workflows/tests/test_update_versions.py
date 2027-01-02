@@ -291,6 +291,20 @@ class TestApplyUpdateSha256Refresh:
         mock_digests.assert_not_called()
         assert "no release digest" not in capsys.readouterr().err
 
+    @patch("update_versions.get_github_release_digests", return_value={})
+    def test_updates_version_in_wrapped_cmd(self, _mock_digests, tmp_path: Path):
+        agent_path = self._write_agent(tmp_path, sha256=None)
+        data = json.loads(agent_path.read_text())
+        target = data["distribution"]["binary"]["linux-x86_64"]
+        target["cmd"] = "./agent_1.0.0_Linux_x86_64/agent"
+        agent_path.write_text(json.dumps(data))
+
+        assert apply_update(self._update(agent_path)) is True
+
+        updated = json.loads(agent_path.read_text())
+        target = updated["distribution"]["binary"]["linux-x86_64"]
+        assert target["cmd"] == "./agent_2.0.0_Linux_x86_64/agent"
+
 
 # --- preview channel ---
 

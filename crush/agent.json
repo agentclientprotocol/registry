@@ -1,0 +1,65 @@
+{
+  "id": "crush",
+  "name": "Crush",
+  "version": "1.2.1",
+  "description": "Glamourous agentic coding for all",
+  "repository": "https://github.com/charmbracelet/crush",
+  "website": "https://crush.charm.land",
+  "authors": [
+    "Charmbracelet"
+  ],
+  "license": "FSL-1.1-MIT",
+  "license_url": "https://github.com/charmbracelet/crush/blob/main/LICENSE.md",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_arm64.tar.gz",
+        "cmd": "./crush_1.2.1_Darwin_arm64/crush",
+        "args": [
+          "acp"
+        ],
+        "sha256": "c2f516079e1086c529208ae54922ac4b67f4d67264a110a11ff721045c08e6cb"
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Darwin_x86_64.tar.gz",
+        "cmd": "./crush_1.2.1_Darwin_x86_64/crush",
+        "args": [
+          "acp"
+        ],
+        "sha256": "771f34c627f2503de2243a542e342e4a777073a1da9129543027b5bc138d2023"
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_arm64.tar.gz",
+        "cmd": "./crush_1.2.1_Linux_arm64/crush",
+        "args": [
+          "acp"
+        ],
+        "sha256": "988af6b6c4919405dd599a90b8c7abe51bfc1466cb4cc2fa5589dc43d1055207"
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Linux_x86_64.tar.gz",
+        "cmd": "./crush_1.2.1_Linux_x86_64/crush",
+        "args": [
+          "acp"
+        ],
+        "sha256": "08ce8cb885c354d0a6585b48e6cfc188229b192efe31547581cd55a3827908f3"
+      },
+      "windows-aarch64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Windows_arm64.zip",
+        "cmd": "./crush_1.2.1_Windows_arm64/crush.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "acdddac37e4cc3a4d98ed398e246751c8261d6fda3c6ca1dc669d16bb471f1a7"
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/charmbracelet/crush/releases/download/v1.2.1/crush_1.2.1_Windows_x86_64.zip",
+        "cmd": "./crush_1.2.1_Windows_x86_64/crush.exe",
+        "args": [
+          "acp"
+        ],
+        "sha256": "9df6cf3880bb82dc3bdb63588090217e77c6780a4b49882436b42a9fbc1b2ae3"
+      }
+    }
+  }
+}
