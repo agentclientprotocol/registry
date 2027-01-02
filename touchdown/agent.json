@@ -1,0 +1,49 @@
+{
+  "id": "touchdown",
+  "name": "Touchdown",
+  "version": "0.4.2",
+  "description": "Open-source coding agent that runs your project's tests in a sandbox and keeps fixing until they pass",
+  "repository": "https://github.com/deepvariance/touchdown",
+  "website": "https://github.com/deepvariance/touchdown/blob/main/docs/guide.md#editors",
+  "authors": [
+    "Deep Variance"
+  ],
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/deepvariance/touchdown/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/deepvariance/touchdown/releases/download/v0.4.2/touchdown-darwin-arm64.tar.gz",
+        "sha256": "66897223606e861de1c2102c4a9d5abbebfbcb7c7e3cca3eaf7616a124c37b2b",
+        "cmd": "./touchdown",
+        "args": [
+          "acp"
+        ]
+      },
+      "darwin-x86_64": {
+        "archive": "https://github.com/deepvariance/touchdown/releases/download/v0.4.2/touchdown-darwin-x64.tar.gz",
+        "sha256": "40d7bfecc5431f201652c533be31a053a425cb079b49ce6963e59d57fa1d7bbe",
+        "cmd": "./touchdown",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-aarch64": {
+        "archive": "https://github.com/deepvariance/touchdown/releases/download/v0.4.2/touchdown-linux-arm64.tar.gz",
+        "sha256": "00a6264c504df3374a3e7715cffdcb0b18dca3e6dcc367475f0b9b3e49b08220",
+        "cmd": "./touchdown",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/deepvariance/touchdown/releases/download/v0.4.2/touchdown-linux-x64.tar.gz",
+        "sha256": "4b291efb4ed2452b7d7f49b6385c881f5f0f1166d97a83a36950042f9a810a2d",
+        "cmd": "./touchdown",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
