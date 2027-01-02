@@ -1,0 +1,13 @@
+{
+  "id": "karigo",
+  "name": "Karigo",
+  "version": "0.1.0",
+  "description": "A free, open-source coding agent for any model: Claude, OpenAI, OpenRouter or local models.",
+  "website": "https://karigo.dev/",
+  "authors": ["Karigo"],
+  "license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "distribution": {
+    "npx": { "package": "karigo-acp@0.1.0" }
+  }
+}
