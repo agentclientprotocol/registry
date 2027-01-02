@@ -538,6 +538,7 @@ def apply_update(update: VersionUpdate) -> bool:
                 url = url.replace(f"-{old_version}-", f"-{new_version}-")
                 url = url.replace(f"_{old_version}.", f"_{new_version}.")
                 url = url.replace(f"_{old_version}_", f"_{new_version}_")
+                url = url.replace(f"-v{old_version}-", f"-v{new_version}-")
                 # Also handle short versions (x.y) in URLs when semver is x.y.0
                 # Only apply if the full version wasn't found in the URL, to avoid
                 # old_short (e.g. "2.2") matching inside already-replaced new_version
