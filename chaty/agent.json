@@ -1,0 +1,41 @@
+{
+  "id": "chaty",
+  "name": "Chaty",
+  "version": "2.4.8",
+  "description": "Coding agent that runs on local models: GGUF through llama.cpp, and MLX on Apple silicon",
+  "repository": "https://github.com/Fangyuan025/Chaty",
+  "website": "https://chaty.ca",
+  "authors": [
+    "Fangyuan025"
+  ],
+  "license": "MIT",
+  "license_url": "https://github.com/Fangyuan025/Chaty/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/Fangyuan025/Chaty/releases/download/v2.4.8/chaty-agent-2.4.8-darwin-aarch64.tar.gz",
+        "sha256": "ab192534ef2baa51ea143581efd92dd89a5c34c3e5651b301e1dc211fc4fab20",
+        "cmd": "./chaty-headless",
+        "args": [
+          "acp"
+        ]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/Fangyuan025/Chaty/releases/download/v2.4.8/chaty-agent-2.4.8-linux-x86_64.tar.gz",
+        "sha256": "abf1e7646e485328e3b87e53eb4eafe66ff73fe6d185aa13fd1ae2c78fa2305f",
+        "cmd": "./chaty-headless",
+        "args": [
+          "acp"
+        ]
+      },
+      "windows-x86_64": {
+        "archive": "https://github.com/Fangyuan025/Chaty/releases/download/v2.4.8/chaty-agent-2.4.8-windows-x86_64.zip",
+        "sha256": "d5f1c992dc700b1e8d173739d6c0f0427d3ee593fef89ff71437a935fac3f4bc",
+        "cmd": "./chaty-headless.exe",
+        "args": [
+          "acp"
+        ]
+      }
+    }
+  }
+}
