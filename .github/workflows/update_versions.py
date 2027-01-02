@@ -33,7 +33,14 @@ from common import (
     UpdateError,
     VersionUpdate,
 )
-from custom_agent_sources import CustomSourceFn, antigravity, gitlab_duo, junie, muse_code
+from custom_agent_sources import (
+    CustomSourceFn,
+    antigravity,
+    gitlab_duo,
+    junie,
+    muse_code,
+    saetta_ai_code,
+)
 from github_api import (
     get_github_release_digests,
     get_github_release_versions,
@@ -66,6 +73,7 @@ CUSTOM_AGENT_SOURCES: dict[tuple[str, str], CustomSourceFn] = {
     ("antigravity-acp", "stable"): antigravity.get_stable_release,
     ("muse-code", "stable"): muse_code.get_stable_release,
     ("gitlab-duo", "stable"): gitlab_duo.get_stable_release,
+    ("saetta-ai-code", "stable"): saetta_ai_code.get_stable_release,
 }
 
 
