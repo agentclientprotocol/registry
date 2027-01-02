@@ -1,0 +1,25 @@
+{
+  "id": "aivyx-coder",
+  "name": "aivyx-coder",
+  "version": "2.8.0",
+  "description": "A terminal coding agent for local LLMs only (Ollama, Lemonade, llama.cpp, Docker Model Runner, vLLM) -- never calls a cloud API.",
+  "repository": "https://github.com/Aivyx-Agent/aivyx-coder",
+  "license": "BUSL-1.1",
+  "license_url": "https://github.com/Aivyx-Agent/aivyx-coder/blob/main/LICENSE",
+  "distribution": {
+    "binary": {
+      "darwin-aarch64": {
+        "archive": "https://github.com/Aivyx-Agent/aivyx-coder/releases/download/v2.8.0/aivyx-coder-aarch64-apple-darwin.tar.gz",
+        "sha256": "7977d0811210f315be86d65c2da0e6fb0a29ad3df68b4ae711cfd691209ffbf2",
+        "cmd": "./aivyx-coder-aarch64-apple-darwin/aivyx-coder",
+        "args": ["--acp"]
+      },
+      "linux-x86_64": {
+        "archive": "https://github.com/Aivyx-Agent/aivyx-coder/releases/download/v2.8.0/aivyx-coder-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "0ddfb70923b87deacc42b49f433a1df5d4190e1bcdecb5aa787a16328cc96826",
+        "cmd": "./aivyx-coder-x86_64-unknown-linux-musl/aivyx-coder",
+        "args": ["--acp"]
+      }
+    }
+  }
+}
